@@ -108,14 +108,33 @@ export class MemStorage implements IStorage {
 
   private createNeighborhood(neighborhood: InsertNeighborhood): Neighborhood {
     const id = this.currentNeighborhoodId++;
-    const newNeighborhood: Neighborhood = { ...neighborhood, id };
+    const newNeighborhood: Neighborhood = { 
+      id,
+      name: neighborhood.name,
+      description: neighborhood.description,
+      province: neighborhood.province,
+      rentCost: neighborhood.rentCost,
+      transportCost: neighborhood.transportCost,
+      groceryCost: neighborhood.groceryCost,
+      utilityCost: neighborhood.utilityCost,
+      lifestyle: neighborhood.lifestyle,
+      proximities: neighborhood.proximities,
+      tags: neighborhood.tags,
+      imageUrl: neighborhood.imageUrl || null,
+      safetyRating: neighborhood.safetyRating || 5,
+      walkabilityScore: neighborhood.walkabilityScore || 5
+    };
     this.neighborhoods.set(id, newNeighborhood);
     return newNeighborhood;
   }
 
   async createAssessment(assessment: InsertAssessment): Promise<Assessment> {
     const id = this.currentAssessmentId++;
-    const newAssessment: Assessment = { ...assessment, id };
+    const newAssessment: Assessment = { 
+      ...assessment, 
+      id,
+      additionalNotes: assessment.additionalNotes || null
+    };
     this.assessments.set(id, newAssessment);
     return newAssessment;
   }
