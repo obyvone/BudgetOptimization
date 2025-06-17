@@ -24,10 +24,10 @@ Budget Buddy is a full-stack web application designed to help newcomers and resi
 - **Development**: Hot reload with Vite middleware integration
 
 ### Data Storage Solutions
-- **Primary Database**: PostgreSQL via Neon Database
+- **Primary Database**: PostgreSQL via Neon Database (active)
 - **ORM**: Drizzle ORM for type-safe database operations
 - **Schema Management**: Drizzle Kit for migrations and schema management
-- **Development Fallback**: In-memory storage implementation for testing
+- **Storage Implementation**: DatabaseStorage class with persistent data
 
 ## Key Components
 
@@ -115,6 +115,7 @@ The recommendation system uses a weighted scoring approach:
 Changelog:
 - June 17, 2025. Initial setup and core functionality implementation
 - June 17, 2025. Added PDF export functionality using jsPDF for downloadable recommendation reports
+- June 17, 2025. Integrated PostgreSQL database with Drizzle ORM, migrated from in-memory to persistent storage
 ```
 
 ## User Preferences
