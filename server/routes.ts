@@ -50,10 +50,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
           }
           
           // Proximity preferences (20% weight)
-          const matchingProximities = validatedData.proximities.filter(p => 
+          const userProximities = validatedData.proximities || [];
+          const matchingProximities = userProximities.filter((p: string) => 
             neighborhood.proximities.includes(p)
           );
-          score += (matchingProximities.length / Math.max(validatedData.proximities.length, 1)) * 20;
+          score += (matchingProximities.length / Math.max(userProximities.length, 1)) * 20;
           
           return {
             ...neighborhood,

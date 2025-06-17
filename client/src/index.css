@@ -65,11 +65,11 @@
 
 /* Custom styles for the budget tool */
 .selection-button {
-  @apply p-4 border-2 border-neutral-200 rounded-lg hover:border-primary hover:bg-primary/5 transition-colors cursor-pointer;
+  @apply p-4 border-2 border-neutral-200 rounded-lg hover:border-primary hover:bg-primary hover:bg-opacity-5 transition-colors cursor-pointer;
 }
 
 .selection-button.selected {
-  @apply border-primary bg-primary/10;
+  @apply border-primary bg-primary bg-opacity-10;
 }
 
 .step-indicator {
