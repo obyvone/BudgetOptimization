@@ -113,7 +113,8 @@ The recommendation system uses a weighted scoring approach:
 
 ```
 Changelog:
-- June 17, 2025. Initial setup
+- June 17, 2025. Initial setup and core functionality implementation
+- June 17, 2025. Added PDF export functionality using jsPDF for downloadable recommendation reports
 ```
 
 ## User Preferences

@@ -4,6 +4,8 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ArrowLeft, Download, HandHeart, CreditCard, Users } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import jsPDF from "jspdf";
 import type { RecommendationResult } from "@/lib/types";
 
 interface ResultsSectionProps {
@@ -15,10 +17,114 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
   const [sortBy, setSortBy] = useState("match");
   const [priceFilter, setPriceFilter] = useState("all");
   const [availableOnly, setAvailableOnly] = useState(false);
+  const { toast } = useToast();
 
   const handleExportResults = () => {
-    // TODO: Implement PDF/CSV export functionality
-    alert("Exporting your personalized recommendations report...");
+    try {
+      const doc = new jsPDF();
+      const pageWidth = doc.internal.pageSize.width;
+      const margin = 20;
+      let yPosition = 30;
+
+      // Header
+      doc.setFontSize(20);
+      doc.setFont("helvetica", "bold");
+      doc.text("Budget Buddy - Neighborhood Recommendations", margin, yPosition);
+      
+      yPosition += 20;
+      doc.setFontSize(12);
+      doc.setFont("helvetica", "normal");
+      doc.text(`Generated on: ${new Date().toLocaleDateString()}`, margin, yPosition);
+      
+      yPosition += 15;
+      doc.setFontSize(14);
+      doc.setFont("helvetica", "bold");
+      doc.text("Your Assessment Summary", margin, yPosition);
+      
+      yPosition += 10;
+      doc.setFontSize(10);
+      doc.setFont("helvetica", "normal");
+      doc.text(`Monthly Budget: $${results.assessment.monthlyBudget.toLocaleString()}`, margin, yPosition);
+      yPosition += 6;
+      doc.text(`Destination: ${results.assessment.destination}`, margin, yPosition);
+      yPosition += 6;
+      doc.text(`Household: ${results.assessment.householdSize} (${results.assessment.householdType})`, margin, yPosition);
+      yPosition += 6;
+      doc.text(`Accommodation: ${results.assessment.accommodationType}`, margin, yPosition);
+      yPosition += 6;
+      doc.text(`Transport: ${results.assessment.transportMethod}`, margin, yPosition);
+
+      yPosition += 20;
+      doc.setFontSize(14);
+      doc.setFont("helvetica", "bold");
+      doc.text("Recommended Neighborhoods", margin, yPosition);
+      yPosition += 10;
+
+      // Recommendations
+      results.recommendations.forEach((rec, index) => {
+        if (yPosition > 250) {
+          doc.addPage();
+          yPosition = 30;
+        }
+
+        doc.setFontSize(12);
+        doc.setFont("helvetica", "bold");
+        doc.text(`${index + 1}. ${rec.name}`, margin, yPosition);
+        yPosition += 8;
+
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "normal");
+        doc.text(`Match Score: ${rec.matchScore}%`, margin, yPosition);
+        yPosition += 6;
+        doc.text(`Total Monthly Cost: $${rec.totalCost.toLocaleString()}`, margin, yPosition);
+        yPosition += 6;
+
+        // Cost breakdown
+        doc.text(`  • Rent: $${rec.rentCost.toLocaleString()}`, margin + 10, yPosition);
+        yPosition += 5;
+        doc.text(`  • Transport: $${rec.transportCost}`, margin + 10, yPosition);
+        yPosition += 5;
+        doc.text(`  • Groceries: $${rec.groceryCost}`, margin + 10, yPosition);
+        yPosition += 5;
+        doc.text(`  • Utilities: $${rec.utilityCost}`, margin + 10, yPosition);
+        yPosition += 8;
+
+        // Description
+        const descWords = rec.description.split(' ');
+        let line = '';
+        for (let i = 0; i < descWords.length; i++) {
+          const testLine = line + descWords[i] + ' ';
+          const testWidth = doc.getTextWidth(testLine);
+          if (testWidth > pageWidth - 2 * margin) {
+            doc.text(line, margin, yPosition);
+            line = descWords[i] + ' ';
+            yPosition += 5;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) {
+          doc.text(line, margin, yPosition);
+          yPosition += 5;
+        }
+
+        yPosition += 10;
+      });
+
+      // Save the PDF
+      doc.save(`budget-buddy-recommendations-${new Date().toISOString().split('T')[0]}.pdf`);
+      
+      toast({
+        title: "Report Downloaded!",
+        description: "Your personalized neighborhood recommendations have been saved as a PDF.",
+      });
+    } catch (error) {
+      toast({
+        title: "Export Error",
+        description: "Unable to generate the PDF report. Please try again.",
+        variant: "destructive",
+      });
+    }
   };
 
   const handleViewDetails = (neighborhoodId: string) => {
