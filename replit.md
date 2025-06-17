@@ -1,0 +1,123 @@
+# Budget Buddy - Settlement Planning Tool
+
+## Overview
+
+Budget Buddy is a full-stack web application designed to help newcomers and residents find suitable neighborhoods based on their budget and lifestyle preferences. The application provides personalized recommendations by analyzing user requirements against a database of neighborhoods with detailed cost and lifestyle information.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Routing**: Wouter for lightweight client-side routing
+- **UI Components**: Shadcn/ui component library built on Radix UI primitives
+- **Styling**: Tailwind CSS with custom design tokens
+- **State Management**: TanStack Query for server state management
+- **Form Handling**: React Hook Form with Zod validation
+- **Build Tool**: Vite for fast development and optimized builds
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js server
+- **Language**: TypeScript with ES modules
+- **Database**: PostgreSQL with Drizzle ORM
+- **Database Provider**: Neon Database (serverless PostgreSQL)
+- **API Design**: RESTful endpoints with JSON responses
+- **Development**: Hot reload with Vite middleware integration
+
+### Data Storage Solutions
+- **Primary Database**: PostgreSQL via Neon Database
+- **ORM**: Drizzle ORM for type-safe database operations
+- **Schema Management**: Drizzle Kit for migrations and schema management
+- **Development Fallback**: In-memory storage implementation for testing
+
+## Key Components
+
+### Database Schema
+Two main entities define the application's data model:
+
+1. **Assessments Table**: Stores user preferences and requirements
+   - Budget constraints (monthly budget)
+   - Location preferences (destination province)
+   - Household information (size, type)
+   - Housing preferences (accommodation type, priorities)
+   - Transportation needs (method, budget)
+   - Lifestyle preferences and proximity requirements
+
+2. **Neighborhoods Table**: Contains detailed neighborhood information
+   - Basic information (name, description, province)
+   - Cost breakdown (rent, transport, groceries, utilities)
+   - Lifestyle characteristics and amenities
+   - Safety and walkability ratings
+   - Visual representation (image URLs)
+
+### Core Features
+- **Multi-step Assessment Form**: Progressive data collection with validation
+- **Smart Recommendation Engine**: Algorithm-based neighborhood matching
+- **Results Dashboard**: Filterable and sortable recommendation display
+- **Cost Analysis**: Detailed breakdown of living expenses
+- **Responsive Design**: Mobile-first approach with desktop optimization
+
+### User Interface Components
+- **Welcome Section**: Onboarding and feature introduction
+- **Assessment Form**: Six-step wizard with progress tracking
+- **Results Section**: Recommendation cards with scoring system
+- **UI Kit**: Complete design system with consistent theming
+
+## Data Flow
+
+1. **User Assessment**: Users complete a comprehensive questionnaire about their preferences, budget, and lifestyle requirements
+2. **Data Validation**: Form inputs are validated using Zod schemas both client-side and server-side
+3. **Assessment Storage**: User responses are stored in the assessments table
+4. **Neighborhood Matching**: Server-side algorithm scores neighborhoods based on compatibility
+5. **Recommendation Generation**: Top-scoring neighborhoods are returned with detailed explanations
+6. **Results Display**: Frontend renders recommendations with filtering and sorting options
+
+### Scoring Algorithm
+The recommendation system uses a weighted scoring approach:
+- **Budget Compatibility (50% weight)**: Compares user budget against total neighborhood costs
+- **Lifestyle Matching (30% weight)**: Exact match for lifestyle preferences
+- **Proximity Preferences (20% weight)**: Overlap between desired and available amenities
+
+## External Dependencies
+
+### Core Dependencies
+- **Database**: Neon Database for serverless PostgreSQL hosting
+- **UI Framework**: Radix UI for accessible component primitives
+- **Validation**: Zod for runtime type checking and validation
+- **Image Assets**: Unsplash for neighborhood imagery
+- **Icons**: Lucide React for consistent iconography
+
+### Development Tools
+- **Build System**: Vite with React plugin and TypeScript support
+- **Code Quality**: ESLint and TypeScript compiler
+- **CSS Processing**: PostCSS with Tailwind CSS and Autoprefixer
+- **Development**: Replit integration with custom workflows
+
+## Deployment Strategy
+
+### Production Build
+- **Frontend**: Vite builds optimized static assets to `dist/public`
+- **Backend**: ESBuild bundles server code for Node.js runtime
+- **Environment**: Production environment variables for database connection
+
+### Development Environment
+- **Local Development**: Concurrent frontend and backend development servers
+- **Database**: Automatic provisioning of PostgreSQL instance
+- **Hot Reload**: File watching with automatic browser refresh
+
+### Replit Configuration
+- **Modules**: Node.js 20, Web development, PostgreSQL 16
+- **Deployment**: Autoscale deployment target with custom build commands
+- **Port Configuration**: Internal development on port 5000, external on port 80
+
+## Changelog
+
+```
+Changelog:
+- June 17, 2025. Initial setup
+```
+
+## User Preferences
+
+```
+Preferred communication style: Simple, everyday language.
+```
