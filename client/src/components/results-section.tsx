@@ -223,7 +223,10 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-3xl font-bold text-neutral-800">Your Personalized Recommendations</h2>
-            <p className="text-neutral-600 mt-2">Based on your budget and preferences, here are the best neighborhoods for you</p>
+            <p className="text-neutral-600 mt-2">
+              Showing {filteredRecommendations.length} of {results.recommendations.length} neighborhoods
+              {budgetFilter !== "all" || transitFilter !== "all" ? " (filtered)" : ""}
+            </p>
           </div>
           <Button onClick={handleExportResults} className="bg-accent hover:bg-accent/90">
             <Download className="mr-2 h-4 w-4" />
@@ -447,6 +450,62 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
                 </div>
               </div>
               
+              {/* Transit and Services Access */}
+              <div className="bg-blue-50 rounded-lg p-3 mb-4">
+                <h4 className="font-medium text-sm mb-2">Access to Transit & Services</h4>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="text-neutral-600">Transit Score:</span>
+                    <div className="flex items-center gap-1">
+                      <div className="flex">
+                        {[1, 2, 3, 4, 5].map(star => (
+                          <div 
+                            key={star}
+                            className={`w-3 h-3 rounded-full ${
+                              star <= recommendation.walkabilityScore 
+                                ? 'bg-blue-500' 
+                                : 'bg-neutral-300'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <span className="font-medium">
+                        {recommendation.walkabilityScore === 5 ? 'Excellent' :
+                         recommendation.walkabilityScore >= 4 ? 'Very Good' :
+                         recommendation.walkabilityScore >= 3 ? 'Good' : 'Limited'}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-neutral-600">Safety Rating:</span>
+                    <div className="flex items-center gap-1">
+                      <div className="flex">
+                        {[1, 2, 3, 4, 5].map(star => (
+                          <div 
+                            key={star}
+                            className={`w-3 h-3 rounded-full ${
+                              star <= recommendation.safetyRating 
+                                ? 'bg-green-500' 
+                                : 'bg-neutral-300'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <span className="font-medium">{recommendation.safetyRating}/5</span>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Service Proximity Indicators */}
+                <div className="mt-3 grid grid-cols-3 gap-1 text-xs">
+                  {recommendation.proximities.slice(0, 6).map(service => (
+                    <span key={service} className="bg-white px-2 py-1 rounded text-center">
+                      {service.replace(/([A-Z])/g, ' $1').trim()}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
               <div className="flex flex-wrap gap-2 mb-4">
                 {recommendation.tags.map((tag) => (
                   <span 

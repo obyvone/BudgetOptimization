@@ -54,9 +54,12 @@ Two main entities define the application's data model:
 
 ### Core Features
 - **Multi-step Assessment Form**: Progressive data collection with validation
-- **Smart Recommendation Engine**: Algorithm-based neighborhood matching
-- **Results Dashboard**: Filterable and sortable recommendation display
-- **Cost Analysis**: Detailed breakdown of living expenses
+- **Smart Recommendation Engine**: Algorithm-based neighborhood matching with dual rent/buy support
+- **Advanced Filtering System**: Budget-based filtering, transit access prioritization, and sorting options
+- **Real-time Neighborhood Comparisons**: Side-by-side comparison of up to 3 neighborhoods
+- **Results Dashboard**: Interactive dashboard with budget impact indicators and service access ratings
+- **Cost Analysis**: Comprehensive breakdown of living expenses for renters and buyers
+- **Transit & Services Access**: Detailed scoring of walkability, safety, and proximity to essential services
 - **Responsive Design**: Mobile-first approach with desktop optimization
 
 ### User Interface Components
@@ -126,6 +129,9 @@ Changelog:
 - June 28, 2025. Made tool inclusive for home buyers with mortgage calculations and purchase price analysis
 - June 28, 2025. Enhanced database schema with purchase prices, property taxes, and home insurance costs
 - June 28, 2025. Updated algorithm to calculate monthly housing costs for both renters and buyers
+- June 28, 2025. Implemented comprehensive prioritization features: budget-based filtering, transit access scoring, and real-time neighborhood comparisons
+- June 28, 2025. Added advanced filtering controls with budget fit indicators and transit accessibility levels
+- June 28, 2025. Enhanced results dashboard with service proximity indicators and budget impact alerts
 ```
 
 ## User Preferences
