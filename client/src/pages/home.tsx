@@ -3,10 +3,13 @@ import WelcomeSection from "@/components/welcome-section";
 import AssessmentForm from "@/components/assessment-form";
 import PreviewSection from "@/components/preview-section";
 import ResultsSection from "@/components/results-section";
-import { Globe, HelpCircle, Home } from "lucide-react";
+import LanguageSelector from "@/components/language-selector";
+import { HelpCircle, Home } from "lucide-react";
+import { useLanguage } from "@/hooks/use-language";
 import type { RecommendationResult } from "@/lib/types";
 
 export default function HomePage() {
+  const { t } = useLanguage();
   const [currentView, setCurrentView] = useState<"welcome" | "assessment" | "preview" | "results">("welcome");
   const [results, setResults] = useState<RecommendationResult | null>(null);
 
@@ -43,14 +46,12 @@ export default function HomePage() {
                 <Home className="text-white h-5 w-5" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-neutral-800">BoT buddy</h1>
-                <p className="text-sm text-neutral-600">Budget Optimization Tool</p>
+                <h1 className="text-xl font-bold text-neutral-800">{t.appName}</h1>
+                <p className="text-sm text-neutral-600">{t.appSubtitle}</p>
               </div>
             </div>
             <div className="flex items-center space-x-4">
-              <button className="text-neutral-600 hover:text-primary transition-colors" title="Language Settings">
-                <Globe className="h-5 w-5" />
-              </button>
+              <LanguageSelector />
               <button className="text-neutral-600 hover:text-primary transition-colors" title="Help & Support">
                 <HelpCircle className="h-5 w-5" />
               </button>
