@@ -116,7 +116,7 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
       
       toast({
         title: "Report Downloaded!",
-        description: "Your personalized neighborhood recommendations have been saved as a PDF.",
+        description: "Your personalized neighborhood cost analysis has been saved as a PDF.",
       });
     } catch (error) {
       toast({
@@ -129,7 +129,7 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
 
   const handleViewDetails = (neighborhoodId: string) => {
     // TODO: Implement neighborhood details view
-    alert(`Viewing details for ${neighborhoodId}. This would navigate to a detailed view with listings, amenities, and more information.`);
+    alert(`Viewing detailed cost breakdown for ${neighborhoodId}. This would show comprehensive expense analysis, utility costs, and budget planning information.`);
   };
 
   const getMatchScoreColor = (score: number) => {
