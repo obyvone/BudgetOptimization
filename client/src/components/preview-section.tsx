@@ -45,9 +45,11 @@ export default function PreviewSection({
           <Card>
             <CardContent className="p-4 text-center">
               <DollarSign className="h-8 w-8 text-primary mx-auto mb-2" />
-              <h3 className="font-semibold">Average Rent</h3>
+              <h3 className="font-semibold">
+                {results.assessment.housingIntent === "buy" ? "Average Housing Cost" : "Average Rent"}
+              </h3>
               <p className="text-2xl font-bold text-primary">
-                ${Math.round(results.recommendations.reduce((sum, r) => sum + r.rentCost, 0) / results.recommendations.length).toLocaleString()}
+                ${Math.round(results.recommendations.reduce((sum, r) => sum + (r.housingCost || r.rentCost), 0) / results.recommendations.length).toLocaleString()}
               </p>
             </CardContent>
           </Card>
@@ -101,8 +103,10 @@ export default function PreviewSection({
               {/* Cost Estimates */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-neutral-600">Est. Rent:</span>
-                  <span className="font-semibold">${recommendation.rentCost.toLocaleString()}/mo</span>
+                  <span className="text-neutral-600">
+                    {results.assessment.housingIntent === "buy" ? "Est. Housing Cost:" : "Est. Rent:"}
+                  </span>
+                  <span className="font-semibold">${(recommendation.housingCost || recommendation.rentCost).toLocaleString()}/mo</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-neutral-600">Est. Total Cost:</span>

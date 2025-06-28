@@ -32,11 +32,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Get matching neighborhoods
       const neighborhoods = await storage.getNeighborhoodsByProvince(validatedData.destination);
       
-      // Simple recommendation algorithm
+      // Enhanced recommendation algorithm for renters and buyers
       const recommendations = neighborhoods
         .map(neighborhood => {
+          let housingCost, totalCost;
+          
+          if (validatedData.housingIntent === "buy") {
+            // Calculate mortgage payment using basic formula
+            const purchasePrice = neighborhood.purchasePrice || 500000;
+            const downPayment = validatedData.downPayment || 0;
+            const mortgageAmount = purchasePrice - downPayment;
+            
+            // Assume 5.5% interest rate, 25 year amortization for Canadian market
+            const monthlyRate = 0.055 / 12;
+            const numPayments = 25 * 12;
+            
+            let monthlyMortgage = 0;
+            if (mortgageAmount > 0) {
+              monthlyMortgage = mortgageAmount * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / 
+                (Math.pow(1 + monthlyRate, numPayments) - 1);
+            }
+            
+            const monthlyPropertyTax = (neighborhood.propertyTax || 4000) / 12;
+            const monthlyInsurance = (neighborhood.homeInsurance || 1200) / 12;
+            
+            housingCost = Math.round(monthlyMortgage + monthlyPropertyTax + monthlyInsurance);
+            totalCost = housingCost + neighborhood.transportCost + neighborhood.groceryCost + neighborhood.utilityCost;
+          } else {
+            // Rental calculation
+            housingCost = neighborhood.rentCost;
+            totalCost = neighborhood.rentCost + neighborhood.transportCost + neighborhood.groceryCost + neighborhood.utilityCost;
+          }
+          
           let score = 0;
-          const totalCost = neighborhood.rentCost + neighborhood.transportCost + neighborhood.groceryCost + neighborhood.utilityCost;
           
           // Budget compatibility (50% weight)
           const budgetRatio = validatedData.monthlyBudget / totalCost;
@@ -59,6 +87,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           
           return {
             ...neighborhood,
+            housingCost,
             totalCost,
             matchScore: Math.min(100, Math.round(score)),
           };

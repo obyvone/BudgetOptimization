@@ -36,6 +36,8 @@ Two main entities define the application's data model:
 
 1. **Assessments Table**: Stores user preferences and requirements
    - Budget constraints (monthly budget)
+   - Housing intent (rent or buy)
+   - Down payment availability (for buyers)
    - Location preferences (destination province)
    - Household information (size, type)
    - Housing preferences (accommodation type, priorities)
@@ -44,7 +46,8 @@ Two main entities define the application's data model:
 
 2. **Neighborhoods Table**: Contains detailed neighborhood information
    - Basic information (name, description, province)
-   - Cost breakdown (rent, transport, groceries, utilities)
+   - Cost breakdown (rent, purchase prices, transport, groceries, utilities)
+   - Homeowner costs (property tax, home insurance)
    - Lifestyle characteristics and amenities
    - Safety and walkability ratings
    - Visual representation (image URLs)
@@ -120,6 +123,9 @@ Changelog:
 - June 28, 2025. Implemented multiple lifestyle selection capability (urban + suburban simultaneously)
 - June 28, 2025. Added premium preview page with upgrade prompts and feature comparison
 - June 28, 2025. Bypassed payment system for proof of concept testing - all premium features accessible
+- June 28, 2025. Made tool inclusive for home buyers with mortgage calculations and purchase price analysis
+- June 28, 2025. Enhanced database schema with purchase prices, property taxes, and home insurance costs
+- June 28, 2025. Updated algorithm to calculate monthly housing costs for both renters and buyers
 ```
 
 ## User Preferences
