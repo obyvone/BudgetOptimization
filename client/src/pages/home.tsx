@@ -43,8 +43,8 @@ export default function HomePage() {
                 <Home className="text-white h-5 w-5" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-neutral-800">Budget Buddy</h1>
-                <p className="text-sm text-neutral-600">Settlement Planning Tool</p>
+                <h1 className="text-xl font-bold text-neutral-800">BoT buddy</h1>
+                <p className="text-sm text-neutral-600">Budget Optimization Tool</p>
               </div>
             </div>
             <div className="flex items-center space-x-4">
@@ -94,7 +94,7 @@ export default function HomePage() {
                 <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
                   <Home className="text-white h-4 w-4" />
                 </div>
-                <span className="text-lg font-bold">Budget Buddy</span>
+                <span className="text-lg font-bold">BoT buddy</span>
               </div>
               <p className="text-neutral-300 text-sm">Empowering newcomers to make informed decisions about their new home.</p>
             </div>

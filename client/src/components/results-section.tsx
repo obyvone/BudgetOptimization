@@ -31,7 +31,7 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
       // Header
       doc.setFontSize(20);
       doc.setFont("helvetica", "bold");
-      doc.text("Budget Buddy - Neighborhood Cost Analysis", margin, yPosition);
+      doc.text("BoT buddy - Neighborhood Cost Analysis", margin, yPosition);
       
       yPosition += 20;
       doc.setFontSize(12);
