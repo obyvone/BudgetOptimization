@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ArrowLeft, Download, HandHeart, CreditCard, Users } from "lucide-react";
@@ -15,8 +15,10 @@ interface ResultsSectionProps {
 
 export default function ResultsSection({ results, onBackToAssessment }: ResultsSectionProps) {
   const [sortBy, setSortBy] = useState("match");
-  const [priceFilter, setPriceFilter] = useState("all");
-  const [availableOnly, setAvailableOnly] = useState(false);
+  const [budgetFilter, setBudgetFilter] = useState("all");
+  const [transitFilter, setTransitFilter] = useState("all");
+  const [selectedNeighborhoods, setSelectedNeighborhoods] = useState<number[]>([]);
+  const [showComparison, setShowComparison] = useState(false);
   const { toast } = useToast();
 
   const handleExportResults = () => {
@@ -144,6 +146,68 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
     return "bg-neutral-400";
   };
 
+  // Budget-based filtering logic
+  const applyFilters = (recommendations: typeof results.recommendations) => {
+    let filtered = [...recommendations];
+
+    // Budget filter
+    if (budgetFilter !== "all") {
+      const userBudget = results.assessment.monthlyBudget;
+      filtered = filtered.filter(r => {
+        const ratio = userBudget / r.totalCost;
+        if (budgetFilter === "within") return ratio >= 1.0;
+        if (budgetFilter === "stretch") return ratio >= 0.8 && ratio < 1.0;
+        if (budgetFilter === "tight") return ratio < 0.8;
+        return true;
+      });
+    }
+
+    // Transit accessibility filter
+    if (transitFilter !== "all") {
+      filtered = filtered.filter(r => {
+        if (transitFilter === "excellent") return r.walkabilityScore >= 4;
+        if (transitFilter === "good") return r.walkabilityScore >= 3;
+        if (transitFilter === "basic") return r.walkabilityScore < 3;
+        return true;
+      });
+    }
+
+    // Sorting
+    if (sortBy === "match") {
+      filtered.sort((a, b) => b.matchScore - a.matchScore);
+    } else if (sortBy === "price") {
+      filtered.sort((a, b) => a.totalCost - b.totalCost);
+    } else if (sortBy === "transit") {
+      filtered.sort((a, b) => b.walkabilityScore - a.walkabilityScore);
+    }
+
+    return filtered;
+  };
+
+  const filteredRecommendations = applyFilters(results.recommendations);
+
+  // Comparison functionality
+  const toggleComparison = (neighborhoodId: number) => {
+    setSelectedNeighborhoods(prev => {
+      if (prev.includes(neighborhoodId)) {
+        return prev.filter(id => id !== neighborhoodId);
+      } else if (prev.length < 3) {
+        return [...prev, neighborhoodId];
+      } else {
+        toast({
+          title: "Maximum Reached",
+          description: "You can compare up to 3 neighborhoods at once.",
+          variant: "destructive",
+        });
+        return prev;
+      }
+    });
+  };
+
+  const getComparisonData = () => {
+    return results.recommendations.filter(r => selectedNeighborhoods.includes(r.id));
+  };
+
   return (
     <div>
       <div className="mb-6">
@@ -167,7 +231,7 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
           </Button>
         </div>
 
-        {/* Filter and Sort */}
+        {/* Filter and Sort Controls */}
         <Card className="mb-6">
           <CardContent className="p-4">
             <div className="flex flex-wrap items-center gap-4">
@@ -179,42 +243,141 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="match">Best Match</SelectItem>
-                    <SelectItem value="cost">Lowest Cost</SelectItem>
-                    <SelectItem value="rating">Highest Rating</SelectItem>
-                    <SelectItem value="distance">Closest to Downtown</SelectItem>
+                    <SelectItem value="price">Lowest Cost</SelectItem>
+                    <SelectItem value="transit">Best Transit</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
+              
               <div>
-                <label className="block text-xs font-medium text-neutral-600 mb-1">Price Range:</label>
-                <Select value={priceFilter} onValueChange={setPriceFilter}>
+                <label className="block text-xs font-medium text-neutral-600 mb-1">Budget Fit:</label>
+                <Select value={budgetFilter} onValueChange={setBudgetFilter}>
                   <SelectTrigger className="w-40">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">All Prices</SelectItem>
-                    <SelectItem value="under-1500">Under $1,500</SelectItem>
-                    <SelectItem value="1500-2500">$1,500 - $2,500</SelectItem>
-                    <SelectItem value="over-2500">$2,500+</SelectItem>
+                    <SelectItem value="all">All Options</SelectItem>
+                    <SelectItem value="within">Within Budget</SelectItem>
+                    <SelectItem value="stretch">Stretch Budget</SelectItem>
+                    <SelectItem value="tight">Over Budget</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
-              <div className="flex items-center space-x-2">
-                <Checkbox 
-                  id="available-only" 
-                  checked={availableOnly}
-                  onCheckedChange={(checked) => setAvailableOnly(checked as boolean)}
-                />
-                <label htmlFor="available-only" className="text-sm text-neutral-600">Available listings only</label>
+              
+              <div>
+                <label className="block text-xs font-medium text-neutral-600 mb-1">Transit Access:</label>
+                <Select value={transitFilter} onValueChange={setTransitFilter}>
+                  <SelectTrigger className="w-40">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Levels</SelectItem>
+                    <SelectItem value="excellent">Excellent (4-5)</SelectItem>
+                    <SelectItem value="good">Good (3+)</SelectItem>
+                    <SelectItem value="basic">Basic (&lt;3)</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
+
+              {selectedNeighborhoods.length > 0 && (
+                <Button 
+                  onClick={() => setShowComparison(!showComparison)}
+                  variant="outline"
+                  className="ml-auto"
+                >
+                  Compare ({selectedNeighborhoods.length})
+                </Button>
+              )}
             </div>
           </CardContent>
         </Card>
+
+        {/* Real-time Comparison Panel */}
+        {showComparison && selectedNeighborhoods.length > 1 && (
+          <Card className="mb-6 border-primary">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <CreditCard className="h-5 w-5" />
+                Neighborhood Comparison
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b">
+                      <th className="text-left p-2">Feature</th>
+                      {getComparisonData().map(neighborhood => (
+                        <th key={neighborhood.id} className="text-left p-2 min-w-[120px]">
+                          {neighborhood.name}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-b">
+                      <td className="p-2 font-medium">Monthly Cost</td>
+                      {getComparisonData().map(neighborhood => (
+                        <td key={neighborhood.id} className="p-2">
+                          ${neighborhood.totalCost.toLocaleString()}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr className="border-b">
+                      <td className="p-2 font-medium">Housing Cost</td>
+                      {getComparisonData().map(neighborhood => (
+                        <td key={neighborhood.id} className="p-2">
+                          ${(neighborhood.housingCost || neighborhood.rentCost).toLocaleString()}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr className="border-b">
+                      <td className="p-2 font-medium">Transit Score</td>
+                      {getComparisonData().map(neighborhood => (
+                        <td key={neighborhood.id} className="p-2">
+                          {neighborhood.walkabilityScore}/5
+                        </td>
+                      ))}
+                    </tr>
+                    <tr className="border-b">
+                      <td className="p-2 font-medium">Match Score</td>
+                      {getComparisonData().map(neighborhood => (
+                        <td key={neighborhood.id} className="p-2">
+                          <span className={getMatchScoreColor(neighborhood.matchScore)}>
+                            {neighborhood.matchScore}%
+                          </span>
+                        </td>
+                      ))}
+                    </tr>
+                    <tr className="border-b">
+                      <td className="p-2 font-medium">Safety Rating</td>
+                      {getComparisonData().map(neighborhood => (
+                        <td key={neighborhood.id} className="p-2">
+                          {neighborhood.safetyRating}/5
+                        </td>
+                      ))}
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <Button 
+                onClick={() => {
+                  setSelectedNeighborhoods([]);
+                  setShowComparison(false);
+                }}
+                variant="outline"
+                className="mt-4"
+              >
+                Clear Comparison
+              </Button>
+            </CardContent>
+          </Card>
+        )}
       </div>
 
       {/* Results Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 mb-8">
-        {results.recommendations.map((recommendation) => (
+        {filteredRecommendations.map((recommendation) => (
           <Card key={recommendation.id} className="overflow-hidden hover:shadow-xl transition-shadow">
             <img 
               src={recommendation.imageUrl || "https://images.unsplash.com/photo-1564013799919-ab600027ffc6"} 
@@ -225,27 +388,48 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-xl font-bold text-neutral-800">{recommendation.name}</h3>
-                <div className="flex items-center space-x-1">
-                  <div className={`w-3 h-3 rounded-full ${getMatchIndicatorColor(recommendation.matchScore)}`}></div>
-                  <span className={`text-sm font-medium ${getMatchScoreColor(recommendation.matchScore)}`}>
-                    {recommendation.matchScore}% Match
-                  </span>
+                <div className="flex items-center space-x-2">
+                  <Checkbox
+                    checked={selectedNeighborhoods.includes(recommendation.id)}
+                    onCheckedChange={() => toggleComparison(recommendation.id)}
+                    className="data-[state=checked]:bg-primary"
+                  />
+                  <div className="flex items-center space-x-1">
+                    <div className={`w-3 h-3 rounded-full ${getMatchIndicatorColor(recommendation.matchScore)}`}></div>
+                    <span className={`text-sm font-medium ${getMatchScoreColor(recommendation.matchScore)}`}>
+                      {recommendation.matchScore}% Match
+                    </span>
+                  </div>
                 </div>
               </div>
               
               <p className="text-neutral-600 text-sm mb-4">{recommendation.description}</p>
               
               <div className="space-y-3 mb-4">
+                {/* Budget Impact Indicator */}
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-neutral-600">Estimated Monthly Cost:</span>
-                  <span className="font-bold text-primary">${recommendation.totalCost.toLocaleString()}</span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-bold text-primary">${recommendation.totalCost.toLocaleString()}</span>
+                    {(() => {
+                      const ratio = results.assessment.monthlyBudget / recommendation.totalCost;
+                      if (ratio >= 1.2) return <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Well within budget</span>;
+                      if (ratio >= 1.0) return <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Within budget</span>;
+                      if (ratio >= 0.8) return <span className="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded">Stretch budget</span>;
+                      return <span className="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Over budget</span>;
+                    })()}
+                  </div>
                 </div>
                 
                 <div className="bg-neutral-50 rounded-lg p-3">
                   <div className="grid grid-cols-2 gap-3 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-neutral-600">Rent:</span>
-                      <span className="font-medium">${recommendation.rentCost.toLocaleString()}</span>
+                      <span className="text-neutral-600">
+                        {results.assessment.housingIntent === "buy" ? "Housing:" : "Rent:"}
+                      </span>
+                      <span className="font-medium">
+                        ${(recommendation.housingCost || recommendation.rentCost).toLocaleString()}
+                      </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-neutral-600">Transport:</span>
