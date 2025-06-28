@@ -5,6 +5,8 @@ import { z } from "zod";
 export const assessments = pgTable("assessments", {
   id: serial("id").primaryKey(),
   monthlyBudget: integer("monthly_budget").notNull(),
+  housingIntent: text("housing_intent").default("rent"), // "rent" or "buy"
+  downPayment: integer("down_payment"), // For buyers
   destination: text("destination").notNull(),
   householdSize: text("household_size").notNull(),
   householdType: text("household_type").notNull(),
@@ -23,9 +25,12 @@ export const neighborhoods = pgTable("neighborhoods", {
   description: text("description").notNull(),
   province: text("province").notNull(),
   rentCost: integer("rent_cost").notNull(),
+  purchasePrice: integer("purchase_price").default(500000), // Average home price
   transportCost: integer("transport_cost").notNull(),
   groceryCost: integer("grocery_cost").notNull(),
   utilityCost: integer("utility_cost").notNull(),
+  propertyTax: integer("property_tax").default(4000), // Annual property tax
+  homeInsurance: integer("home_insurance").default(1200), // Annual home insurance
   lifestyle: text("lifestyle").notNull(),
   proximities: text("proximities").array().notNull(),
   tags: text("tags").array().notNull(),
@@ -50,6 +55,8 @@ export type InsertNeighborhood = z.infer<typeof insertNeighborhoodSchema>;
 // Form validation schemas
 export const assessmentFormSchema = insertAssessmentSchema.extend({
   monthlyBudget: z.number().min(500, "Budget must be at least $500"),
+  housingIntent: z.string().min(1, "Please select housing intent"),
+  downPayment: z.number().optional(),
   destination: z.string().min(1, "Please select a destination"),
   householdSize: z.string().min(1, "Please select household size"),
   householdType: z.string().min(1, "Please select household type"),
