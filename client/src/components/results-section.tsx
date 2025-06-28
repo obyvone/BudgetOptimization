@@ -29,7 +29,7 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
       // Header
       doc.setFontSize(20);
       doc.setFont("helvetica", "bold");
-      doc.text("Budget Buddy - Neighborhood Recommendations", margin, yPosition);
+      doc.text("Budget Buddy - Neighborhood Cost Analysis", margin, yPosition);
       
       yPosition += 20;
       doc.setFontSize(12);
@@ -112,7 +112,7 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
       });
 
       // Save the PDF
-      doc.save(`budget-buddy-recommendations-${new Date().toISOString().split('T')[0]}.pdf`);
+      doc.save(`budget-buddy-cost-analysis-${new Date().toISOString().split('T')[0]}.pdf`);
       
       toast({
         title: "Report Downloaded!",

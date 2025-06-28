@@ -24,24 +24,24 @@ export default function WelcomeSection({ onStartAssessment }: WelcomeSectionProp
           <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 mx-auto">
             <Calculator className="text-primary h-6 w-6" />
           </div>
-          <h3 className="font-semibold text-neutral-800 mb-2">Budget Planning</h3>
-          <p className="text-neutral-600 text-sm">Get realistic cost estimates for housing, transportation, and daily expenses</p>
+          <h3 className="font-semibold text-neutral-800 mb-2">Cost Estimation</h3>
+          <p className="text-neutral-600 text-sm">Get realistic cost estimates for housing, transportation, and daily living expenses</p>
         </div>
         
         <div className="bg-white p-6 rounded-lg shadow-sm border border-neutral-200">
           <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4 mx-auto">
             <MapPin className="text-secondary h-6 w-6" />
           </div>
-          <h3 className="font-semibold text-neutral-800 mb-2">Neighborhood Match</h3>
-          <p className="text-neutral-600 text-sm">Find communities that align with your preferences and needs</p>
+          <h3 className="font-semibold text-neutral-800 mb-2">Area Analysis</h3>
+          <p className="text-neutral-600 text-sm">Compare neighborhoods based on living costs and lifestyle factors</p>
         </div>
         
         <div className="bg-white p-6 rounded-lg shadow-sm border border-neutral-200">
           <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4 mx-auto">
             <Lightbulb className="text-accent h-6 w-6" />
           </div>
-          <h3 className="font-semibold text-neutral-800 mb-2">Smart Recommendations</h3>
-          <p className="text-neutral-600 text-sm">Receive personalized tips for saving money and finding resources</p>
+          <h3 className="font-semibold text-neutral-800 mb-2">Budget Planning</h3>
+          <p className="text-neutral-600 text-sm">Receive personalized cost estimates and budgeting insights</p>
         </div>
       </div>
       

@@ -33,10 +33,10 @@ export default function PreviewSection({
         </Button>
         
         <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold text-neutral-800 mb-4">Your Neighborhood Recommendations</h2>
+          <h2 className="text-3xl font-bold text-neutral-800 mb-4">Your Cost Analysis Results</h2>
           <p className="text-lg text-neutral-600 max-w-3xl mx-auto">
-            Based on your preferences, we found {results.recommendations.length} neighborhoods that match your criteria. 
-            Here's a preview of what we discovered:
+            Based on your budget and preferences, we analyzed {results.recommendations.length} neighborhoods that match your criteria. 
+            Here are the estimated living costs for each area:
           </p>
         </div>
 
@@ -98,15 +98,15 @@ export default function PreviewSection({
               
               <p className="text-neutral-600 text-sm mb-3 line-clamp-2">{recommendation.description}</p>
               
-              {/* Basic Details */}
+              {/* Cost Estimates */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-neutral-600">Monthly Rent:</span>
-                  <span className="font-semibold">${recommendation.rentCost.toLocaleString()}</span>
+                  <span className="text-neutral-600">Est. Rent:</span>
+                  <span className="font-semibold">${recommendation.rentCost.toLocaleString()}/mo</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-neutral-600">Total Cost:</span>
-                  <span className="font-semibold text-primary">${recommendation.totalCost.toLocaleString()}</span>
+                  <span className="text-neutral-600">Est. Total Cost:</span>
+                  <span className="font-semibold text-primary">${recommendation.totalCost.toLocaleString()}/mo</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-neutral-600">Transport Score:</span>
@@ -122,14 +122,14 @@ export default function PreviewSection({
                 <div className="mt-4 p-3 bg-neutral-50 rounded-lg border-2 border-dashed border-neutral-300">
                   <div className="flex items-center gap-2 mb-2">
                     <Lock className="h-4 w-4 text-neutral-500" />
-                    <span className="text-sm font-medium text-neutral-700">Premium Details Available</span>
+                    <span className="text-sm font-medium text-neutral-700">Detailed Cost Analysis Available</span>
                   </div>
                   <ul className="text-xs text-neutral-600 space-y-1">
-                    <li>• Hidden costs analysis & utility estimates</li>
-                    <li>• Detailed safety ratings & crime statistics</li>
-                    <li>• School ratings & education quality</li>
-                    <li>• Local amenities & community insights</li>
-                    <li>• Transportation route optimization</li>
+                    <li>• Utility cost breakdowns & hidden expenses</li>
+                    <li>• Detailed safety ratings & neighborhood data</li>
+                    <li>• School quality & education costs</li>
+                    <li>• Local amenities & service costs</li>
+                    <li>• Transportation cost optimization</li>
                   </ul>
                 </div>
               )}
@@ -154,23 +154,23 @@ export default function PreviewSection({
         <CardContent className="text-center">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <div>
-              <h4 className="font-semibold mb-3">Basic Report:</h4>
+              <h4 className="font-semibold mb-3">Basic Cost Report:</h4>
               <ul className="text-sm text-neutral-600 space-y-1">
-                <li>✓ Basic rent and cost estimates</li>
-                <li>✓ General neighborhood descriptions</li>
-                <li>✓ Basic transportation scores</li>
-                <li>✓ Simple match scoring</li>
+                <li>✓ Basic housing cost estimates</li>
+                <li>✓ General neighborhood overviews</li>
+                <li>✓ Basic transportation costs</li>
+                <li>✓ Simple affordability scoring</li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-3">Detailed Report:</h4>
+              <h4 className="font-semibold mb-3">Detailed Cost Analysis:</h4>
               <ul className="text-sm text-neutral-600 space-y-1">
-                <li>✓ Hidden costs & utility breakdowns</li>
-                <li>✓ Detailed safety & crime analysis</li>
-                <li>✓ School ratings & education quality</li>
-                <li>✓ Local amenities & community data</li>
-                <li>✓ Transportation route optimization</li>
-                <li>✓ Market trends & price predictions</li>
+                <li>✓ Utility cost breakdowns & hidden expenses</li>
+                <li>✓ Detailed safety data & insurance costs</li>
+                <li>✓ School costs & education expenses</li>
+                <li>✓ Local service costs & amenity pricing</li>
+                <li>✓ Transportation cost optimization</li>
+                <li>✓ Market trends & budget projections</li>
               </ul>
             </div>
           </div>
