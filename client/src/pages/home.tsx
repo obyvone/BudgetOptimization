@@ -1,12 +1,13 @@
 import { useState } from "react";
 import WelcomeSection from "@/components/welcome-section";
 import AssessmentForm from "@/components/assessment-form";
+import PreviewSection from "@/components/preview-section";
 import ResultsSection from "@/components/results-section";
 import { Globe, HelpCircle, Home } from "lucide-react";
 import type { RecommendationResult } from "@/lib/types";
 
 export default function HomePage() {
-  const [currentView, setCurrentView] = useState<"welcome" | "assessment" | "results">("welcome");
+  const [currentView, setCurrentView] = useState<"welcome" | "assessment" | "preview" | "results">("welcome");
   const [results, setResults] = useState<RecommendationResult | null>(null);
 
   const handleStartAssessment = () => {
@@ -15,11 +16,21 @@ export default function HomePage() {
 
   const handleAssessmentComplete = (result: RecommendationResult) => {
     setResults(result);
-    setCurrentView("results");
+    setCurrentView("preview");
   };
 
   const handleBackToAssessment = () => {
     setCurrentView("assessment");
+  };
+
+  const handleProceedToResults = () => {
+    setCurrentView("results");
+  };
+
+  const handleUpgradeToPremium = () => {
+    // Mock premium upgrade - in real implementation, this would integrate with payment processing
+    alert("Premium upgrade feature coming soon! This would integrate with a payment processor to unlock detailed neighborhood insights, hidden costs analysis, safety ratings, and school quality data.");
+    setCurrentView("results");
   };
 
   return (
@@ -56,6 +67,15 @@ export default function HomePage() {
         
         {currentView === "assessment" && (
           <AssessmentForm onComplete={handleAssessmentComplete} />
+        )}
+        
+        {currentView === "preview" && results && (
+          <PreviewSection 
+            results={results} 
+            onBackToAssessment={handleBackToAssessment}
+            onProceedToResults={handleProceedToResults}
+            onUpgradeToPremium={handleUpgradeToPremium}
+          />
         )}
         
         {currentView === "results" && results && (

@@ -38,7 +38,7 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
       transportMethod: "",
       transportBudget: "",
       proximities: [],
-      lifestyle: "",
+      lifestyle: [],
       additionalNotes: "",
     },
   });
@@ -124,7 +124,7 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
                       <FormItem>
                         <FormLabel className="flex items-center gap-2">
                           Monthly Budget <span className="text-red-500">*</span>
-                          <Info className="h-4 w-4 text-neutral-400" title="Include all sources of income you'll have available monthly" />
+                          <Info className="h-4 w-4 text-neutral-400" />
                         </FormLabel>
                         <FormControl>
                           <div className="relative">
@@ -457,32 +457,45 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
                   <FormField
                     control={form.control}
                     name="lifestyle"
-                    render={({ field }) => (
+                    render={() => (
                       <FormItem>
-                        <FormLabel>Lifestyle Preferences</FormLabel>
-                        <FormControl>
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {[
-                              { value: "urban", icon: Landmark, label: "Urban Living", desc: "Landmark center, walkable, lots of amenities" },
-                              { value: "suburban", icon: Home, label: "Suburban", desc: "Quieter neighborhoods, more space" },
-                            ].map((option) => (
-                              <button
-                                key={option.value}
-                                type="button"
-                                className={`selection-button text-left ${field.value === option.value ? "selected" : ""}`}
-                                onClick={() => field.onChange(option.value)}
-                              >
-                                <div className="flex items-start space-x-3">
-                                  <option.icon className="text-primary h-5 w-5 mt-1" />
-                                  <div>
-                                    <span className="block font-medium mb-1">{option.label}</span>
-                                    <span className="text-sm text-neutral-600">{option.desc}</span>
+                        <FormLabel>Lifestyle Preferences (Select all that apply)</FormLabel>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          {[
+                            { value: "urban", icon: Landmark, label: "Urban Living", desc: "City center, walkable, lots of amenities" },
+                            { value: "suburban", icon: Home, label: "Suburban", desc: "Quieter neighborhoods, more space" },
+                          ].map((option) => (
+                            <FormField
+                              key={option.value}
+                              control={form.control}
+                              name="lifestyle"
+                              render={({ field }) => (
+                                <FormItem className="flex items-start space-x-3 p-4 border border-neutral-200 rounded-lg hover:bg-neutral-50">
+                                  <FormControl>
+                                    <Checkbox
+                                      checked={field.value?.includes(option.value)}
+                                      onCheckedChange={(checked) => {
+                                        const current = field.value || [];
+                                        if (checked) {
+                                          field.onChange([...current, option.value]);
+                                        } else {
+                                          field.onChange(current.filter((item) => item !== option.value));
+                                        }
+                                      }}
+                                    />
+                                  </FormControl>
+                                  <div className="flex items-start space-x-3">
+                                    <option.icon className="text-primary h-5 w-5 mt-1" />
+                                    <div>
+                                      <FormLabel className="font-medium cursor-pointer">{option.label}</FormLabel>
+                                      <p className="text-sm text-neutral-600">{option.desc}</p>
+                                    </div>
                                   </div>
-                                </div>
-                              </button>
-                            ))}
-                          </div>
-                        </FormControl>
+                                </FormItem>
+                              )}
+                            />
+                          ))}
+                        </div>
                         <FormMessage />
                       </FormItem>
                     )}

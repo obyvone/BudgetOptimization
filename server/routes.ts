@@ -45,7 +45,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           else if (budgetRatio >= 0.9) score += 20; // Slightly over budget
           
           // Lifestyle match (30% weight)
-          if (neighborhood.lifestyle === validatedData.lifestyle) {
+          const userLifestyles = validatedData.lifestyle || [];
+          if (userLifestyles.includes(neighborhood.lifestyle)) {
             score += 30;
           }
           
