@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
-import { ArrowLeft, ArrowRight, Sparkles, User, Users, Home, House, Bed, Building, Bus, Car, Bike, Landmark, Info } from "lucide-react";
+import { ArrowLeft, ArrowRight, Sparkles, User, Users, Home, House, Bed, Building, Bus, Car, Bike, Landmark, Info, Key } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import type { RecommendationResult } from "@/lib/types";
 
@@ -30,6 +30,8 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
     resolver: zodResolver(assessmentFormSchema),
     defaultValues: {
       monthlyBudget: 0,
+      housingIntent: "",
+      downPayment: undefined,
       destination: "",
       householdSize: "",
       householdType: "",
@@ -116,6 +118,40 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
               <div>
                 <h3 className="text-2xl font-bold text-neutral-800 mb-6">Let's Start with the Basics</h3>
                 
+                <FormField
+                  control={form.control}
+                  name="housingIntent"
+                  render={({ field }) => (
+                    <FormItem className="mb-6">
+                      <FormLabel>Housing Goal <span className="text-red-500">*</span></FormLabel>
+                      <FormControl>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          {[
+                            { value: "rent", icon: Home, label: "Rent", desc: "Looking to rent a home or apartment" },
+                            { value: "buy", icon: House, label: "Buy", desc: "Planning to purchase a home" },
+                          ].map((option) => (
+                            <button
+                              key={option.value}
+                              type="button"
+                              className={`selection-button text-left ${field.value === option.value ? "selected" : ""}`}
+                              onClick={() => field.onChange(option.value)}
+                            >
+                              <div className="flex items-start space-x-3">
+                                <option.icon className="text-primary h-5 w-5 mt-1" />
+                                <div>
+                                  <span className="block font-medium mb-1">{option.label}</span>
+                                  <span className="text-sm text-neutral-600">{option.desc}</span>
+                                </div>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <FormField
                     control={form.control}
@@ -123,7 +159,7 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel className="flex items-center gap-2">
-                          Monthly Budget <span className="text-red-500">*</span>
+                          {form.watch("housingIntent") === "buy" ? "Monthly Housing Budget" : "Monthly Budget"} <span className="text-red-500">*</span>
                           <Info className="h-4 w-4 text-neutral-400" />
                         </FormLabel>
                         <FormControl>
@@ -138,11 +174,47 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
                             />
                           </div>
                         </FormControl>
+                        <p className="text-sm text-neutral-600">
+                          {form.watch("housingIntent") === "buy" 
+                            ? "Amount you can afford monthly for mortgage, taxes, and insurance"
+                            : "Include all sources of income you'll have available monthly"
+                          }
+                        </p>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
-                  
+
+                  {form.watch("housingIntent") === "buy" && (
+                    <FormField
+                      control={form.control}
+                      name="downPayment"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Down Payment Available</FormLabel>
+                          <FormControl>
+                            <div className="relative">
+                              <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-500">$</span>
+                              <Input
+                                type="number"
+                                placeholder="50,000"
+                                className="pl-8"
+                                {...field}
+                                onChange={(e) => field.onChange(Number(e.target.value) || undefined)}
+                              />
+                            </div>
+                          </FormControl>
+                          <p className="text-sm text-neutral-600">
+                            Cash available for down payment (recommended minimum 5-20%)
+                          </p>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
                   <FormField
                     control={form.control}
                     name="destination"
