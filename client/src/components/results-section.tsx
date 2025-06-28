@@ -5,6 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import { ArrowLeft, Download, HandHeart, CreditCard, Users } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/hooks/use-language";
 import jsPDF from "jspdf";
 import type { RecommendationResult } from "@/lib/types";
 
@@ -20,6 +21,7 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
   const [selectedNeighborhoods, setSelectedNeighborhoods] = useState<number[]>([]);
   const [showComparison, setShowComparison] = useState(false);
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   const handleExportResults = () => {
     try {
@@ -217,20 +219,20 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
           className="mb-4"
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to Assessment
+          {t.backToAssessment}
         </Button>
         
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="text-3xl font-bold text-neutral-800">Your Personalized Recommendations</h2>
+            <h2 className="text-3xl font-bold text-neutral-800">{t.resultsTitle}</h2>
             <p className="text-neutral-600 mt-2">
-              Showing {filteredRecommendations.length} of {results.recommendations.length} neighborhoods
+              Showing {filteredRecommendations.length} of {results.recommendations.length} {t.resultsDescription}
               {budgetFilter !== "all" || transitFilter !== "all" ? " (filtered)" : ""}
             </p>
           </div>
           <Button onClick={handleExportResults} className="bg-accent hover:bg-accent/90">
             <Download className="mr-2 h-4 w-4" />
-            Export Report
+            {t.exportReport}
           </Button>
         </div>
 

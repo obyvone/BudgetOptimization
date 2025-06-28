@@ -60,6 +60,7 @@ Two main entities define the application's data model:
 - **Results Dashboard**: Interactive dashboard with budget impact indicators and service access ratings
 - **Cost Analysis**: Comprehensive breakdown of living expenses for renters and buyers
 - **Transit & Services Access**: Detailed scoring of walkability, safety, and proximity to essential services
+- **Multilingual Support**: Complete interface translation in English, French, and Spanish with persistent language preferences
 - **Responsive Design**: Mobile-first approach with desktop optimization
 
 ### User Interface Components
@@ -132,6 +133,8 @@ Changelog:
 - June 28, 2025. Implemented comprehensive prioritization features: budget-based filtering, transit access scoring, and real-time neighborhood comparisons
 - June 28, 2025. Added advanced filtering controls with budget fit indicators and transit accessibility levels
 - June 28, 2025. Enhanced results dashboard with service proximity indicators and budget impact alerts
+- June 28, 2025. Implemented multilingual support with English, French, and Spanish translations across all key interface elements
+- June 28, 2025. Added language selector with persistent preferences and automatic browser language detection
 ```
 
 ## User Preferences
