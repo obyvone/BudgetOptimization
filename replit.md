@@ -1,8 +1,8 @@
-# Budget Buddy - Settlement Planning Tool
+# BoT buddy - Budget Optimization Tool
 
 ## Overview
 
-Budget Buddy is a full-stack web application designed to help newcomers and residents find suitable neighborhoods based on their budget and lifestyle preferences. The application provides personalized recommendations by analyzing user requirements against a database of neighborhoods with detailed cost and lifestyle information.
+BoT buddy (Budget Optimization Tool) is a full-stack web application designed to help newcomers and residents find suitable neighborhoods based on their budget and lifestyle preferences. The application provides personalized recommendations by analyzing user requirements against a database of neighborhoods with detailed cost and lifestyle information.
 
 ## System Architecture
 

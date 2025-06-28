@@ -14,9 +14,9 @@ export default function WelcomeSection({ onStartAssessment }: WelcomeSectionProp
         className="w-full max-w-2xl mx-auto rounded-xl shadow-lg h-64 object-cover mb-6"
       />
       
-      <h2 className="text-3xl font-bold text-neutral-800 mb-4">Welcome to Your New Home Planning Journey</h2>
+      <h2 className="text-3xl font-bold text-neutral-800 mb-4">Welcome to BoT buddy</h2>
       <p className="text-lg text-neutral-600 max-w-3xl mx-auto mb-6">
-        Finding the right place to live in a new city can be overwhelming. Our tool helps you discover neighborhoods that fit your budget and lifestyle, making your settlement journey smoother and more confident.
+        Your Budget Optimization Tool buddy - helping newcomers discover neighborhoods that perfectly match their budget and lifestyle preferences with smart filtering and real-time comparisons.
       </p>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-8">
