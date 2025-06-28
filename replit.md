@@ -116,6 +116,10 @@ Changelog:
 - June 17, 2025. Initial setup and core functionality implementation
 - June 17, 2025. Added PDF export functionality using jsPDF for downloadable recommendation reports
 - June 17, 2025. Integrated PostgreSQL database with Drizzle ORM, migrated from in-memory to persistent storage
+- June 28, 2025. Enhanced with Nova Scotia neighborhood coverage (8 new areas)
+- June 28, 2025. Implemented multiple lifestyle selection capability (urban + suburban simultaneously)
+- June 28, 2025. Added premium preview page with upgrade prompts and feature comparison
+- June 28, 2025. Bypassed payment system for proof of concept testing - all premium features accessible
 ```
 
 ## User Preferences

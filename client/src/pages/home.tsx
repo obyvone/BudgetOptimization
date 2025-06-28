@@ -28,8 +28,7 @@ export default function HomePage() {
   };
 
   const handleUpgradeToPremium = () => {
-    // Mock premium upgrade - in real implementation, this would integrate with payment processing
-    alert("Premium upgrade feature coming soon! This would integrate with a payment processor to unlock detailed neighborhood insights, hidden costs analysis, safety ratings, and school quality data.");
+    // Bypass payment for testing/proof of concept - show detailed results directly
     setCurrentView("results");
   };
 

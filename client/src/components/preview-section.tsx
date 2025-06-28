@@ -141,15 +141,20 @@ export default function PreviewSection({
       {/* Premium Upgrade Section */}
       <Card className="bg-gradient-to-r from-primary/5 to-secondary/5 border-primary/20">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl mb-2">Unlock Detailed Insights</CardTitle>
+          <CardTitle className="text-2xl mb-2">Detailed Report Options</CardTitle>
           <p className="text-neutral-600">
-            Get comprehensive neighborhood analysis with hidden costs, safety data, and local insights
+            Choose between basic overview or comprehensive neighborhood analysis
           </p>
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mt-4">
+            <p className="text-sm text-blue-700 font-medium">
+              🧪 Testing Mode: Premium features available for proof of concept evaluation
+            </p>
+          </div>
         </CardHeader>
         <CardContent className="text-center">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <div>
-              <h4 className="font-semibold mb-3">What You Get Free:</h4>
+              <h4 className="font-semibold mb-3">Basic Report:</h4>
               <ul className="text-sm text-neutral-600 space-y-1">
                 <li>✓ Basic rent and cost estimates</li>
                 <li>✓ General neighborhood descriptions</li>
@@ -158,7 +163,7 @@ export default function PreviewSection({
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-3">Premium Features:</h4>
+              <h4 className="font-semibold mb-3">Detailed Report:</h4>
               <ul className="text-sm text-neutral-600 space-y-1">
                 <li>✓ Hidden costs & utility breakdowns</li>
                 <li>✓ Detailed safety & crime analysis</li>
@@ -176,7 +181,7 @@ export default function PreviewSection({
               variant="outline"
               size="lg"
             >
-              Continue with Free Report
+              View Basic Report
             </Button>
             <Button 
               onClick={onUpgradeToPremium}
@@ -184,12 +189,12 @@ export default function PreviewSection({
               className="bg-gradient-to-r from-primary to-secondary hover:opacity-90"
             >
               <Shield className="mr-2 h-4 w-4" />
-              Upgrade to Premium Report - $9.99
+              View Detailed Report (Test Mode)
             </Button>
           </div>
           
           <p className="text-xs text-neutral-500 mt-4">
-            Premium reports include detailed analysis based on real market data and government statistics
+            In production: Detailed reports would require payment for comprehensive market data access
           </p>
         </CardContent>
       </Card>
