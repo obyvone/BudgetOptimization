@@ -2,7 +2,7 @@
 
 ## Overview
 
-BoT buddy (Budget Optimization Tool) is a full-stack web application designed to help newcomers and residents find suitable neighborhoods based on their budget and lifestyle preferences. The application provides personalized recommendations by analyzing user requirements against a database of neighborhoods with detailed cost and lifestyle information.
+BoT buddy (Budget Optimization Tool) by OBY Creations is an AI-powered decision-making companion that answers the critical question: "Can I actually afford to live here?" Designed for newcomers, renters, homebuyers, and people relocating within communities, it provides personalized, real-time affordability insights that replace outdated stats and word-of-mouth with clear, customized cost breakdowns tailored to unique lifestyles and budgets.
 
 ## System Architecture
 

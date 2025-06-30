@@ -225,6 +225,7 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-3xl font-bold text-neutral-800">{t.resultsTitle}</h2>
+            <p className="text-base text-neutral-500 mb-2 italic">{t.resultsSubtitle}</p>
             <p className="text-neutral-600 mt-2">
               Showing {filteredRecommendations.length} of {results.recommendations.length} {t.resultsDescription}
               {budgetFilter !== "all" || transitFilter !== "all" ? " (filtered)" : ""}

@@ -64,6 +64,7 @@ export interface Translation {
   // Results section
   resultsTitle: string;
   resultsDescription: string;
+  resultsSubtitle: string;
   exportReport: string;
   backToAssessment: string;
   viewDetails: string;
@@ -187,8 +188,9 @@ export const translations: Record<string, Translation> = {
     lifestyle: "Lifestyle Preferences",
     additionalNotes: "Additional Notes",
     
-    resultsTitle: "Your Personalized Recommendations",
-    resultsDescription: "neighborhoods",
+    resultsTitle: "Your Smart Affordability Analysis",
+    resultsDescription: "communities",
+    resultsSubtitle: "Personalized recommendations to help you live confidently, sustainably, and affordably",
     exportReport: "Export Report",
     backToAssessment: "Back to Assessment",
     viewDetails: "View Details & Listings",
@@ -304,8 +306,9 @@ export const translations: Record<string, Translation> = {
     lifestyle: "Préférences de Style de Vie",
     additionalNotes: "Notes Supplémentaires",
     
-    resultsTitle: "Vos Recommandations Personnalisées",
-    resultsDescription: "quartiers",
+    resultsTitle: "Votre Analyse d'Accessibilité Intelligente",
+    resultsDescription: "communautés",
+    resultsSubtitle: "Recommandations personnalisées pour vous aider à vivre avec confiance, de manière durable et abordable",
     exportReport: "Exporter le Rapport",
     backToAssessment: "Retour à l'Évaluation",
     viewDetails: "Voir Détails et Annonces",
@@ -377,12 +380,12 @@ export const translations: Record<string, Translation> = {
     welcomeSubtitle: "Tu compañero de toma de decisiones impulsado por IA para una vida confiante, sostenible y asequible.",
     startAssessment: "Obtener Mi Análisis de Asequibilidad",
     
-    costEstimation: "Estimación de Costos",
-    costEstimationDesc: "Obtén estimaciones realistas para vivienda, transporte y gastos de vida diarios",
-    areaAnalysis: "Análisis de Área",
-    areaAnalysisDesc: "Compara vecindarios basado en costos de vida y factores de estilo de vida",
-    budgetPlanning: "Planificación Presupuestaria",
-    budgetPlanningDesc: "Recibe estimaciones personalizadas e ideas presupuestarias",
+    costEstimation: "Desglose Personalizado de Costos",
+    costEstimationDesc: "Obtén estimaciones claras y personalizadas para costos de vivienda y alimentación adaptadas a tu estilo de vida único",
+    areaAnalysis: "Coincidencia Inteligente de Comunidad",
+    areaAnalysisDesc: "Encuentra comunidades que se ajusten a tu vida, no solo a tus sueños, con recomendaciones impulsadas por IA",
+    budgetPlanning: "Información de Asequibilidad en Tiempo Real",
+    budgetPlanningDesc: "Accede a alternativas de ahorro y servicios cercanos cuando los presupuestos son ajustados",
     
     assessmentTitle: "Evaluación Presupuestaria",
     step: "Paso",
@@ -421,8 +424,9 @@ export const translations: Record<string, Translation> = {
     lifestyle: "Preferencias de Estilo de Vida",
     additionalNotes: "Notas Adicionales",
     
-    resultsTitle: "Tus Recomendaciones Personalizadas",
-    resultsDescription: "vecindarios",
+    resultsTitle: "Tu Análisis Inteligente de Asequibilidad",
+    resultsDescription: "comunidades",
+    resultsSubtitle: "Recomendaciones personalizadas para ayudarte a vivir con confianza, de manera sostenible y asequible",
     exportReport: "Exportar Reporte",
     backToAssessment: "Volver a Evaluación",
     viewDetails: "Ver Detalles y Listados",
