@@ -16,9 +16,12 @@ export default function WelcomeSection({ onStartAssessment }: WelcomeSectionProp
         className="w-full max-w-2xl mx-auto rounded-xl shadow-lg h-64 object-cover mb-6"
       />
       
-      <h2 className="text-3xl font-bold text-neutral-800 mb-4">{t.welcomeTitle}</h2>
-      <p className="text-lg text-neutral-600 max-w-3xl mx-auto mb-6">
+      <h2 className="text-4xl font-bold text-neutral-800 mb-4">{t.welcomeTitle}</h2>
+      <p className="text-lg text-neutral-600 max-w-3xl mx-auto mb-4">
         {t.welcomeDescription}
+      </p>
+      <p className="text-base text-neutral-500 max-w-2xl mx-auto mb-6 italic">
+        {t.welcomeSubtitle}
       </p>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-8">

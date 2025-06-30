@@ -6,6 +6,7 @@ export interface Translation {
   // Welcome section
   welcomeTitle: string;
   welcomeDescription: string;
+  welcomeSubtitle: string;
   startAssessment: string;
   
   // Feature cards
@@ -137,16 +138,17 @@ export const translations: Record<string, Translation> = {
     appName: "BoT buddy",
     appSubtitle: "Budget Optimization Tool",
     
-    welcomeTitle: "Welcome to BoT buddy",
-    welcomeDescription: "Your Budget Optimization Tool buddy - helping newcomers discover neighborhoods that perfectly match their budget and lifestyle preferences with smart filtering and real-time comparisons.",
-    startAssessment: "Start Your Budget Assessment",
+    welcomeTitle: "Can I Actually Afford to Live Here?",
+    welcomeDescription: "Stop relying on outdated stats and word of mouth. Get personalized, real-time affordability insights tailored to your unique lifestyle and budget.",
+    welcomeSubtitle: "Your AI-powered decision-making companion for confident, sustainable, and affordable living.",
+    startAssessment: "Get My Affordability Analysis",
     
-    costEstimation: "Cost Estimation",
-    costEstimationDesc: "Get realistic cost estimates for housing, transportation, and daily living expenses",
-    areaAnalysis: "Area Analysis",
-    areaAnalysisDesc: "Compare neighborhoods based on living costs and lifestyle factors",
-    budgetPlanning: "Budget Planning",
-    budgetPlanningDesc: "Receive personalized cost estimates and budgeting insights",
+    costEstimation: "Personalized Cost Breakdown",
+    costEstimationDesc: "Get clear, customized estimates for housing and feeding costs tailored to your unique lifestyle",
+    areaAnalysis: "Smart Community Matching",
+    areaAnalysisDesc: "Find communities that fit your life, not just your dreams, with AI-powered recommendations",
+    budgetPlanning: "Real-Time Affordability Insights",
+    budgetPlanningDesc: "Access cost-saving alternatives and nearby services when budgets are tight",
     
     assessmentTitle: "Budget Assessment",
     step: "Step",
@@ -253,16 +255,17 @@ export const translations: Record<string, Translation> = {
     appName: "BoT buddy",
     appSubtitle: "Outil d'Optimisation Budgétaire",
     
-    welcomeTitle: "Bienvenue sur BoT buddy",
-    welcomeDescription: "Votre compagnon d'optimisation budgétaire - aidant les nouveaux arrivants à découvrir des quartiers qui correspondent parfaitement à leur budget et préférences de style de vie avec filtrage intelligent et comparaisons en temps réel.",
-    startAssessment: "Commencer Votre Évaluation Budgétaire",
+    welcomeTitle: "Puis-je vraiment me permettre de vivre ici?",
+    welcomeDescription: "Arrêtez de vous fier à des statistiques obsolètes et au bouche-à-oreille. Obtenez des informations d'accessibilité personnalisées et en temps réel adaptées à votre style de vie et budget uniques.",
+    welcomeSubtitle: "Votre compagnon de prise de décision alimenté par l'IA pour une vie confiante, durable et abordable.",
+    startAssessment: "Obtenir Mon Analyse d'Accessibilité",
     
-    costEstimation: "Estimation des Coûts",
-    costEstimationDesc: "Obtenez des estimations réalistes pour le logement, transport et dépenses quotidiennes",
-    areaAnalysis: "Analyse de Zone",
-    areaAnalysisDesc: "Comparez les quartiers basés sur les coûts de vie et facteurs de style de vie",
-    budgetPlanning: "Planification Budgétaire",
-    budgetPlanningDesc: "Recevez des estimations personnalisées et conseils budgétaires",
+    costEstimation: "Répartition Personnalisée des Coûts",
+    costEstimationDesc: "Obtenez des estimations claires et personnalisées pour les coûts de logement et d'alimentation adaptées à votre style de vie unique",
+    areaAnalysis: "Correspondance Intelligente de Communauté",
+    areaAnalysisDesc: "Trouvez des communautés qui correspondent à votre vie, pas seulement à vos rêves, avec des recommandations IA",
+    budgetPlanning: "Informations d'Accessibilité en Temps Réel",
+    budgetPlanningDesc: "Accédez à des alternatives économiques et services à proximité quand les budgets sont serrés",
     
     assessmentTitle: "Évaluation Budgétaire",
     step: "Étape",
@@ -369,9 +372,10 @@ export const translations: Record<string, Translation> = {
     appName: "BoT buddy",
     appSubtitle: "Herramienta de Optimización Presupuestaria",
     
-    welcomeTitle: "Bienvenido a BoT buddy",
-    welcomeDescription: "Tu compañero de optimización presupuestaria - ayudando a los recién llegados a descubrir vecindarios que coincidan perfectamente con su presupuesto y preferencias de estilo de vida con filtrado inteligente y comparaciones en tiempo real.",
-    startAssessment: "Comenzar Tu Evaluación Presupuestaria",
+    welcomeTitle: "¿Realmente puedo permitirme vivir aquí?",
+    welcomeDescription: "Deja de depender de estadísticas obsoletas y rumores. Obtén información de asequibilidad personalizada y en tiempo real adaptada a tu estilo de vida y presupuesto únicos.",
+    welcomeSubtitle: "Tu compañero de toma de decisiones impulsado por IA para una vida confiante, sostenible y asequible.",
+    startAssessment: "Obtener Mi Análisis de Asequibilidad",
     
     costEstimation: "Estimación de Costos",
     costEstimationDesc: "Obtén estimaciones realistas para vivienda, transporte y gastos de vida diarios",
