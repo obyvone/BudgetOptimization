@@ -74,7 +74,6 @@ export default function HomePage() {
             results={results} 
             onBackToAssessment={handleBackToAssessment}
             onProceedToResults={handleProceedToResults}
-            onUpgradeToPremium={handleUpgradeToPremium}
           />
         )}
         
