@@ -76,6 +76,31 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
     return totalExpenses + miscellaneousBuffer;
   };
 
+  // Helper function to calculate just the housing cost portion
+  const calculateHousingCost = (neighborhood: any) => {
+    if (results.assessment.housingIntent === 'buy') {
+      const purchasePrice = neighborhood.purchasePrice || 500000;
+      const downPayment = results.assessment.downPayment || 0;
+      const mortgageAmount = purchasePrice - downPayment;
+      
+      const monthlyRate = 0.055 / 12;
+      const numPayments = 25 * 12;
+      
+      let monthlyMortgage = 0;
+      if (mortgageAmount > 0) {
+        monthlyMortgage = mortgageAmount * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / 
+                         (Math.pow(1 + monthlyRate, numPayments) - 1);
+      }
+      
+      const monthlyPropertyTax = (neighborhood.propertyTax || 4000) / 12;
+      const monthlyInsurance = (neighborhood.homeInsurance || 1200) / 12;
+      
+      return monthlyMortgage + monthlyPropertyTax + monthlyInsurance;
+    } else {
+      return neighborhood.rentCost;
+    }
+  };
+
   // Get communities within user's budget
   const getCommunitiesInBudget = () => {
     return results.recommendations.filter(rec => {
@@ -362,88 +387,130 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
           </Button>
         </div>
 
-        {/* Budget Range Overview */}
+        {/* Budget Breakdown & Cost Analysis */}
         <Card className="mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-blue-800">
               <DollarSign className="h-5 w-5" />
-              Monthly Living Costs by Community
+              What Your {formatCurrency(results.assessment.monthlyBudget)} Can Get You
             </CardTitle>
             <p className="text-sm text-blue-600 mt-2">
-              Total monthly expenses including housing, transportation, groceries, utilities & miscellaneous costs
+              Detailed breakdown of monthly living costs and what you can afford in each region
             </p>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {/* Affordable Range */}
-              <div className="bg-white p-4 rounded-lg border border-green-200">
-                <h4 className="font-semibold text-green-700 mb-2">
-                  Budget-Friendly Options
-                </h4>
-                <p className="text-sm text-green-600 mb-3">
-                  {formatCurrency(getAffordableRange().min)} - {formatCurrency(getAffordableRange().max)}
-                </p>
-                <div className="space-y-1">
-                  {getAffordableCommunities().slice(0, 3).map((community, index) => (
-                    <div key={index} className="text-xs text-neutral-600 flex items-center justify-between">
-                      <span>{community.name}</span>
-                      <span className="text-green-600 font-medium">
-                        {formatCurrency(results.assessment.housingIntent === 'buy' ? 
-                          calculateMonthlyBuyingCost(community) : calculateMonthlyRentingCost(community))}
-                      </span>
-                    </div>
-                  ))}
-                  {getAffordableCommunities().length > 3 && (
-                    <p className="text-xs text-neutral-500">+{getAffordableCommunities().length - 3} more</p>
-                  )}
+            {/* Budget Status */}
+            <div className="mb-6 p-4 bg-white rounded-lg border">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                <div className="p-3 bg-green-50 rounded-lg">
+                  <h4 className="font-semibold text-green-700">Communities You Can Afford</h4>
+                  <p className="text-2xl font-bold text-green-600">{getCommunitiesInBudget().length}</p>
+                  <p className="text-sm text-green-600">out of {results.recommendations.length} total</p>
+                </div>
+                <div className="p-3 bg-blue-50 rounded-lg">
+                  <h4 className="font-semibold text-blue-700">Most Affordable Option</h4>
+                  <p className="text-lg font-bold text-blue-600">
+                    {getAffordableCommunities().length > 0 ? formatCurrency(
+                      results.assessment.housingIntent === 'buy' 
+                        ? calculateMonthlyBuyingCost(getAffordableCommunities()[0])
+                        : calculateMonthlyRentingCost(getAffordableCommunities()[0])
+                    ) : 'N/A'}
+                  </p>
+                  <p className="text-sm text-blue-600">
+                    {getAffordableCommunities().length > 0 ? getAffordableCommunities()[0].name : 'No options'}
+                  </p>
+                </div>
+                <div className="p-3 bg-purple-50 rounded-lg">
+                  <h4 className="font-semibold text-purple-700">Premium Range Starts At</h4>
+                  <p className="text-lg font-bold text-purple-600">
+                    {getPremiumCommunities().length > 0 ? formatCurrency(getPremiumRange().min) : 'N/A'}
+                  </p>
+                  <p className="text-sm text-purple-600">
+                    {results.assessment.monthlyBudget < getPremiumRange().min ? 
+                      `Need ${formatCurrency(getPremiumRange().min - results.assessment.monthlyBudget)} more` : 
+                      'Within your reach!'}
+                  </p>
                 </div>
               </div>
+            </div>
 
-              {/* Your Budget Range */}
-              <div className="bg-white p-4 rounded-lg border-2 border-blue-300">
-                <h4 className="font-semibold text-blue-700 mb-2">
-                  Your Budget: {formatCurrency(results.assessment.monthlyBudget)}
-                </h4>
-                <p className="text-sm text-blue-600 mb-3">
-                  {getCommunitiesInBudget().length} communities available
-                </p>
-                <div className="space-y-1">
-                  {getCommunitiesInBudget().slice(0, 3).map((community, index) => (
-                    <div key={index} className="text-xs text-neutral-600 flex items-center justify-between">
-                      <span>{community.name}</span>
-                      <span className="text-blue-600 font-medium">
-                        {formatCurrency(results.assessment.housingIntent === 'buy' ? 
-                          calculateMonthlyBuyingCost(community) : calculateMonthlyRentingCost(community))}
-                      </span>
-                    </div>
-                  ))}
-                  {getCommunitiesInBudget().length > 3 && (
-                    <p className="text-xs text-neutral-500">+{getCommunitiesInBudget().length - 3} more</p>
-                  )}
+            {/* Detailed Cost Breakdown */}
+            {getCommunitiesInBudget().length > 0 && (
+              <div className="mb-6">
+                <h4 className="font-semibold text-neutral-800 mb-4">Sample Monthly Cost Breakdown</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {getCommunitiesInBudget().slice(0, 2).map((community, index) => {
+                    const housingCost = results.assessment.housingIntent === 'buy' 
+                      ? calculateHousingCost(community) 
+                      : community.rentCost;
+                    const totalCost = results.assessment.housingIntent === 'buy' 
+                      ? calculateMonthlyBuyingCost(community) 
+                      : calculateMonthlyRentingCost(community);
+                    const miscBuffer = (housingCost + community.transportCost + community.groceryCost + community.utilityCost) * 0.15;
+                    
+                    return (
+                      <div key={index} className="bg-white p-4 rounded-lg border">
+                        <h5 className="font-semibold text-neutral-700 mb-3">{community.name}</h5>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span>🏠 {results.assessment.housingIntent === 'buy' ? 'Mortgage + Taxes + Insurance' : 'Rent'}:</span>
+                            <span className="font-medium">{formatCurrency(housingCost)}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>🚗 Transportation:</span>
+                            <span className="font-medium">{formatCurrency(community.transportCost)}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>🛒 Groceries:</span>
+                            <span className="font-medium">{formatCurrency(community.groceryCost)}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>⚡ Utilities:</span>
+                            <span className="font-medium">{formatCurrency(community.utilityCost)}</span>
+                          </div>
+                          <div className="flex justify-between border-t pt-2">
+                            <span>💡 Miscellaneous (15%):</span>
+                            <span className="font-medium">{formatCurrency(miscBuffer)}</span>
+                          </div>
+                          <div className="flex justify-between border-t pt-2 font-semibold">
+                            <span>💰 Total Monthly Cost:</span>
+                            <span className={totalCost <= results.assessment.monthlyBudget ? 'text-green-600' : 'text-red-600'}>
+                              {formatCurrency(totalCost)}
+                            </span>
+                          </div>
+                          <div className="flex justify-between text-xs">
+                            <span>Remaining from your budget:</span>
+                            <span className={results.assessment.monthlyBudget - totalCost >= 0 ? 'text-green-600' : 'text-red-600'}>
+                              {formatCurrency(results.assessment.monthlyBudget - totalCost)}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
+            )}
 
-              {/* Premium Range */}
-              <div className="bg-white p-4 rounded-lg border border-purple-200">
-                <h4 className="font-semibold text-purple-700 mb-2">
-                  Premium Communities
-                </h4>
-                <p className="text-sm text-purple-600 mb-3">
-                  {formatCurrency(getPremiumRange().min)}+ per month
-                </p>
-                <div className="space-y-1">
-                  {getPremiumCommunities().slice(0, 3).map((community, index) => (
-                    <div key={index} className="text-xs text-neutral-600 flex items-center justify-between">
-                      <span>{community.name}</span>
-                      <span className="text-purple-600 font-medium">
-                        {formatCurrency(results.assessment.housingIntent === 'buy' ? 
-                          calculateMonthlyBuyingCost(community) : calculateMonthlyRentingCost(community))}
-                      </span>
-                    </div>
-                  ))}
-                  {getPremiumCommunities().length > 3 && (
-                    <p className="text-xs text-neutral-500">+{getPremiumCommunities().length - 3} more</p>
-                  )}
+            {/* Hidden Costs Warning */}
+            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+              <h4 className="font-semibold text-yellow-800 mb-2">💡 Additional Costs to Consider</h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-yellow-700">
+                <div>
+                  <strong>Moving & Setup:</strong>
+                  <ul className="ml-4 list-disc">
+                    <li>Moving truck/service ($500-2000)</li>
+                    <li>Utility deposits ($100-300)</li>
+                    <li>Internet setup ($50-100)</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>Monthly Variables:</strong>
+                  <ul className="ml-4 list-disc">
+                    <li>Personal care ($50-150)</li>
+                    <li>Entertainment ($100-300)</li>
+                    <li>Emergency fund (5-10% of income)</li>
+                  </ul>
                 </div>
               </div>
             </div>

@@ -176,8 +176,8 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
                         </FormControl>
                         <p className="text-sm text-neutral-600">
                           {form.watch("housingIntent") === "buy" 
-                            ? "Amount you can afford monthly for mortgage, taxes, and insurance"
-                            : "Include all sources of income you'll have available monthly"
+                            ? "Your best guess of what you can afford monthly for mortgage, taxes, and insurance"
+                            : "Your best guess of total monthly income available for all living expenses"
                           }
                         </p>
                         <FormMessage />
