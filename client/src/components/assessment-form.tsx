@@ -48,7 +48,8 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
   const createAssessmentMutation = useMutation({
     mutationFn: async (data: AssessmentFormData) => {
       const response = await apiRequest("POST", "/api/assessments", data);
-      return response;
+      const result = await response.json();
+      return result as RecommendationResult;
     },
     onSuccess: (result) => {
       onComplete(result);

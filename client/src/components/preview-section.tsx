@@ -19,6 +19,19 @@ export default function PreviewSection({
   const { t } = useLanguage();
   const { assessment } = results;
 
+  // Handle case where assessment might be undefined
+  if (!assessment) {
+    return (
+      <div className="max-w-4xl mx-auto text-center">
+        <p className="text-lg text-neutral-600">Loading assessment data...</p>
+        <Button onClick={onBackToAssessment} className="mt-4">
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back to Assessment
+        </Button>
+      </div>
+    );
+  }
+
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-CA', {
       style: 'currency',
