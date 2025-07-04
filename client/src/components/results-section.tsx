@@ -33,7 +33,7 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
     }).format(amount);
   };
 
-  // Helper function to calculate monthly buying cost
+  // Helper function to calculate total monthly living cost for buying
   const calculateMonthlyBuyingCost = (neighborhood: any) => {
     const purchasePrice = neighborhood.purchasePrice || 500000;
     const downPayment = results.assessment.downPayment || 0;
@@ -52,8 +52,28 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
     const monthlyPropertyTax = (neighborhood.propertyTax || 4000) / 12;
     const monthlyInsurance = (neighborhood.homeInsurance || 1200) / 12;
     
-    return monthlyMortgage + monthlyPropertyTax + monthlyInsurance + 
-           neighborhood.transportCost + neighborhood.groceryCost + neighborhood.utilityCost;
+    // Total housing costs
+    const housingCosts = monthlyMortgage + monthlyPropertyTax + monthlyInsurance;
+    
+    // Other living expenses
+    const otherExpenses = neighborhood.transportCost + neighborhood.groceryCost + neighborhood.utilityCost;
+    
+    // Add 15% buffer for miscellaneous expenses (personal care, entertainment, savings, etc.)
+    const miscellaneousBuffer = (housingCosts + otherExpenses) * 0.15;
+    
+    return housingCosts + otherExpenses + miscellaneousBuffer;
+  };
+
+  // Helper function to calculate total monthly living cost for renting
+  const calculateMonthlyRentingCost = (neighborhood: any) => {
+    // Total living expenses including rent
+    const totalExpenses = neighborhood.rentCost + neighborhood.transportCost + 
+                         neighborhood.groceryCost + neighborhood.utilityCost;
+    
+    // Add 15% buffer for miscellaneous expenses (personal care, entertainment, savings, etc.)
+    const miscellaneousBuffer = totalExpenses * 0.15;
+    
+    return totalExpenses + miscellaneousBuffer;
   };
 
   // Get communities within user's budget
@@ -61,7 +81,7 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
     return results.recommendations.filter(rec => {
       const monthlyCost = results.assessment.housingIntent === 'buy' 
         ? calculateMonthlyBuyingCost(rec) 
-        : rec.totalCost;
+        : calculateMonthlyRentingCost(rec);
       return monthlyCost <= results.assessment.monthlyBudget;
     });
   };
@@ -71,10 +91,10 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
     const sortedByCost = [...results.recommendations].sort((a, b) => {
       const aCost = results.assessment.housingIntent === 'buy' 
         ? calculateMonthlyBuyingCost(a) 
-        : a.totalCost;
+        : calculateMonthlyRentingCost(a);
       const bCost = results.assessment.housingIntent === 'buy' 
         ? calculateMonthlyBuyingCost(b) 
-        : b.totalCost;
+        : calculateMonthlyRentingCost(b);
       return aCost - bCost;
     });
     const count = Math.ceil(sortedByCost.length * 0.3);
@@ -86,10 +106,10 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
     const sortedByCost = [...results.recommendations].sort((a, b) => {
       const aCost = results.assessment.housingIntent === 'buy' 
         ? calculateMonthlyBuyingCost(a) 
-        : a.totalCost;
+        : calculateMonthlyRentingCost(a);
       const bCost = results.assessment.housingIntent === 'buy' 
         ? calculateMonthlyBuyingCost(b) 
-        : b.totalCost;
+        : calculateMonthlyRentingCost(b);
       return bCost - aCost;
     });
     const count = Math.ceil(sortedByCost.length * 0.3);
@@ -104,7 +124,7 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
     const costs = affordable.map(community => 
       results.assessment.housingIntent === 'buy' 
         ? calculateMonthlyBuyingCost(community) 
-        : community.totalCost
+        : calculateMonthlyRentingCost(community)
     );
     return {
       min: Math.min(...costs),
@@ -120,7 +140,7 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
     const costs = premium.map(community => 
       results.assessment.housingIntent === 'buy' 
         ? calculateMonthlyBuyingCost(community) 
-        : community.totalCost
+        : calculateMonthlyRentingCost(community)
     );
     return {
       min: Math.min(...costs),
@@ -347,8 +367,11 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-blue-800">
               <DollarSign className="h-5 w-5" />
-              Regional Cost Overview
+              Monthly Living Costs by Community
             </CardTitle>
+            <p className="text-sm text-blue-600 mt-2">
+              Total monthly expenses including housing, transportation, groceries, utilities & miscellaneous costs
+            </p>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -366,7 +389,7 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
                       <span>{community.name}</span>
                       <span className="text-green-600 font-medium">
                         {formatCurrency(results.assessment.housingIntent === 'buy' ? 
-                          calculateMonthlyBuyingCost(community) : community.totalCost)}
+                          calculateMonthlyBuyingCost(community) : calculateMonthlyRentingCost(community))}
                       </span>
                     </div>
                   ))}
@@ -390,7 +413,7 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
                       <span>{community.name}</span>
                       <span className="text-blue-600 font-medium">
                         {formatCurrency(results.assessment.housingIntent === 'buy' ? 
-                          calculateMonthlyBuyingCost(community) : community.totalCost)}
+                          calculateMonthlyBuyingCost(community) : calculateMonthlyRentingCost(community))}
                       </span>
                     </div>
                   ))}
@@ -414,7 +437,7 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
                       <span>{community.name}</span>
                       <span className="text-purple-600 font-medium">
                         {formatCurrency(results.assessment.housingIntent === 'buy' ? 
-                          calculateMonthlyBuyingCost(community) : community.totalCost)}
+                          calculateMonthlyBuyingCost(community) : calculateMonthlyRentingCost(community))}
                       </span>
                     </div>
                   ))}

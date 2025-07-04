@@ -142,6 +142,8 @@ Changelog:
 - January 2, 2026. Updated location selection to Nova Scotia regions (Halifax, Cape Breton, South Shore, Annapolis Valley, Eastern Shore)
 - January 2, 2026. Modified welcome messaging and branding to emphasize Nova Scotia and Maritime community focus
 - January 2, 2026. Configured backend to automatically filter for Nova Scotia neighborhoods only
+- July 4, 2025. Enhanced budget calculations to include comprehensive monthly living costs: housing, transportation, groceries, utilities, plus 15% buffer for miscellaneous expenses
+- July 4, 2025. Added "Monthly Living Costs by Community" overview section showing budget-friendly, user's budget, and premium community options
 ```
 
 ## User Preferences
