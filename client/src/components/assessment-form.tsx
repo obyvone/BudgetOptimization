@@ -220,20 +220,20 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
                     name="destination"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Destination Province/State <span className="text-red-500">*</span></FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormLabel>Nova Scotia Region <span className="text-red-500">*</span></FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value || "nova-scotia"}>
                           <FormControl>
                             <SelectTrigger>
-                              <SelectValue placeholder="Select your destination" />
+                              <SelectValue placeholder="All of Nova Scotia" />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            <SelectItem value="ontario">Ontario</SelectItem>
-                            <SelectItem value="bc">British Columbia</SelectItem>
-                            <SelectItem value="alberta">Alberta</SelectItem>
-                            <SelectItem value="quebec">Quebec</SelectItem>
-                            <SelectItem value="nova-scotia">Nova Scotia</SelectItem>
-                            <SelectItem value="other">Other</SelectItem>
+                            <SelectItem value="nova-scotia">All of Nova Scotia</SelectItem>
+                            <SelectItem value="halifax-region">Halifax Regional Municipality</SelectItem>
+                            <SelectItem value="cape-breton">Cape Breton Island</SelectItem>
+                            <SelectItem value="south-shore">South Shore</SelectItem>
+                            <SelectItem value="annapolis-valley">Annapolis Valley</SelectItem>
+                            <SelectItem value="eastern-shore">Eastern Shore</SelectItem>
                           </SelectContent>
                         </Select>
                         <FormMessage />

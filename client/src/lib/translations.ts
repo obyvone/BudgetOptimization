@@ -137,11 +137,11 @@ export interface Translation {
 export const translations: Record<string, Translation> = {
   en: {
     appName: "BoT buddy",
-    appSubtitle: "Budget Optimization Tool",
+    appSubtitle: "Nova Scotia Budget Optimization Tool",
     
-    welcomeTitle: "Can I Actually Afford to Live Here?",
-    welcomeDescription: "Stop relying on outdated stats and word of mouth. Get personalized, real-time affordability insights tailored to your unique lifestyle and budget.",
-    welcomeSubtitle: "Your AI-powered decision-making companion for confident, sustainable, and affordable living.",
+    welcomeTitle: "Can I Actually Afford to Live in Nova Scotia?",
+    welcomeDescription: "Stop relying on outdated stats and word of mouth. Get personalized, real-time affordability insights for Nova Scotia communities tailored to your unique lifestyle and budget.",
+    welcomeSubtitle: "Your AI-powered decision-making companion for confident, sustainable, and affordable living in the Maritimes.",
     startAssessment: "Get My Affordability Analysis",
     
     costEstimation: "Personalized Cost Breakdown",
@@ -167,9 +167,9 @@ export const translations: Record<string, Translation> = {
     downPayment: "Down Payment Available",
     downPaymentDesc: "How much do you have available for a down payment?",
     
-    locationStepTitle: "Destination",
-    destination: "Where do you want to live?",
-    destinationDesc: "Select your preferred province or territory",
+    locationStepTitle: "Nova Scotia Region",
+    destination: "Which part of Nova Scotia interests you?",
+    destinationDesc: "Select your preferred region within Nova Scotia",
     
     householdStepTitle: "Household Information",
     householdSize: "Household Size",

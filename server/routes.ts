@@ -5,18 +5,11 @@ import { insertAssessmentSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Get neighborhoods
+  // Get neighborhoods (Nova Scotia focus)
   app.get("/api/neighborhoods", async (req, res) => {
     try {
-      const { province } = req.query;
-      let neighborhoods;
-      
-      if (province && typeof province === 'string') {
-        neighborhoods = await storage.getNeighborhoodsByProvince(province);
-      } else {
-        neighborhoods = await storage.getNeighborhoods();
-      }
-      
+      // Always return Nova Scotia neighborhoods only
+      const neighborhoods = await storage.getNeighborhoodsByProvince("nova-scotia");
       res.json(neighborhoods);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch neighborhoods" });
@@ -29,8 +22,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const validatedData = insertAssessmentSchema.parse(req.body);
       const assessment = await storage.createAssessment(validatedData);
       
-      // Get matching neighborhoods
-      const neighborhoods = await storage.getNeighborhoodsByProvince(validatedData.destination);
+      // Get Nova Scotia neighborhoods (always filter for Nova Scotia)
+      const neighborhoods = await storage.getNeighborhoodsByProvince("nova-scotia");
       
       // Enhanced recommendation algorithm for renters and buyers
       const recommendations = neighborhoods

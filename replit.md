@@ -2,7 +2,7 @@
 
 ## Overview
 
-BoT buddy (Budget Optimization Tool) by OBY Creations is an AI-powered decision-making companion that answers the critical question: "Can I actually afford to live here?" Designed for newcomers, renters, homebuyers, and people relocating within communities, it provides personalized, real-time affordability insights that replace outdated stats and word-of-mouth with clear, customized cost breakdowns tailored to unique lifestyles and budgets.
+BoT buddy (Budget Optimization Tool) by OBY Creations is an AI-powered decision-making companion focused on Nova Scotia that answers the critical question: "Can I actually afford to live in Nova Scotia?" Designed for newcomers, renters, homebuyers, and people relocating within Maritime communities, it provides personalized, real-time affordability insights for Nova Scotia regions that replace outdated stats and word-of-mouth with clear, customized cost breakdowns tailored to unique lifestyles and budgets.
 
 ## System Architecture
 
@@ -138,6 +138,10 @@ Changelog:
 - June 30, 2025. Aligned proof of concept messaging with OBY Creations pitch vision: "Can I actually afford to live here?"
 - June 30, 2025. Updated welcome section and feature cards to emphasize real-time affordability insights over outdated stats
 - June 30, 2025. Enhanced results section to position tool as AI-powered decision-making companion for confident, sustainable, affordable living
+- January 2, 2026. Streamlined application to focus specifically on Nova Scotia for targeted proof of concept
+- January 2, 2026. Updated location selection to Nova Scotia regions (Halifax, Cape Breton, South Shore, Annapolis Valley, Eastern Shore)
+- January 2, 2026. Modified welcome messaging and branding to emphasize Nova Scotia and Maritime community focus
+- January 2, 2026. Configured backend to automatically filter for Nova Scotia neighborhoods only
 ```
 
 ## User Preferences

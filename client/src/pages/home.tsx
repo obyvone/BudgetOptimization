@@ -96,7 +96,7 @@ export default function HomePage() {
                 </div>
                 <span className="text-lg font-bold">BoT buddy</span>
               </div>
-              <p className="text-neutral-300 text-sm">Empowering newcomers to make informed decisions about their new home.</p>
+              <p className="text-neutral-300 text-sm">Empowering newcomers to make informed decisions about living in Nova Scotia.</p>
             </div>
             
             <div>

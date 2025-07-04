@@ -28,14 +28,16 @@ export default function PreviewSection({
     }).format(amount);
   };
 
-  const getProvinceLabel = (province: string) => {
-    const provinceMap: Record<string, string> = {
-      'ontario': t.ontario,
-      'british-columbia': t.britishColumbia,
-      'alberta': t.alberta,
-      'nova-scotia': t.novaScotia,
+  const getRegionLabel = (region: string) => {
+    const regionMap: Record<string, string> = {
+      'nova-scotia': 'All of Nova Scotia',
+      'halifax-region': 'Halifax Regional Municipality',
+      'cape-breton': 'Cape Breton Island',
+      'south-shore': 'South Shore',
+      'annapolis-valley': 'Annapolis Valley',
+      'eastern-shore': 'Eastern Shore',
     };
-    return provinceMap[province] || province;
+    return regionMap[region] || region;
   };
 
   const getHouseholdTypeLabel = (type: string) => {
@@ -137,7 +139,7 @@ export default function PreviewSection({
             <div>
               <span className="font-medium">{t.destination}:</span>
               <Badge variant="outline" className="ml-2">
-                {getProvinceLabel(assessment.destination)}
+                {getRegionLabel(assessment.destination)}
               </Badge>
             </div>
           </CardContent>
