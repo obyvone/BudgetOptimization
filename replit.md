@@ -144,6 +144,8 @@ Changelog:
 - January 2, 2026. Configured backend to automatically filter for Nova Scotia neighborhoods only
 - July 4, 2025. Enhanced budget calculations to include comprehensive monthly living costs: housing, transportation, groceries, utilities, plus 15% buffer for miscellaneous expenses
 - July 4, 2025. Added "Monthly Living Costs by Community" overview section showing budget-friendly, user's budget, and premium community options
+- July 4, 2025. Fixed critical assessment form flow issues: resolved JSX syntax errors, implemented proper step reordering (budget first, then region, location & lifestyle, housing, household, transport, review), prevented automatic form submission on Step 7 review page
+- July 4, 2025. Enhanced preview page stability with null checking and proper API response parsing, made "Generate Recommendations" button require explicit user interaction
 ```
 
 ## User Preferences
