@@ -24,6 +24,7 @@ const TOTAL_STEPS = 7;
 
 export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
   const [currentStep, setCurrentStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
   const form = useForm<AssessmentFormData>({
@@ -52,9 +53,11 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
       return result as RecommendationResult;
     },
     onSuccess: (result) => {
+      setIsSubmitting(false);
       onComplete(result);
     },
     onError: () => {
+      setIsSubmitting(false);
       toast({
         title: "Error",
         description: "Failed to generate recommendations. Please try again.",
@@ -79,7 +82,15 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
   };
 
   const onSubmit = (data: AssessmentFormData) => {
+    console.log("Form submitted with data:", data);
+    if (isSubmitting) return; // Prevent double submission
+    setIsSubmitting(true);
     createAssessmentMutation.mutate(data);
+  };
+
+  const handleGenerateRecommendations = () => {
+    console.log("Generate recommendations button clicked");
+    form.handleSubmit(onSubmit)();
   };
 
   const getFieldsForStep = (step: number) => {
@@ -110,7 +121,7 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
 
       <CardContent className="p-6">
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <form onSubmit={(e) => e.preventDefault()} className="space-y-6">
             {/* Step 1: Monthly Budget */}
             {currentStep === 1 && (
               <div>
@@ -644,11 +655,12 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
                   </Button>
                 ) : (
                   <Button 
-                    type="submit" 
+                    type="button"
+                    onClick={handleGenerateRecommendations}
                     className="bg-secondary hover:bg-secondary/90"
-                    disabled={createAssessmentMutation.isPending}
+                    disabled={createAssessmentMutation.isPending || isSubmitting}
                   >
-                    {createAssessmentMutation.isPending ? (
+                    {createAssessmentMutation.isPending || isSubmitting ? (
                       "Generating..."
                     ) : (
                       <>

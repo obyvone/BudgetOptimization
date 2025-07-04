@@ -20,17 +20,8 @@ export default function PreviewSection({
   const { t } = useLanguage();
   const { assessment } = results;
 
-  // Debug logging to track component lifecycle
-  useEffect(() => {
-    console.log("PreviewSection mounted with results:", results);
-    return () => {
-      console.log("PreviewSection unmounting");
-    };
-  }, [results]);
-
   // Handle case where assessment might be undefined
   if (!assessment) {
-    console.log("Assessment is undefined, showing loading state");
     return (
       <div className="max-w-4xl mx-auto text-center">
         <p className="text-lg text-neutral-600">Loading assessment data...</p>
