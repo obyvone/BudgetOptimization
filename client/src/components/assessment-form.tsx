@@ -20,7 +20,7 @@ interface AssessmentFormProps {
   onComplete: (result: RecommendationResult) => void;
 }
 
-const TOTAL_STEPS = 6;
+const TOTAL_STEPS = 7;
 
 export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
   const [currentStep, setCurrentStep] = useState(1);
@@ -87,12 +87,13 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
 
   const getFieldsForStep = (step: number) => {
     switch (step) {
-      case 1: return ["monthlyBudget", "destination"] as const;
-      case 2: return ["householdSize", "householdType"] as const;
-      case 3: return ["accommodationType"] as const;
-      case 4: return ["transportMethod", "transportBudget"] as const;
-      case 5: return ["lifestyle"] as const;
-      case 6: return [] as const;
+      case 1: return ["monthlyBudget", "housingIntent"] as const;
+      case 2: return ["destination"] as const;
+      case 3: return ["lifestyle", "proximities"] as const;
+      case 4: return ["accommodationType", "housingPriorities"] as const;
+      case 5: return ["householdSize", "householdType"] as const;
+      case 6: return ["transportMethod", "transportBudget"] as const;
+      case 7: return [] as const;
       default: return [] as const;
     }
   };
@@ -214,7 +215,16 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
                   )}
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+
+              </div>
+            )}
+
+            {/* Step 2: Region */}
+            {currentStep === 2 && (
+              <div>
+                <h3 className="text-2xl font-bold text-neutral-800 mb-6">Choose Your Region</h3>
+                
+                <div className="space-y-6">
                   <FormField
                     control={form.control}
                     name="destination"
@@ -244,80 +254,10 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
               </div>
             )}
 
-            {/* Step 2: Household Composition */}
-            {currentStep === 2 && (
-              <div>
-                <h3 className="text-2xl font-bold text-neutral-800 mb-6">Tell Us About Your Household</h3>
-                
-                <div className="space-y-6">
-                  <FormField
-                    control={form.control}
-                    name="householdSize"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Household Size</FormLabel>
-                        <FormControl>
-                          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                            {[
-                              { value: "1", icon: User, label: "Just Me" },
-                              { value: "2", icon: Users, label: "2 People" },
-                              { value: "3-4", icon: Home, label: "3-4 People" },
-                              { value: "5+", icon: House, label: "5+ People" },
-                            ].map((option) => (
-                              <button
-                                key={option.value}
-                                type="button"
-                                className={`selection-button text-center ${field.value === option.value ? "selected" : ""}`}
-                                onClick={() => field.onChange(option.value)}
-                              >
-                                <option.icon className="h-8 w-8 text-neutral-600 mb-2 mx-auto" />
-                                <span className="block text-sm font-medium">{option.label}</span>
-                              </button>
-                            ))}
-                          </div>
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="householdType"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Household Type</FormLabel>
-                        <FormControl>
-                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                            {[
-                              { value: "single", label: "Single Person", desc: "Living independently" },
-                              { value: "family", label: "Family", desc: "With children or dependents" },
-                              { value: "students", label: "Students", desc: "University or college" },
-                            ].map((option) => (
-                              <button
-                                key={option.value}
-                                type="button"
-                                className={`selection-button text-left ${field.value === option.value ? "selected" : ""}`}
-                                onClick={() => field.onChange(option.value)}
-                              >
-                                <span className="block font-medium mb-1">{option.label}</span>
-                                <span className="text-sm text-neutral-600">{option.desc}</span>
-                              </button>
-                            ))}
-                          </div>
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* Step 3: Accommodation Preferences */}
+            {/* Step 3: Location & Lifestyle Preferences */}
             {currentStep === 3 && (
               <div>
-                <h3 className="text-2xl font-bold text-neutral-800 mb-6">Housing Preferences</h3>
+                <h3 className="text-2xl font-bold text-neutral-800 mb-6">Location & Lifestyle Preferences</h3>
                 
                 <div className="space-y-6">
                   <FormField
@@ -403,10 +343,10 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
               </div>
             )}
 
-            {/* Step 4: Transportation */}
+            {/* Step 4: Housing */}
             {currentStep === 4 && (
               <div>
-                <h3 className="text-2xl font-bold text-neutral-800 mb-6">Transportation Needs</h3>
+                <h3 className="text-2xl font-bold text-neutral-800 mb-6">Housing Preferences</h3>
                 
                 <div className="space-y-6">
                   <FormField
