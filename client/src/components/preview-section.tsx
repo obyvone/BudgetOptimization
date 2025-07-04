@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle, Edit, DollarSign, MapPin, Users, Home, Car, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,8 +20,17 @@ export default function PreviewSection({
   const { t } = useLanguage();
   const { assessment } = results;
 
+  // Debug logging to track component lifecycle
+  useEffect(() => {
+    console.log("PreviewSection mounted with results:", results);
+    return () => {
+      console.log("PreviewSection unmounting");
+    };
+  }, [results]);
+
   // Handle case where assessment might be undefined
   if (!assessment) {
+    console.log("Assessment is undefined, showing loading state");
     return (
       <div className="max-w-4xl mx-auto text-center">
         <p className="text-lg text-neutral-600">Loading assessment data...</p>
@@ -277,16 +287,28 @@ export default function PreviewSection({
         </Card>
       </div>
 
-      <div className="flex justify-between items-center">
-        <Button variant="outline" onClick={onBackToAssessment}>
-          <Edit className="mr-2 h-4 w-4" />
-          Edit Assessment
-        </Button>
+      {/* Action Buttons */}
+      <div className="bg-white p-6 rounded-lg border border-neutral-200 shadow-sm">
+        <div className="text-center mb-4">
+          <h4 className="text-lg font-semibold text-neutral-800 mb-2">Ready to see your personalized results?</h4>
+          <p className="text-neutral-600">Click below to generate your affordability analysis based on your preferences.</p>
+        </div>
         
-        <Button onClick={onProceedToResults} className="bg-primary hover:bg-primary/90">
-          Generate My Analysis
-          <ArrowRight className="ml-2 h-4 w-4" />
-        </Button>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button variant="outline" onClick={onBackToAssessment} className="w-full sm:w-auto">
+            <Edit className="mr-2 h-4 w-4" />
+            Edit Assessment
+          </Button>
+          
+          <Button 
+            onClick={onProceedToResults} 
+            className="bg-primary hover:bg-primary/90 text-white w-full sm:w-auto px-8 py-3 text-lg font-medium"
+            size="lg"
+          >
+            Generate My Analysis
+            <ArrowRight className="ml-2 h-5 w-5" />
+          </Button>
+        </div>
       </div>
     </div>
   );
