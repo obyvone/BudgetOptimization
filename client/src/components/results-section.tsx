@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import { ArrowLeft, Download, HandHeart, CreditCard, Users } from "lucide-react";
+import { ArrowLeft, Download, HandHeart, CreditCard, Users, DollarSign } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/hooks/use-language";
 import jsPDF from "jspdf";
@@ -22,6 +22,111 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
   const [showComparison, setShowComparison] = useState(false);
   const { toast } = useToast();
   const { t } = useLanguage();
+
+  // Helper function to format currency
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('en-CA', {
+      style: 'currency',
+      currency: 'CAD',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(amount);
+  };
+
+  // Helper function to calculate monthly buying cost
+  const calculateMonthlyBuyingCost = (neighborhood: any) => {
+    const purchasePrice = neighborhood.purchasePrice || 500000;
+    const downPayment = results.assessment.downPayment || 0;
+    const mortgageAmount = purchasePrice - downPayment;
+    
+    // 5.5% interest rate, 25 year amortization
+    const monthlyRate = 0.055 / 12;
+    const numPayments = 25 * 12;
+    
+    let monthlyMortgage = 0;
+    if (mortgageAmount > 0) {
+      monthlyMortgage = mortgageAmount * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / 
+                       (Math.pow(1 + monthlyRate, numPayments) - 1);
+    }
+    
+    const monthlyPropertyTax = (neighborhood.propertyTax || 4000) / 12;
+    const monthlyInsurance = (neighborhood.homeInsurance || 1200) / 12;
+    
+    return monthlyMortgage + monthlyPropertyTax + monthlyInsurance + 
+           neighborhood.transportCost + neighborhood.groceryCost + neighborhood.utilityCost;
+  };
+
+  // Get communities within user's budget
+  const getCommunitiesInBudget = () => {
+    return results.recommendations.filter(rec => {
+      const monthlyCost = results.assessment.housingIntent === 'buy' 
+        ? calculateMonthlyBuyingCost(rec) 
+        : rec.totalCost;
+      return monthlyCost <= results.assessment.monthlyBudget;
+    });
+  };
+
+  // Get affordable communities (bottom 30% price range)
+  const getAffordableCommunities = () => {
+    const sortedByCost = [...results.recommendations].sort((a, b) => {
+      const aCost = results.assessment.housingIntent === 'buy' 
+        ? calculateMonthlyBuyingCost(a) 
+        : a.totalCost;
+      const bCost = results.assessment.housingIntent === 'buy' 
+        ? calculateMonthlyBuyingCost(b) 
+        : b.totalCost;
+      return aCost - bCost;
+    });
+    const count = Math.ceil(sortedByCost.length * 0.3);
+    return sortedByCost.slice(0, count);
+  };
+
+  // Get premium communities (top 30% price range)
+  const getPremiumCommunities = () => {
+    const sortedByCost = [...results.recommendations].sort((a, b) => {
+      const aCost = results.assessment.housingIntent === 'buy' 
+        ? calculateMonthlyBuyingCost(a) 
+        : a.totalCost;
+      const bCost = results.assessment.housingIntent === 'buy' 
+        ? calculateMonthlyBuyingCost(b) 
+        : b.totalCost;
+      return bCost - aCost;
+    });
+    const count = Math.ceil(sortedByCost.length * 0.3);
+    return sortedByCost.slice(0, count);
+  };
+
+  // Get affordable price range
+  const getAffordableRange = () => {
+    const affordable = getAffordableCommunities();
+    if (affordable.length === 0) return { min: 0, max: 0 };
+    
+    const costs = affordable.map(community => 
+      results.assessment.housingIntent === 'buy' 
+        ? calculateMonthlyBuyingCost(community) 
+        : community.totalCost
+    );
+    return {
+      min: Math.min(...costs),
+      max: Math.max(...costs)
+    };
+  };
+
+  // Get premium price range
+  const getPremiumRange = () => {
+    const premium = getPremiumCommunities();
+    if (premium.length === 0) return { min: 0, max: 0 };
+    
+    const costs = premium.map(community => 
+      results.assessment.housingIntent === 'buy' 
+        ? calculateMonthlyBuyingCost(community) 
+        : community.totalCost
+    );
+    return {
+      min: Math.min(...costs),
+      max: Math.max(...costs)
+    };
+  };
 
   const handleExportResults = () => {
     try {
@@ -236,6 +341,91 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
             {t.exportReport}
           </Button>
         </div>
+
+        {/* Budget Range Overview */}
+        <Card className="mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-blue-800">
+              <DollarSign className="h-5 w-5" />
+              Regional Cost Overview
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {/* Affordable Range */}
+              <div className="bg-white p-4 rounded-lg border border-green-200">
+                <h4 className="font-semibold text-green-700 mb-2">
+                  Budget-Friendly Options
+                </h4>
+                <p className="text-sm text-green-600 mb-3">
+                  {formatCurrency(getAffordableRange().min)} - {formatCurrency(getAffordableRange().max)}
+                </p>
+                <div className="space-y-1">
+                  {getAffordableCommunities().slice(0, 3).map((community, index) => (
+                    <div key={index} className="text-xs text-neutral-600 flex items-center justify-between">
+                      <span>{community.name}</span>
+                      <span className="text-green-600 font-medium">
+                        {formatCurrency(results.assessment.housingIntent === 'buy' ? 
+                          calculateMonthlyBuyingCost(community) : community.totalCost)}
+                      </span>
+                    </div>
+                  ))}
+                  {getAffordableCommunities().length > 3 && (
+                    <p className="text-xs text-neutral-500">+{getAffordableCommunities().length - 3} more</p>
+                  )}
+                </div>
+              </div>
+
+              {/* Your Budget Range */}
+              <div className="bg-white p-4 rounded-lg border-2 border-blue-300">
+                <h4 className="font-semibold text-blue-700 mb-2">
+                  Your Budget: {formatCurrency(results.assessment.monthlyBudget)}
+                </h4>
+                <p className="text-sm text-blue-600 mb-3">
+                  {getCommunitiesInBudget().length} communities available
+                </p>
+                <div className="space-y-1">
+                  {getCommunitiesInBudget().slice(0, 3).map((community, index) => (
+                    <div key={index} className="text-xs text-neutral-600 flex items-center justify-between">
+                      <span>{community.name}</span>
+                      <span className="text-blue-600 font-medium">
+                        {formatCurrency(results.assessment.housingIntent === 'buy' ? 
+                          calculateMonthlyBuyingCost(community) : community.totalCost)}
+                      </span>
+                    </div>
+                  ))}
+                  {getCommunitiesInBudget().length > 3 && (
+                    <p className="text-xs text-neutral-500">+{getCommunitiesInBudget().length - 3} more</p>
+                  )}
+                </div>
+              </div>
+
+              {/* Premium Range */}
+              <div className="bg-white p-4 rounded-lg border border-purple-200">
+                <h4 className="font-semibold text-purple-700 mb-2">
+                  Premium Communities
+                </h4>
+                <p className="text-sm text-purple-600 mb-3">
+                  {formatCurrency(getPremiumRange().min)}+ per month
+                </p>
+                <div className="space-y-1">
+                  {getPremiumCommunities().slice(0, 3).map((community, index) => (
+                    <div key={index} className="text-xs text-neutral-600 flex items-center justify-between">
+                      <span>{community.name}</span>
+                      <span className="text-purple-600 font-medium">
+                        {formatCurrency(results.assessment.housingIntent === 'buy' ? 
+                          calculateMonthlyBuyingCost(community) : community.totalCost)}
+                      </span>
+                    </div>
+                  ))}
+                  {getPremiumCommunities().length > 3 && (
+                    <p className="text-xs text-neutral-500">+{getPremiumCommunities().length - 3} more</p>
+                  )}
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Filter and Sort Controls */}
         <Card className="mb-6">
