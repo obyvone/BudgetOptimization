@@ -30,7 +30,7 @@ export default function PreviewSection({
 
   const getRegionLabel = (region: string) => {
     const regionMap: Record<string, string> = {
-      'nova-scotia': 'All of Nova Scotia',
+      'nova-scotia': 'All regions',
       'halifax-region': 'Halifax Regional Municipality',
       'cape-breton': 'Cape Breton Island',
       'south-shore': 'South Shore',

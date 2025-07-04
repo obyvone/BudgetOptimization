@@ -220,15 +220,15 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
                     name="destination"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Nova Scotia Region <span className="text-red-500">*</span></FormLabel>
+                        <FormLabel>Region <span className="text-red-500">*</span></FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value || "nova-scotia"}>
                           <FormControl>
                             <SelectTrigger>
-                              <SelectValue placeholder="All of Nova Scotia" />
+                              <SelectValue placeholder="All regions" />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            <SelectItem value="nova-scotia">All of Nova Scotia</SelectItem>
+                            <SelectItem value="nova-scotia">All regions</SelectItem>
                             <SelectItem value="halifax-region">Halifax Regional Municipality</SelectItem>
                             <SelectItem value="cape-breton">Cape Breton Island</SelectItem>
                             <SelectItem value="south-shore">South Shore</SelectItem>
