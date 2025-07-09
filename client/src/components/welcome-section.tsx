@@ -20,8 +20,11 @@ export default function WelcomeSection({ onStartAssessment }: WelcomeSectionProp
       <p className="text-lg text-neutral-600 max-w-3xl mx-auto mb-4">
         {t.welcomeDescription}
       </p>
-      <p className="text-base text-neutral-500 max-w-2xl mx-auto mb-6 italic">
+      <p className="text-base text-neutral-500 max-w-2xl mx-auto mb-3 italic">
         {t.welcomeSubtitle}
+      </p>
+      <p className="text-lg font-medium text-primary mb-6">
+        From here to there with a plan.
       </p>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-8">
