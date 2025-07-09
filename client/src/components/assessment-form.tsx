@@ -248,43 +248,34 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
                 <FormField
                   control={form.control}
                   name="proximities"
-                  render={() => (
+                  render={({ field }) => (
                     <FormItem>
                       <FormControl>
                         <div className="grid grid-cols-2 gap-3">
                           {[
                             "downtown", "universities", "hospitals", "shopping", "cultural", "parks"
                           ].map((proximity) => (
-                            <FormField
-                              key={proximity}
-                              control={form.control}
-                              name="proximities"
-                              render={({ field }) => (
-                                <FormItem className="flex items-center space-x-2 p-3 border border-neutral-200 rounded-lg hover:bg-neutral-50">
-                                  <FormControl>
-                                    <Checkbox
-                                      checked={field.value?.includes(proximity)}
-                                      onCheckedChange={(checked) => {
-                                        const current = field.value || [];
-                                        if (checked) {
-                                          field.onChange([...current, proximity]);
-                                        } else {
-                                          field.onChange(current.filter((p) => p !== proximity));
-                                        }
-                                      }}
-                                    />
-                                  </FormControl>
-                                  <FormLabel className="text-sm capitalize cursor-pointer">
-                                    {proximity === "downtown" ? "Downtown/Landmark Center" :
-                                     proximity === "universities" ? "Universities/Colleges" :
-                                     proximity === "hospitals" ? "Hospitals/Healthcare" :
-                                     proximity === "shopping" ? "Shopping Centers" :
-                                     proximity === "cultural" ? "Cultural Communities" :
-                                     proximity === "parks" ? "Parks/Recreation" : proximity}
-                                  </FormLabel>
-                                </FormItem>
-                              )}
-                            />
+                            <div key={proximity} className="flex items-center space-x-2 p-3 border border-neutral-200 rounded-lg hover:bg-neutral-50">
+                              <Checkbox
+                                checked={field.value?.includes(proximity)}
+                                onCheckedChange={(checked) => {
+                                  const current = field.value || [];
+                                  if (checked) {
+                                    field.onChange([...current, proximity]);
+                                  } else {
+                                    field.onChange(current.filter((p) => p !== proximity));
+                                  }
+                                }}
+                              />
+                              <label className="text-sm capitalize cursor-pointer">
+                                {proximity === "downtown" ? "Downtown/Landmark Center" :
+                                 proximity === "universities" ? "Universities/Colleges" :
+                                 proximity === "hospitals" ? "Hospitals/Healthcare" :
+                                 proximity === "shopping" ? "Shopping Centers" :
+                                 proximity === "cultural" ? "Cultural Communities" :
+                                 proximity === "parks" ? "Parks/Recreation" : proximity}
+                              </label>
+                            </div>
                           ))}
                         </div>
                       </FormControl>
@@ -305,7 +296,7 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
                 <FormField
                   control={form.control}
                   name="lifestyle"
-                  render={() => (
+                  render={({ field }) => (
                     <FormItem>
                       <FormControl>
                         <div className="grid grid-cols-1 gap-3">
@@ -314,35 +305,26 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
                             { value: "suburban", icon: Home, label: "Suburban", desc: "Quieter neighborhoods, more space" },
                             { value: "rural", icon: Bike, label: "Rural", desc: "Country living, peace and quiet" },
                           ].map((option) => (
-                            <FormField
-                              key={option.value}
-                              control={form.control}
-                              name="lifestyle"
-                              render={({ field }) => (
-                                <FormItem className="flex items-start space-x-3 p-4 border border-neutral-200 rounded-lg hover:bg-neutral-50">
-                                  <FormControl>
-                                    <Checkbox
-                                      checked={field.value?.includes(option.value)}
-                                      onCheckedChange={(checked) => {
-                                        const current = field.value || [];
-                                        if (checked) {
-                                          field.onChange([...current, option.value]);
-                                        } else {
-                                          field.onChange(current.filter((item) => item !== option.value));
-                                        }
-                                      }}
-                                    />
-                                  </FormControl>
-                                  <div className="flex items-start space-x-3">
-                                    <option.icon className="text-primary h-5 w-5 mt-1" />
-                                    <div>
-                                      <FormLabel className="font-medium cursor-pointer">{option.label}</FormLabel>
-                                      <p className="text-sm text-neutral-600">{option.desc}</p>
-                                    </div>
-                                  </div>
-                                </FormItem>
-                              )}
-                            />
+                            <div key={option.value} className="flex items-start space-x-3 p-4 border border-neutral-200 rounded-lg hover:bg-neutral-50">
+                              <Checkbox
+                                checked={field.value?.includes(option.value)}
+                                onCheckedChange={(checked) => {
+                                  const current = field.value || [];
+                                  if (checked) {
+                                    field.onChange([...current, option.value]);
+                                  } else {
+                                    field.onChange(current.filter((item) => item !== option.value));
+                                  }
+                                }}
+                              />
+                              <div className="flex items-start space-x-3">
+                                <option.icon className="text-primary h-5 w-5 mt-1" />
+                                <div>
+                                  <label className="font-medium cursor-pointer">{option.label}</label>
+                                  <p className="text-sm text-neutral-600">{option.desc}</p>
+                                </div>
+                              </div>
+                            </div>
                           ))}
                         </div>
                       </FormControl>
@@ -407,40 +389,31 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
                 <FormField
                   control={form.control}
                   name="housingPriorities"
-                  render={() => (
+                  render={({ field }) => (
                     <FormItem>
                       <FormControl>
                         <div className="grid grid-cols-2 gap-3">
                           {[
                             "affordable", "safe", "furnished", "utilities", "parking", "pet-friendly"
                           ].map((priority) => (
-                            <FormField
-                              key={priority}
-                              control={form.control}
-                              name="housingPriorities"
-                              render={({ field }) => (
-                                <FormItem className="flex items-center space-x-2 p-3 border border-neutral-200 rounded-lg hover:bg-neutral-50">
-                                  <FormControl>
-                                    <Checkbox
-                                      checked={field.value?.includes(priority)}
-                                      onCheckedChange={(checked) => {
-                                        const current = field.value || [];
-                                        if (checked) {
-                                          if (current.length < 3) {
-                                            field.onChange([...current, priority]);
-                                          }
-                                        } else {
-                                          field.onChange(current.filter((p) => p !== priority));
-                                        }
-                                      }}
-                                    />
-                                  </FormControl>
-                                  <FormLabel className="text-sm capitalize cursor-pointer">
-                                    {priority.replace("-", " ")}
-                                  </FormLabel>
-                                </FormItem>
-                              )}
-                            />
+                            <div key={priority} className="flex items-center space-x-2 p-3 border border-neutral-200 rounded-lg hover:bg-neutral-50">
+                              <Checkbox
+                                checked={field.value?.includes(priority)}
+                                onCheckedChange={(checked) => {
+                                  const current = field.value || [];
+                                  if (checked) {
+                                    if (current.length < 3) {
+                                      field.onChange([...current, priority]);
+                                    }
+                                  } else {
+                                    field.onChange(current.filter((p) => p !== priority));
+                                  }
+                                }}
+                              />
+                              <label className="text-sm capitalize cursor-pointer">
+                                {priority.replace("-", " ")}
+                              </label>
+                            </div>
                           ))}
                         </div>
                       </FormControl>
