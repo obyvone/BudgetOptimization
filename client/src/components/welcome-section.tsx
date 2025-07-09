@@ -1,6 +1,7 @@
 import { Calculator, MapPin, Lightbulb, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/hooks/use-language";
+import heroImage from "@/assets/hero-image.svg";
 
 interface WelcomeSectionProps {
   onStartAssessment: () => void;
@@ -11,9 +12,9 @@ export default function WelcomeSection({ onStartAssessment }: WelcomeSectionProp
   return (
     <div className="text-center mb-8">
       <img 
-        src="https://images.unsplash.com/photo-1541795795328-f073b763494e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" 
-        alt="Beautiful Nova Scotia coastline and maritime community for budget planning" 
-        className="w-full max-w-2xl mx-auto rounded-xl shadow-lg h-64 object-cover mb-6"
+        src={heroImage} 
+        alt="From Here to There - With a Plan: Global relocation journey with smart budget planning for Nova Scotia" 
+        className="w-full max-w-4xl mx-auto rounded-xl shadow-lg h-80 object-contain mb-6 bg-gradient-to-b from-blue-50 to-white"
       />
       
       <h2 className="text-4xl font-bold text-neutral-800 mb-4">{t.welcomeTitle}</h2>
