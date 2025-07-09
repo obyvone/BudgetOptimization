@@ -146,6 +146,10 @@ Changelog:
 - July 4, 2025. Added "Monthly Living Costs by Community" overview section showing budget-friendly, user's budget, and premium community options
 - July 4, 2025. Fixed critical assessment form flow issues: resolved JSX syntax errors, implemented proper step reordering (budget first, then region, location & lifestyle, housing, household, transport, review), prevented automatic form submission on Step 7 review page
 - July 4, 2025. Enhanced preview page stability with null checking and proper API response parsing, made "Generate Recommendations" button require explicit user interaction
+- July 9, 2025. Resolved persistent runtime error by eliminating nested FormField components that caused React Hook Form conflicts
+- July 9, 2025. Successfully implemented horizontal assessment form layout with questions on left and response fields on right as requested
+- July 9, 2025. Added functional reset button to clear form data for fresh testing, maintaining all form validation and error handling
+- July 9, 2025. Confirmed stable form operation with all original assessment questions restored in simplified, error-free structure
 ```
 
 ## User Preferences
