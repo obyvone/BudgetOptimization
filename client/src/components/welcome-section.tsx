@@ -10,16 +10,15 @@ export default function WelcomeSection({ onStartAssessment }: WelcomeSectionProp
   const { t } = useLanguage();
   return (
     <div className="text-center mb-8">
-      <p className="text-lg font-medium text-primary mb-6">
-        From here to there with a plan.
-      </p>
-      
       <img 
         src="https://images.unsplash.com/photo-1541795795328-f073b763494e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" 
         alt="Beautiful Nova Scotia coastline and maritime community for budget planning" 
         className="w-full max-w-2xl mx-auto rounded-xl shadow-lg h-64 object-cover mb-6"
       />
       
+      <p className="text-lg font-medium text-primary mb-3">
+        From here to there with a plan.
+      </p>
       <h2 className="text-4xl font-bold text-neutral-800 mb-4">{t.welcomeTitle}</h2>
       <p className="text-lg text-neutral-600 max-w-3xl mx-auto mb-4">
         {t.welcomeDescription}
