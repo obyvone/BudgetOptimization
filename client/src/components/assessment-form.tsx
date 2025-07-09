@@ -26,18 +26,18 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
   const form = useForm<AssessmentFormData>({
     resolver: zodResolver(assessmentFormSchema),
     defaultValues: {
-      monthlyBudget: 0,
-      housingIntent: "",
+      monthlyBudget: 2000,
+      housingIntent: "rent",
       downPayment: undefined,
-      destination: "",
-      householdSize: "",
-      householdType: "",
-      accommodationType: "",
+      destination: "nova-scotia",
+      householdSize: "1",
+      householdType: "single",
+      accommodationType: "1-bedroom",
       housingPriorities: [],
-      transportMethod: "",
-      transportBudget: "",
+      transportMethod: "transit",
+      transportBudget: "100",
       proximities: [],
-      lifestyle: [],
+      lifestyle: ["urban"],
       additionalNotes: "",
     },
   });
@@ -73,7 +73,16 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
 
   const handleGenerateRecommendations = () => {
     console.log("Generate recommendations button clicked");
-    form.handleSubmit(onSubmit)();
+    try {
+      form.handleSubmit(onSubmit)();
+    } catch (error) {
+      console.error("Form submission error:", error);
+      toast({
+        title: "Error",
+        description: "There was an issue with the form. Please check your inputs and try again.",
+        variant: "destructive",
+      });
+    }
   };
 
 
@@ -627,6 +636,7 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
                           placeholder="Any special considerations, accessibility needs, or other preferences..."
                           className="min-h-[100px]"
                           {...field}
+                          value={field.value || ""}
                         />
                       </FormControl>
                       <FormMessage />
