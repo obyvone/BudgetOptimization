@@ -6,87 +6,89 @@
       <stop offset="100%" style="stop-color:#E0F2FE;stop-opacity:1" />
     </linearGradient>
     
-    <radialGradient id="mapGradient" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#10B981;stop-opacity:0.9" />
-      <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+    <radialGradient id="orangeGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FB923C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EA580C;stop-opacity:1" />
     </radialGradient>
-
-    <linearGradient id="plannerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#F8FAFC;stop-opacity:1" />
-    </linearGradient>
+    
+    <radialGradient id="appleGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#EF4444;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#DC2626;stop-opacity:1" />
+    </radialGradient>
+    
+    <radialGradient id="grapeGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:1" />
+    </radialGradient>
+    
+    <radialGradient id="bananaGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FDE047;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FACC15;stop-opacity:1" />
+    </radialGradient>
+    
+    <radialGradient id="limeGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#84CC16;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#65A30D;stop-opacity:1" />
+    </radialGradient>
   </defs>
 
   <!-- Clean background -->
   <rect width="800" height="600" fill="url(#backgroundGradient)"/>
 
-  <!-- Nova Scotia Map (left side) -->
-  <g transform="translate(150,200)">
-    <!-- Simplified Nova Scotia outline -->
-    <path d="M 0 80 Q 20 60 50 65 Q 80 70 120 60 Q 140 65 160 80 Q 180 90 200 85 Q 220 80 240 90 Q 250 100 240 120 Q 230 140 210 145 Q 180 150 150 145 Q 120 140 90 145 Q 60 150 30 140 Q 10 130 0 110 Z" 
-          fill="url(#mapGradient)" stroke="#047857" stroke-width="3"/>
-    
-    <!-- Simple location dots -->
-    <circle cx="80" cy="100" r="6" fill="#DC2626"/>
-    <circle cx="180" cy="120" r="6" fill="#DC2626"/>
-    <circle cx="50" cy="130" r="6" fill="#DC2626"/>
-    
-    <!-- Budget amounts floating near locations -->
-    <text x="90" y="95" fill="#1F2937" font-family="Arial, sans-serif" font-size="16" font-weight="bold">$2,100</text>
-    <text x="190" y="115" fill="#1F2937" font-family="Arial, sans-serif" font-size="16" font-weight="bold">$1,800</text>
-    <text x="60" y="125" fill="#1F2937" font-family="Arial, sans-serif" font-size="16" font-weight="bold">$1,500</text>
+  <!-- Orange -->
+  <circle cx="200" cy="200" r="60" fill="url(#orangeGradient)"/>
+  <ellipse cx="200" cy="200" rx="45" ry="60" fill="url(#orangeGradient)" opacity="0.7"/>
+  <!-- Orange leaf -->
+  <ellipse cx="200" cy="150" rx="8" ry="15" fill="#10B981" transform="rotate(-15 200 150)"/>
+
+  <!-- Apple -->
+  <circle cx="400" cy="180" r="55" fill="url(#appleGradient)"/>
+  <ellipse cx="400" cy="170" rx="50" ry="55" fill="url(#appleGradient)" opacity="0.8"/>
+  <!-- Apple stem -->
+  <rect x="398" y="125" width="4" height="20" fill="#8B4513"/>
+  <!-- Apple leaf -->
+  <ellipse cx="410" cy="135" rx="6" ry="12" fill="#10B981" transform="rotate(30 410 135)"/>
+
+  <!-- Grapes -->
+  <g transform="translate(600,150)">
+    <circle cx="0" cy="0" r="15" fill="url(#grapeGradient)"/>
+    <circle cx="-12" cy="18" r="15" fill="url(#grapeGradient)" opacity="0.9"/>
+    <circle cx="12" cy="18" r="15" fill="url(#grapeGradient)" opacity="0.9"/>
+    <circle cx="0" cy="36" r="15" fill="url(#grapeGradient)" opacity="0.8"/>
+    <circle cx="-12" cy="54" r="15" fill="url(#grapeGradient)" opacity="0.8"/>
+    <circle cx="12" cy="54" r="15" fill="url(#grapeGradient)" opacity="0.8"/>
+    <circle cx="0" cy="72" r="15" fill="url(#grapeGradient)" opacity="0.7"/>
+    <!-- Grape leaf -->
+    <path d="M -5 -20 Q -15 -30 -10 -40 Q 0 -35 5 -40 Q 15 -30 5 -20 Z" fill="#10B981"/>
   </g>
 
-  <!-- Budget Planner (right side) -->
-  <g transform="translate(450,180)">
-    <!-- Clean planner/notebook -->
-    <rect x="0" y="0" width="280" height="200" rx="15" fill="url(#plannerGradient)" stroke="#CBD5E1" stroke-width="2"/>
-    
-    <!-- Planner header -->
-    <rect x="0" y="0" width="280" height="40" rx="15" fill="#3B82F6"/>
-    <text x="140" y="27" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="16" font-weight="bold">Budget Planner</text>
-    
-    <!-- Monthly budget sections -->
-    <g transform="translate(20,60)">
-      <!-- Housing -->
-      <rect x="0" y="0" width="120" height="20" rx="3" fill="#10B981"/>
-      <text x="60" y="14" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Housing $1,400</text>
-      
-      <!-- Transport -->
-      <rect x="0" y="30" width="80" height="20" rx="3" fill="#3B82F6"/>
-      <text x="40" y="44" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Transport $300</text>
-      
-      <!-- Groceries -->
-      <rect x="0" y="60" width="90" height="20" rx="3" fill="#F59E0B"/>
-      <text x="45" y="74" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Groceries $400</text>
-      
-      <!-- Emergency -->
-      <rect x="0" y="90" width="100" height="20" rx="3" fill="#EF4444"/>
-      <text x="50" y="104" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Emergency $500</text>
-    </g>
-    
-    <!-- Total on right side -->
-    <g transform="translate(160,80)">
-      <rect x="0" y="0" width="100" height="60" rx="8" fill="#8B5CF6"/>
-      <text x="50" y="25" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Total Monthly</text>
-      <text x="50" y="45" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="20" font-weight="bold">$2,600</text>
-    </g>
-    
-    <!-- Checkmark -->
-    <circle cx="200" cy="160" r="20" fill="#10B981"/>
-    <text x="200" y="170" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="24" font-weight="bold">✓</text>
+  <!-- Banana -->
+  <g transform="translate(150,350)">
+    <path d="M 0 0 Q 20 -10 50 -5 Q 80 0 100 20 Q 90 35 60 30 Q 30 25 0 20 Z" fill="url(#bananaGradient)"/>
+    <path d="M 5 5 Q 25 -5 45 0 Q 75 5 95 25 Q 85 30 55 25 Q 25 20 5 15 Z" fill="url(#bananaGradient)" opacity="0.7"/>
+    <!-- Banana tip -->
+    <circle cx="100" cy="20" r="8" fill="#8B4513"/>
   </g>
 
-  <!-- Simple connecting element -->
-  <path d="M 400 300 Q 420 290 440 300" stroke="#CBD5E1" stroke-width="3" stroke-dasharray="8,4" fill="none"/>
-  <polygon points="435,295 445,300 435,305 440,300" fill="#CBD5E1"/>
+  <!-- Lime -->
+  <circle cx="500" cy="380" r="45" fill="url(#limeGradient)"/>
+  <ellipse cx="500" cy="380" rx="40" ry="45" fill="url(#limeGradient)" opacity="0.8"/>
+  <!-- Lime highlight -->
+  <ellipse cx="485" cy="365" rx="15" ry="20" fill="white" opacity="0.3"/>
 
-  <!-- Clean title -->
-  <text x="400" y="100" text-anchor="middle" fill="#1F2937" font-family="Arial, sans-serif" font-size="32" font-weight="bold">Budget Planning Made Simple</text>
-  <text x="400" y="130" text-anchor="middle" fill="#64748B" font-family="Arial, sans-serif" font-size="18">See what you can afford in Nova Scotia communities</text>
+  <!-- Cherry -->
+  <g transform="translate(350,400)">
+    <circle cx="0" cy="0" r="20" fill="url(#appleGradient)"/>
+    <circle cx="25" cy="-5" r="20" fill="url(#appleGradient)" opacity="0.9"/>
+    <!-- Cherry stems -->
+    <path d="M 0 -20 Q -5 -35 5 -45" stroke="#10B981" stroke-width="3" fill="none"/>
+    <path d="M 25 -25 Q 30 -40 20 -45" stroke="#10B981" stroke-width="3" fill="none"/>
+  </g>
 
-  <!-- Simple floating elements -->
-  <circle cx="100" cy="120" r="4" fill="#10B981" opacity="0.6"/>
-  <circle cx="700" cy="150" r="5" fill="#3B82F6" opacity="0.5"/>
-  <circle cx="650" cy="450" r="3" fill="#F59E0B" opacity="0.7"/>
+  <!-- Floating elements for depth -->
+  <circle cx="100" cy="120" r="4" fill="#FB923C" opacity="0.6"/>
+  <circle cx="700" cy="100" r="5" fill="#EF4444" opacity="0.5"/>
+  <circle cx="650" cy="450" r="3" fill="#8B5CF6" opacity="0.7"/>
+  <circle cx="50" cy="450" r="6" fill="#84CC16" opacity="0.4"/>
+  <circle cx="750" cy="400" r="4" fill="#FDE047" opacity="0.6"/>
 </svg>
