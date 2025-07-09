@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
-import { ArrowLeft, ArrowRight, Sparkles, User, Users, Home, House, Bed, Building, Bus, Car, Bike, Landmark, Info, Key } from "lucide-react";
+import { ArrowLeft, ArrowRight, Sparkles, User, Users, Home, Bed, Building, Bus, Car, Bike, Landmark, Info, Key } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import type { RecommendationResult } from "@/lib/types";
 
@@ -167,7 +167,7 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
                           <div className="grid grid-cols-1 gap-3">
                             {[
                               { value: "rent", icon: Home, label: "Rent", desc: "Looking to rent a home or apartment" },
-                              { value: "buy", icon: House, label: "Buy", desc: "Planning to purchase a home" },
+                              { value: "buy", icon: Building, label: "Buy", desc: "Planning to purchase a home" },
                             ].map((option) => (
                               <button
                                 key={option.value}
