@@ -11,8 +11,8 @@ export default function WelcomeSection({ onStartAssessment }: WelcomeSectionProp
   return (
     <div className="text-center mb-8">
       <img 
-        src="https://images.unsplash.com/photo-1564061170517-d3907caa96ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" 
-        alt="Halifax waterfront with colorful buildings showcasing Nova Scotia urban living opportunities" 
+        src="https://images.unsplash.com/photo-1605538883456-ad19e8b4b2d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" 
+        alt="Halifax waterfront with historic buildings showcasing Nova Scotia urban living opportunities" 
         className="w-full max-w-2xl mx-auto rounded-xl shadow-lg h-64 object-cover mb-6"
       />
       
