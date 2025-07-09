@@ -1,6 +1,7 @@
 import { Calculator, MapPin, Lightbulb, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/hooks/use-language";
+import halifaxWaterfrontImage from "@assets/IMG_0189_1752028523269.png";
 
 interface WelcomeSectionProps {
   onStartAssessment: () => void;
@@ -11,7 +12,7 @@ export default function WelcomeSection({ onStartAssessment }: WelcomeSectionProp
   return (
     <div className="text-center mb-8">
       <img 
-        src="/attached_assets/IMG_0189_1752028523269.png" 
+        src={halifaxWaterfrontImage} 
         alt="Halifax waterfront with colorful historic houses and downtown skyline showcasing Nova Scotia living opportunities" 
         className="w-full max-w-2xl mx-auto rounded-xl shadow-lg h-64 object-cover mb-6"
       />
