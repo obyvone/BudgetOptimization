@@ -4,7 +4,7 @@ import AssessmentForm from "@/components/assessment-form";
 import PreviewSection from "@/components/preview-section";
 import ResultsSection from "@/components/results-section";
 import LanguageSelector from "@/components/language-selector";
-import { HelpCircle, Home } from "lucide-react";
+import { HelpCircle, Home, Bot, Heart } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
 import type { RecommendationResult } from "@/lib/types";
 
@@ -42,11 +42,16 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                <Home className="text-white h-5 w-5" />
+              <div className="relative w-10 h-10 bg-gradient-to-br from-primary to-primary/80 rounded-lg flex items-center justify-center shadow-md">
+                <Bot className="text-white h-6 w-6" />
+                <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-secondary rounded-full flex items-center justify-center">
+                  <Home className="text-white h-2.5 w-2.5" />
+                </div>
               </div>
               <div>
-                <h1 className="text-xl font-bold text-neutral-800">{t.appName}</h1>
+                <h1 className="text-xl font-bold text-neutral-800">
+                  <span className="text-primary">BoT</span> buddy
+                </h1>
                 <p className="text-sm text-neutral-600">{t.appSubtitle}</p>
               </div>
             </div>
@@ -91,10 +96,15 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
               <div className="flex items-center space-x-3 mb-4">
-                <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                  <Home className="text-white h-4 w-4" />
+                <div className="relative w-8 h-8 bg-gradient-to-br from-primary to-primary/80 rounded-lg flex items-center justify-center shadow-md">
+                  <Bot className="text-white h-5 w-5" />
+                  <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-secondary rounded-full flex items-center justify-center">
+                    <Home className="text-white h-2 w-2" />
+                  </div>
                 </div>
-                <span className="text-lg font-bold">BoT buddy</span>
+                <span className="text-lg font-bold">
+                  <span className="text-primary">BoT</span> buddy
+                </span>
               </div>
               <p className="text-neutral-300 text-sm">Empowering newcomers to make informed decisions about where to live.</p>
             </div>
