@@ -139,7 +139,7 @@ export const translations: Record<string, Translation> = {
     appName: "BoT buddy",
     appSubtitle: "Budget Optimization Tool",
     
-    welcomeTitle: "Can I Actually Afford to Live Here?",
+    welcomeTitle: "From here to there with a plan. Can I actually afford to live here?",
     welcomeDescription: "Stop relying on outdated stats and word of mouth. Get personalized, real-time affordability insights tailored to your unique lifestyle and budget.",
     welcomeSubtitle: "Your AI-powered decision-making companion for confident, sustainable, and affordable living.",
     startAssessment: "Get My Affordability Analysis",
@@ -257,7 +257,7 @@ export const translations: Record<string, Translation> = {
     appName: "BoT buddy",
     appSubtitle: "Outil d'Optimisation Budgétaire",
     
-    welcomeTitle: "Puis-je vraiment me permettre de vivre ici?",
+    welcomeTitle: "D'ici à là avec un plan. Puis-je vraiment me permettre de vivre ici?",
     welcomeDescription: "Arrêtez de vous fier à des statistiques obsolètes et au bouche-à-oreille. Obtenez des informations d'accessibilité personnalisées et en temps réel adaptées à votre style de vie et budget uniques.",
     welcomeSubtitle: "Votre compagnon de prise de décision alimenté par l'IA pour une vie confiante, durable et abordable.",
     startAssessment: "Obtenir Mon Analyse d'Accessibilité",
