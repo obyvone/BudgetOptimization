@@ -76,6 +76,7 @@ export default function AssessmentFormSimple({ onComplete }: AssessmentFormProps
 
   const handleReset = () => {
     form.reset(defaultFormValues);
+    form.clearErrors();
     toast({
       title: "Form Reset",
       description: "All fields have been cleared to start fresh.",
@@ -214,6 +215,39 @@ export default function AssessmentFormSimple({ onComplete }: AssessmentFormProps
               </div>
             </div>
 
+            {/* Down Payment (only for buyers) */}
+            {form.watch("housingIntent") === "buy" && (
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start border-b border-neutral-200 pb-6">
+                <div className="lg:col-span-1">
+                  <h3 className="text-lg font-semibold text-neutral-800 mb-2">Down Payment</h3>
+                  <p className="text-sm text-neutral-600">How much do you have available for a down payment?</p>
+                </div>
+                <div className="lg:col-span-2">
+                  <FormField
+                    control={form.control}
+                    name="downPayment"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormControl>
+                          <div className="relative">
+                            <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-500">$</span>
+                            <Input 
+                              type="number" 
+                              placeholder="50000"
+                              className="pl-8"
+                              {...field}
+                              onChange={(e) => field.onChange(parseInt(e.target.value) || undefined)}
+                            />
+                          </div>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+              </div>
+            )}
+
             {/* Household Size */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start border-b border-neutral-200 pb-6">
               <div className="lg:col-span-1">
@@ -249,6 +283,364 @@ export default function AssessmentFormSimple({ onComplete }: AssessmentFormProps
                             </button>
                           ))}
                         </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* Household Type */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start border-b border-neutral-200 pb-6">
+              <div className="lg:col-span-1">
+                <h3 className="text-lg font-semibold text-neutral-800 mb-2">Household Type</h3>
+                <p className="text-sm text-neutral-600">What best describes your household?</p>
+              </div>
+              <div className="lg:col-span-2">
+                <FormField
+                  control={form.control}
+                  name="householdType"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <div className="grid grid-cols-1 gap-3">
+                          {[
+                            { value: "single", icon: User, label: "Single Person", desc: "Living alone" },
+                            { value: "couple", icon: Users, label: "Couple", desc: "Two adults" },
+                            { value: "family", icon: Home, label: "Family", desc: "Parents with children" },
+                            { value: "shared", icon: Building, label: "Shared Housing", desc: "Roommates or friends" },
+                          ].map((option) => (
+                            <button
+                              key={option.value}
+                              type="button"
+                              className={`p-4 border rounded-lg text-left hover:bg-neutral-50 transition-colors ${
+                                field.value === option.value 
+                                  ? "border-blue-500 bg-blue-50" 
+                                  : "border-neutral-200"
+                              }`}
+                              onClick={() => field.onChange(option.value)}
+                            >
+                              <div className="flex items-start space-x-3">
+                                <option.icon className="text-blue-600 h-5 w-5 mt-1" />
+                                <div>
+                                  <span className="block font-medium mb-1">{option.label}</span>
+                                  <span className="text-sm text-neutral-600">{option.desc}</span>
+                                </div>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* Accommodation Type */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start border-b border-neutral-200 pb-6">
+              <div className="lg:col-span-1">
+                <h3 className="text-lg font-semibold text-neutral-800 mb-2">Accommodation Type</h3>
+                <p className="text-sm text-neutral-600">What type of housing are you looking for?</p>
+              </div>
+              <div className="lg:col-span-2">
+                <FormField
+                  control={form.control}
+                  name="accommodationType"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <div className="grid grid-cols-2 gap-3">
+                          {[
+                            { value: "shared", icon: Bed, label: "Shared Housing", desc: "Room in shared house/apartment" },
+                            { value: "studio", icon: Building, label: "Studio/Bachelor", desc: "Private small apartment" },
+                            { value: "1-bedroom", icon: Home, label: "1-Bedroom Apartment", desc: "Private apartment with separate bedroom" },
+                            { value: "2-bedroom", icon: Building, label: "2+ Bedroom", desc: "Larger apartment or house" },
+                          ].map((option) => (
+                            <button
+                              key={option.value}
+                              type="button"
+                              className={`p-4 border rounded-lg text-left hover:bg-neutral-50 transition-colors ${
+                                field.value === option.value 
+                                  ? "border-blue-500 bg-blue-50" 
+                                  : "border-neutral-200"
+                              }`}
+                              onClick={() => field.onChange(option.value)}
+                            >
+                              <div className="flex items-start space-x-3">
+                                <option.icon className="text-blue-600 h-5 w-5 mt-1" />
+                                <div>
+                                  <span className="block font-medium mb-1">{option.label}</span>
+                                  <span className="text-sm text-neutral-600">{option.desc}</span>
+                                </div>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* Housing Priorities */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start border-b border-neutral-200 pb-6">
+              <div className="lg:col-span-1">
+                <h3 className="text-lg font-semibold text-neutral-800 mb-2">Housing Priorities</h3>
+                <p className="text-sm text-neutral-600">Select up to 3 most important features</p>
+              </div>
+              <div className="lg:col-span-2">
+                <FormField
+                  control={form.control}
+                  name="housingPriorities"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <div className="grid grid-cols-2 gap-3">
+                          {[
+                            "affordable", "safe", "furnished", "utilities", "parking", "pet-friendly"
+                          ].map((priority) => (
+                            <div key={priority} className="flex items-center space-x-2 p-3 border border-neutral-200 rounded-lg hover:bg-neutral-50">
+                              <Checkbox
+                                checked={field.value?.includes(priority)}
+                                onCheckedChange={(checked) => {
+                                  const current = field.value || [];
+                                  if (checked) {
+                                    if (current.length < 3) {
+                                      field.onChange([...current, priority]);
+                                    }
+                                  } else {
+                                    field.onChange(current.filter((p) => p !== priority));
+                                  }
+                                }}
+                              />
+                              <label className="text-sm capitalize cursor-pointer">
+                                {priority.replace("-", " ")}
+                              </label>
+                            </div>
+                          ))}
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* Transportation Method */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start border-b border-neutral-200 pb-6">
+              <div className="lg:col-span-1">
+                <h3 className="text-lg font-semibold text-neutral-800 mb-2">Transportation Method</h3>
+                <p className="text-sm text-neutral-600">How do you prefer to get around?</p>
+              </div>
+              <div className="lg:col-span-2">
+                <FormField
+                  control={form.control}
+                  name="transportMethod"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <div className="grid grid-cols-2 gap-3">
+                          {[
+                            { value: "transit", icon: Bus, label: "Public Transit", desc: "Buses, trains, transit systems" },
+                            { value: "car", icon: Car, label: "Personal Vehicle", desc: "Own car or regular car access" },
+                            { value: "walking", icon: User, label: "Walking", desc: "Prefer to walk most places" },
+                            { value: "cycling", icon: Bike, label: "Cycling", desc: "Bicycle as primary transport" },
+                          ].map((option) => (
+                            <button
+                              key={option.value}
+                              type="button"
+                              className={`p-4 border rounded-lg text-left hover:bg-neutral-50 transition-colors ${
+                                field.value === option.value 
+                                  ? "border-blue-500 bg-blue-50" 
+                                  : "border-neutral-200"
+                              }`}
+                              onClick={() => field.onChange(option.value)}
+                            >
+                              <div className="flex items-start space-x-3">
+                                <option.icon className="text-blue-600 h-5 w-5 mt-1" />
+                                <div>
+                                  <span className="block font-medium mb-1">{option.label}</span>
+                                  <span className="text-sm text-neutral-600">{option.desc}</span>
+                                </div>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* Transportation Budget */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start border-b border-neutral-200 pb-6">
+              <div className="lg:col-span-1">
+                <h3 className="text-lg font-semibold text-neutral-800 mb-2">Transportation Budget</h3>
+                <p className="text-sm text-neutral-600">Monthly budget for transportation costs</p>
+              </div>
+              <div className="lg:col-span-2">
+                <FormField
+                  control={form.control}
+                  name="transportBudget"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <div className="grid grid-cols-2 gap-3">
+                          {[
+                            { value: "50", label: "Under $50", desc: "Minimal transport costs" },
+                            { value: "100", label: "$50-$100", desc: "Public transit pass" },
+                            { value: "200", label: "$100-$200", desc: "Moderate transport budget" },
+                            { value: "300+", label: "$200+", desc: "Car payments, gas, insurance" },
+                          ].map((option) => (
+                            <button
+                              key={option.value}
+                              type="button"
+                              className={`p-4 border rounded-lg text-left hover:bg-neutral-50 transition-colors ${
+                                field.value === option.value 
+                                  ? "border-blue-500 bg-blue-50" 
+                                  : "border-neutral-200"
+                              }`}
+                              onClick={() => field.onChange(option.value)}
+                            >
+                              <div>
+                                <span className="block font-medium mb-1">{option.label}</span>
+                                <span className="text-sm text-neutral-600">{option.desc}</span>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* Important Proximities */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start border-b border-neutral-200 pb-6">
+              <div className="lg:col-span-1">
+                <h3 className="text-lg font-semibold text-neutral-800 mb-2">Important Proximities</h3>
+                <p className="text-sm text-neutral-600">Select all locations and services that are important to be near</p>
+              </div>
+              <div className="lg:col-span-2">
+                <FormField
+                  control={form.control}
+                  name="proximities"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <div className="grid grid-cols-2 gap-3">
+                          {[
+                            "downtown", "universities", "hospitals", "shopping", "cultural", "parks"
+                          ].map((proximity) => (
+                            <div key={proximity} className="flex items-center space-x-2 p-3 border border-neutral-200 rounded-lg hover:bg-neutral-50">
+                              <Checkbox
+                                checked={field.value?.includes(proximity)}
+                                onCheckedChange={(checked) => {
+                                  const current = field.value || [];
+                                  if (checked) {
+                                    field.onChange([...current, proximity]);
+                                  } else {
+                                    field.onChange(current.filter((p) => p !== proximity));
+                                  }
+                                }}
+                              />
+                              <label className="text-sm capitalize cursor-pointer">
+                                {proximity === "downtown" ? "Downtown/Landmark Center" :
+                                 proximity === "universities" ? "Universities/Colleges" :
+                                 proximity === "hospitals" ? "Hospitals/Healthcare" :
+                                 proximity === "shopping" ? "Shopping Centers" :
+                                 proximity === "cultural" ? "Cultural Communities" :
+                                 proximity === "parks" ? "Parks/Recreation" : proximity}
+                              </label>
+                            </div>
+                          ))}
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* Lifestyle Preferences */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start border-b border-neutral-200 pb-6">
+              <div className="lg:col-span-1">
+                <h3 className="text-lg font-semibold text-neutral-800 mb-2">Lifestyle Preferences</h3>
+                <p className="text-sm text-neutral-600">Select all lifestyle types that appeal to you</p>
+              </div>
+              <div className="lg:col-span-2">
+                <FormField
+                  control={form.control}
+                  name="lifestyle"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <div className="grid grid-cols-1 gap-3">
+                          {[
+                            { value: "urban", icon: Landmark, label: "Urban Living", desc: "City center, walkable, lots of amenities" },
+                            { value: "suburban", icon: Home, label: "Suburban", desc: "Quieter neighborhoods, more space" },
+                            { value: "rural", icon: Bike, label: "Rural", desc: "Country living, peace and quiet" },
+                          ].map((option) => (
+                            <div key={option.value} className="flex items-start space-x-3 p-4 border border-neutral-200 rounded-lg hover:bg-neutral-50">
+                              <Checkbox
+                                checked={field.value?.includes(option.value)}
+                                onCheckedChange={(checked) => {
+                                  const current = field.value || [];
+                                  if (checked) {
+                                    field.onChange([...current, option.value]);
+                                  } else {
+                                    field.onChange(current.filter((item) => item !== option.value));
+                                  }
+                                }}
+                              />
+                              <div className="flex items-start space-x-3">
+                                <option.icon className="text-blue-600 h-5 w-5 mt-1" />
+                                <div>
+                                  <label className="font-medium cursor-pointer">{option.label}</label>
+                                  <p className="text-sm text-neutral-600">{option.desc}</p>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* Additional Notes */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+              <div className="lg:col-span-1">
+                <h3 className="text-lg font-semibold text-neutral-800 mb-2">Additional Notes</h3>
+                <p className="text-sm text-neutral-600">Any other preferences or requirements?</p>
+              </div>
+              <div className="lg:col-span-2">
+                <FormField
+                  control={form.control}
+                  name="additionalNotes"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <Textarea 
+                          placeholder="Any special considerations, accessibility needs, or other preferences..."
+                          className="min-h-[100px]"
+                          {...field}
+                          value={field.value || ""}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
