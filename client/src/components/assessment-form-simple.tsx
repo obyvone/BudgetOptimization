@@ -424,7 +424,7 @@ export default function AssessmentFormSimple({ onComplete }: AssessmentFormProps
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start border-b border-neutral-200 pb-6">
               <div className="lg:col-span-1">
                 <h3 className="text-lg font-semibold text-neutral-800 mb-2">Housing Priorities</h3>
-                <p className="text-sm text-neutral-600">Select up to 3 most important features</p>
+                <p className="text-sm text-neutral-600">Select all important features</p>
               </div>
               <div className="lg:col-span-2">
                 <FormField
@@ -443,9 +443,7 @@ export default function AssessmentFormSimple({ onComplete }: AssessmentFormProps
                                 onCheckedChange={(checked) => {
                                   const current = field.value || [];
                                   if (checked) {
-                                    if (current.length < 3) {
-                                      field.onChange([...current, priority]);
-                                    }
+                                    field.onChange([...current, priority]);
                                   } else {
                                     field.onChange(current.filter((p) => p !== priority));
                                   }
@@ -573,7 +571,9 @@ export default function AssessmentFormSimple({ onComplete }: AssessmentFormProps
                       <FormControl>
                         <div className="grid grid-cols-2 gap-3">
                           {[
-                            "downtown", "universities", "hospitals", "shopping", "cultural", "parks"
+                            "downtown", "universities", "hospitals", "shopping", "cultural", "parks",
+                            "bus-station", "elementary-school-english", "elementary-school-french", 
+                            "high-school-english", "high-school-french", "daycares", "community-centers"
                           ].map((proximity) => (
                             <div key={proximity} className="flex items-center space-x-2 p-3 border border-neutral-200 rounded-lg hover:bg-neutral-50">
                               <Checkbox
@@ -593,7 +593,14 @@ export default function AssessmentFormSimple({ onComplete }: AssessmentFormProps
                                  proximity === "hospitals" ? "Hospitals/Healthcare" :
                                  proximity === "shopping" ? "Shopping Centers" :
                                  proximity === "cultural" ? "Cultural Communities" :
-                                 proximity === "parks" ? "Parks/Recreation" : proximity}
+                                 proximity === "parks" ? "Parks/Recreation" :
+                                 proximity === "bus-station" ? "Bus Station/Terminal" :
+                                 proximity === "elementary-school-english" ? "Elementary School (English)" :
+                                 proximity === "elementary-school-french" ? "Elementary School (French)" :
+                                 proximity === "high-school-english" ? "High School (English)" :
+                                 proximity === "high-school-french" ? "High School (French)" :
+                                 proximity === "daycares" ? "Daycares" :
+                                 proximity === "community-centers" ? "Community Centers" : proximity}
                               </label>
                             </div>
                           ))}
