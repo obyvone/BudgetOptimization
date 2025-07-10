@@ -57,7 +57,7 @@ export default function AssessmentFormSimple({ onComplete }: AssessmentFormProps
 
   const form = useForm<AssessmentFormData>({
     resolver: zodResolver(assessmentFormSchema),
-    defaultValues: defaultFormValues,
+    defaultValues: emptyFormValues,
   });
 
   const createAssessmentMutation = useMutation({
