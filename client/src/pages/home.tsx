@@ -68,7 +68,10 @@ export default function HomePage() {
         )}
         
         {currentView === "assessment" && (
-          <AssessmentFormSimple onComplete={handleAssessmentComplete} />
+          <AssessmentFormSimple 
+            onComplete={handleAssessmentComplete} 
+            initialData={results}
+          />
         )}
         
         {currentView === "preview" && results && (

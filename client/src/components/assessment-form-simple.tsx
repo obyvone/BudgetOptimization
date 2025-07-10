@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
@@ -17,9 +17,10 @@ import type { RecommendationResult } from "@/lib/types";
 
 interface AssessmentFormProps {
   onComplete: (result: RecommendationResult) => void;
+  initialData?: RecommendationResult;
 }
 
-export default function AssessmentFormSimple({ onComplete }: AssessmentFormProps) {
+export default function AssessmentFormSimple({ onComplete, initialData }: AssessmentFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
@@ -59,6 +60,26 @@ export default function AssessmentFormSimple({ onComplete }: AssessmentFormProps
     resolver: zodResolver(assessmentFormSchema),
     defaultValues: emptyFormValues,
   });
+
+  // Effect to populate form with initial data when provided
+  useEffect(() => {
+    if (initialData?.assessment) {
+      const assessment = initialData.assessment;
+      form.setValue("monthlyBudget", assessment.monthlyBudget);
+      form.setValue("housingIntent", assessment.housingIntent);
+      form.setValue("downPayment", assessment.downPayment);
+      form.setValue("destination", assessment.destination);
+      form.setValue("householdSize", assessment.householdSize);
+      form.setValue("householdType", assessment.householdType);
+      form.setValue("accommodationType", assessment.accommodationType);
+      form.setValue("housingPriorities", assessment.housingPriorities || []);
+      form.setValue("transportMethod", assessment.transportMethod);
+      form.setValue("transportBudget", assessment.transportBudget);
+      form.setValue("proximities", assessment.proximities || []);
+      form.setValue("lifestyle", assessment.lifestyle || []);
+      form.setValue("additionalNotes", assessment.additionalNotes || "");
+    }
+  }, [initialData, form]);
 
   const createAssessmentMutation = useMutation({
     mutationFn: async (data: AssessmentFormData) => {
