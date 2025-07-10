@@ -78,8 +78,14 @@ export default function AssessmentFormSimple({ onComplete, initialData }: Assess
       form.setValue("proximities", assessment.proximities || []);
       form.setValue("lifestyle", assessment.lifestyle || []);
       form.setValue("additionalNotes", assessment.additionalNotes || "");
+      
+      // Show success message to indicate data was loaded
+      toast({
+        title: "Assessment Data Loaded",
+        description: "Your previous responses have been restored for editing.",
+      });
     }
-  }, [initialData, form]);
+  }, [initialData, form, toast]);
 
   const createAssessmentMutation = useMutation({
     mutationFn: async (data: AssessmentFormData) => {
@@ -144,7 +150,12 @@ export default function AssessmentFormSimple({ onComplete, initialData }: Assess
         <div className="flex justify-between items-center">
           <div>
             <h2 className="text-2xl font-bold text-neutral-800">Assessment Questionnaire</h2>
-            <p className="text-sm text-neutral-600 mt-1">Please provide your preferences and requirements</p>
+            <p className="text-sm text-neutral-600 mt-1">
+              {initialData?.assessment 
+                ? "Editing your previous assessment - modify any fields as needed" 
+                : "Please provide your preferences and requirements"
+              }
+            </p>
           </div>
           <Button 
             type="button" 
