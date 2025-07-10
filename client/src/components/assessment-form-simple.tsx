@@ -75,8 +75,25 @@ export default function AssessmentFormSimple({ onComplete }: AssessmentFormProps
   };
 
   const handleReset = () => {
+    // Reset form to default values
     form.reset(defaultFormValues);
     form.clearErrors();
+    
+    // Force a re-render by setting the values explicitly
+    form.setValue("monthlyBudget", 2000);
+    form.setValue("housingIntent", "rent");
+    form.setValue("downPayment", undefined);
+    form.setValue("destination", "nova-scotia");
+    form.setValue("householdSize", "1");
+    form.setValue("householdType", "single");
+    form.setValue("accommodationType", "1-bedroom");
+    form.setValue("housingPriorities", []);
+    form.setValue("transportMethod", "transit");
+    form.setValue("transportBudget", "100");
+    form.setValue("proximities", []);
+    form.setValue("lifestyle", ["urban"]);
+    form.setValue("additionalNotes", "");
+    
     toast({
       title: "Form Reset",
       description: "All fields have been cleared to start fresh.",
