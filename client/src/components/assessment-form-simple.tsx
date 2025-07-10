@@ -39,6 +39,22 @@ export default function AssessmentFormSimple({ onComplete }: AssessmentFormProps
     additionalNotes: "",
   };
 
+  const emptyFormValues = {
+    monthlyBudget: 0,
+    housingIntent: "" as const,
+    downPayment: undefined,
+    destination: "",
+    householdSize: "",
+    householdType: "",
+    accommodationType: "",
+    housingPriorities: [] as string[],
+    transportMethod: "",
+    transportBudget: "",
+    proximities: [] as string[],
+    lifestyle: [] as string[],
+    additionalNotes: "",
+  };
+
   const form = useForm<AssessmentFormData>({
     resolver: zodResolver(assessmentFormSchema),
     defaultValues: defaultFormValues,
@@ -75,23 +91,23 @@ export default function AssessmentFormSimple({ onComplete }: AssessmentFormProps
   };
 
   const handleReset = () => {
-    // Reset form to default values
-    form.reset(defaultFormValues);
+    // Reset form to completely empty values
+    form.reset(emptyFormValues);
     form.clearErrors();
     
-    // Force a re-render by setting the values explicitly
-    form.setValue("monthlyBudget", 2000);
-    form.setValue("housingIntent", "rent");
+    // Force a re-render by setting empty values explicitly
+    form.setValue("monthlyBudget", 0);
+    form.setValue("housingIntent", "");
     form.setValue("downPayment", undefined);
-    form.setValue("destination", "nova-scotia");
-    form.setValue("householdSize", "1");
-    form.setValue("householdType", "single");
-    form.setValue("accommodationType", "1-bedroom");
+    form.setValue("destination", "");
+    form.setValue("householdSize", "");
+    form.setValue("householdType", "");
+    form.setValue("accommodationType", "");
     form.setValue("housingPriorities", []);
-    form.setValue("transportMethod", "transit");
-    form.setValue("transportBudget", "100");
+    form.setValue("transportMethod", "");
+    form.setValue("transportBudget", "");
     form.setValue("proximities", []);
-    form.setValue("lifestyle", ["urban"]);
+    form.setValue("lifestyle", []);
     form.setValue("additionalNotes", "");
     
     toast({
