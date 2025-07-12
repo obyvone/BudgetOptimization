@@ -392,10 +392,10 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-blue-800">
               <DollarSign className="h-5 w-5" />
-              What Your {formatCurrency(results.assessment.monthlyBudget)} Can Get You
+              Your Smart Affordability Analysis
             </CardTitle>
             <p className="text-sm text-blue-600 mt-2">
-              Detailed breakdown of monthly living costs and what you can afford in each region
+              Real-time breakdown showing what your {formatCurrency(results.assessment.monthlyBudget)} budget can access across Nova Scotia's housing market
             </p>
           </CardHeader>
           <CardContent>
@@ -421,14 +421,16 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
                   </p>
                 </div>
                 <div className="p-3 bg-purple-50 rounded-lg">
-                  <h4 className="font-semibold text-purple-700">Premium Range Starts At</h4>
+                  <h4 className="font-semibold text-purple-700">High-End Communities</h4>
                   <p className="text-lg font-bold text-purple-600">
                     {getPremiumCommunities().length > 0 ? formatCurrency(getPremiumRange().min) : 'N/A'}
                   </p>
                   <p className="text-sm text-purple-600">
-                    {results.assessment.monthlyBudget < getPremiumRange().min ? 
-                      `Need ${formatCurrency(getPremiumRange().min - results.assessment.monthlyBudget)} more` : 
-                      'Within your reach!'}
+                    {getPremiumCommunities().length > 0 ? 
+                      (results.assessment.monthlyBudget >= getPremiumRange().min ? 
+                        'You can access premium locations!' : 
+                        'Entry point for most desirable areas'
+                      ) : 'No premium options available'}
                   </p>
                 </div>
               </div>
