@@ -54,119 +54,161 @@ export default function PreviewSectionLinear({
           <p className="text-lg text-gray-600">Review your responses before generating recommendations</p>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm border p-8 mb-8">
-          <div className="space-y-8 font-mono text-sm">
+        <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-10 mb-8">
+          <div className="space-y-10">
             
             {/* Budget and Housing Intent */}
-            <div>
-              <h3 className="text-lg font-semibold text-gray-800 mb-4">
-                ‣ Budget and Housing Intent
+            <div className="border-l-4 border-green-500 pl-6">
+              <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                <span className="text-green-600 mr-3 text-2xl">‣</span>
+                <span>Budget and Housing Intent</span>
               </h3>
-              <div className="ml-6 space-y-2">
-                <div className="flex items-start">
-                  <span className="w-48 text-gray-600">• Monthly budget:</span>
-                  <span className="font-medium">{formatCurrency(results.assessment.monthlyBudget)}</span>
+              <div className="ml-8 space-y-3">
+                <div className="flex items-center justify-between py-2 border-b border-gray-100">
+                  <span className="text-gray-600 font-medium">• Monthly budget:</span>
+                  <span className="font-bold text-green-600 text-lg">{formatCurrency(results.assessment.monthlyBudget)}</span>
                 </div>
-                <div className="flex items-start">
-                  <span className="w-48 text-gray-600">• Housing intent:</span>
-                  <span className="font-medium capitalize">{results.assessment.housingIntent}</span>
+                <div className="flex items-center justify-between py-2 border-b border-gray-100">
+                  <span className="text-gray-600 font-medium">• Housing intent:</span>
+                  <span className="font-semibold text-gray-800 capitalize bg-gray-100 px-3 py-1 rounded-full text-sm">{results.assessment.housingIntent}</span>
                 </div>
                 {results.assessment.downPayment && (
-                  <div className="flex items-start">
-                    <span className="w-48 text-gray-600">• Down payment:</span>
-                    <span className="font-medium">{formatCurrency(results.assessment.downPayment)}</span>
+                  <div className="flex items-center justify-between py-2 border-b border-gray-100">
+                    <span className="text-gray-600 font-medium">• Down payment:</span>
+                    <span className="font-bold text-blue-600 text-lg">{formatCurrency(results.assessment.downPayment)}</span>
                   </div>
                 )}
               </div>
             </div>
 
             {/* Region */}
-            <div>
-              <h3 className="text-lg font-semibold text-gray-800 mb-4">
-                ‣ Region
+            <div className="border-l-4 border-blue-500 pl-6">
+              <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                <span className="text-blue-600 mr-3 text-2xl">‣</span>
+                <span>Region</span>
               </h3>
-              <div className="ml-6">
-                <div className="flex items-start">
-                  <span className="w-48 text-gray-600">• Preferred region(s):</span>
-                  <span className="font-medium">{formatRegion(results.assessment.destination)}</span>
+              <div className="ml-8">
+                <div className="flex items-center justify-between py-2 border-b border-gray-100">
+                  <span className="text-gray-600 font-medium">• Preferred region:</span>
+                  <span className="font-semibold text-blue-600 bg-blue-50 px-4 py-2 rounded-lg">{formatRegion(results.assessment.destination)}</span>
                 </div>
               </div>
             </div>
 
             {/* Household Information */}
-            <div>
-              <h3 className="text-lg font-semibold text-gray-800 mb-4">
-                ‣ Household Information
+            <div className="border-l-4 border-purple-500 pl-6">
+              <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                <span className="text-purple-600 mr-3 text-2xl">‣</span>
+                <span>Household Information</span>
               </h3>
-              <div className="ml-6 space-y-2">
-                <div className="flex items-start">
-                  <span className="w-48 text-gray-600">• Household size:</span>
-                  <span className="font-medium">{results.assessment.householdSize}</span>
+              <div className="ml-8 space-y-3">
+                <div className="flex items-center justify-between py-2 border-b border-gray-100">
+                  <span className="text-gray-600 font-medium">• Household size:</span>
+                  <span className="font-semibold text-purple-600 bg-purple-50 px-3 py-1 rounded-full">{results.assessment.householdSize} people</span>
                 </div>
-                <div className="flex items-start">
-                  <span className="w-48 text-gray-600">• Household type:</span>
-                  <span className="font-medium capitalize">{results.assessment.householdType}</span>
+                <div className="flex items-center justify-between py-2 border-b border-gray-100">
+                  <span className="text-gray-600 font-medium">• Household type:</span>
+                  <span className="font-semibold text-gray-800 capitalize bg-gray-100 px-3 py-1 rounded-full text-sm">{results.assessment.householdType}</span>
                 </div>
               </div>
             </div>
 
             {/* Housing Preferences */}
-            <div>
-              <h3 className="text-lg font-semibold text-gray-800 mb-4">
-                ‣ Housing Preferences
+            <div className="border-l-4 border-orange-500 pl-6">
+              <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                <span className="text-orange-600 mr-3 text-2xl">‣</span>
+                <span>Housing Preferences</span>
               </h3>
-              <div className="ml-6 space-y-2">
-                <div className="flex items-start">
-                  <span className="w-48 text-gray-600">• Accommodation type:</span>
-                  <span className="font-medium capitalize">{results.assessment.accommodationType}</span>
+              <div className="ml-8 space-y-3">
+                <div className="flex items-center justify-between py-2 border-b border-gray-100">
+                  <span className="text-gray-600 font-medium">• Accommodation type:</span>
+                  <span className="font-semibold text-orange-600 capitalize bg-orange-50 px-3 py-1 rounded-full">{results.assessment.accommodationType}</span>
                 </div>
-                <div className="flex items-start">
-                  <span className="w-48 text-gray-600">• Housing priorities:</span>
-                  <span className="font-medium">{formatList(results.assessment.housingPriorities)}</span>
+                <div className="flex items-start justify-between py-2 border-b border-gray-100">
+                  <span className="text-gray-600 font-medium">• Housing priorities:</span>
+                  <div className="text-right max-w-md">
+                    {results.assessment.housingPriorities && results.assessment.housingPriorities.length > 0 ? (
+                      <div className="flex flex-wrap gap-2 justify-end">
+                        {results.assessment.housingPriorities.map((priority, index) => (
+                          <span key={index} className="bg-orange-100 text-orange-800 px-2 py-1 rounded text-xs font-medium">
+                            {priority}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <span className="text-gray-400 italic">None specified</span>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Transportation */}
-            <div>
-              <h3 className="text-lg font-semibold text-gray-800 mb-4">
-                ‣ Transportation
+            <div className="border-l-4 border-indigo-500 pl-6">
+              <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                <span className="text-indigo-600 mr-3 text-2xl">‣</span>
+                <span>Transportation</span>
               </h3>
-              <div className="ml-6">
-                <div className="flex items-start">
-                  <span className="w-48 text-gray-600">• Primary mode:</span>
-                  <span className="font-medium">{formatTransportMethod(results.assessment.transportMethod)}</span>
+              <div className="ml-8">
+                <div className="flex items-center justify-between py-2 border-b border-gray-100">
+                  <span className="text-gray-600 font-medium">• Primary mode:</span>
+                  <span className="font-semibold text-indigo-600 bg-indigo-50 px-4 py-2 rounded-lg">{formatTransportMethod(results.assessment.transportMethod)}</span>
                 </div>
               </div>
             </div>
 
             {/* Lifestyle and Proximity */}
-            <div>
-              <h3 className="text-lg font-semibold text-gray-800 mb-4">
-                ‣ Lifestyle and Proximity
+            <div className="border-l-4 border-pink-500 pl-6">
+              <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                <span className="text-pink-600 mr-3 text-2xl">‣</span>
+                <span>Lifestyle and Proximity</span>
               </h3>
-              <div className="ml-6 space-y-2">
-                <div className="flex items-start">
-                  <span className="w-48 text-gray-600">• Important proximities:</span>
-                  <span className="font-medium">{formatList(results.assessment.proximities)}</span>
+              <div className="ml-8 space-y-3">
+                <div className="flex items-start justify-between py-2 border-b border-gray-100">
+                  <span className="text-gray-600 font-medium">• Important proximities:</span>
+                  <div className="text-right max-w-md">
+                    {results.assessment.proximities && results.assessment.proximities.length > 0 ? (
+                      <div className="flex flex-wrap gap-2 justify-end">
+                        {results.assessment.proximities.map((proximity, index) => (
+                          <span key={index} className="bg-pink-100 text-pink-800 px-2 py-1 rounded text-xs font-medium">
+                            {proximity.charAt(0).toUpperCase() + proximity.slice(1).replace(/-/g, ' ')}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <span className="text-gray-400 italic">None specified</span>
+                    )}
+                  </div>
                 </div>
-                <div className="flex items-start">
-                  <span className="w-48 text-gray-600">• Lifestyle prefs:</span>
-                  <span className="font-medium">{formatList(results.assessment.lifestyle)}</span>
+                <div className="flex items-start justify-between py-2 border-b border-gray-100">
+                  <span className="text-gray-600 font-medium">• Lifestyle prefs:</span>
+                  <div className="text-right max-w-md">
+                    {results.assessment.lifestyle && results.assessment.lifestyle.length > 0 ? (
+                      <div className="flex flex-wrap gap-2 justify-end">
+                        {results.assessment.lifestyle.map((lifestyle, index) => (
+                          <span key={index} className="bg-pink-100 text-pink-800 px-2 py-1 rounded text-xs font-medium">
+                            {lifestyle.charAt(0).toUpperCase() + lifestyle.slice(1).replace(/-/g, ' ')}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <span className="text-gray-400 italic">None specified</span>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Additional Notes */}
             {results.assessment.additionalNotes && (
-              <div>
-                <h3 className="text-lg font-semibold text-gray-800 mb-4">
-                  ‣ Additional Notes
+              <div className="border-l-4 border-gray-500 pl-6">
+                <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                  <span className="text-gray-600 mr-3 text-2xl">‣</span>
+                  <span>Additional Notes</span>
                 </h3>
-                <div className="ml-6">
-                  <div className="flex items-start">
-                    <span className="w-48 text-gray-600">•</span>
-                    <span className="text-gray-700 flex-1">{results.assessment.additionalNotes}</span>
+                <div className="ml-8">
+                  <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                    <p className="text-gray-700 leading-relaxed italic">"{results.assessment.additionalNotes}"</p>
                   </div>
                 </div>
               </div>
@@ -174,19 +216,21 @@ export default function PreviewSectionLinear({
           </div>
         </div>
 
-        <div className="flex justify-between items-center">
+        <div className="flex justify-between items-center bg-gradient-to-r from-gray-50 to-blue-50 p-6 rounded-xl border border-gray-200">
           <Button 
             variant="outline" 
             onClick={onBackToAssessment}
-            className="flex items-center gap-2"
+            className="flex items-center gap-2 border-2 border-gray-300 hover:border-gray-400 px-6 py-3 font-semibold"
           >
+            <ArrowLeft className="h-4 w-4" />
             Edit
           </Button>
           <Button 
             onClick={onProceedToResults}
-            className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white flex items-center gap-2 px-8 py-3"
+            className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white flex items-center gap-3 px-8 py-4 text-lg font-bold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105"
           >
             Generate My Analysis
+            <ArrowRight className="h-5 w-5" />
           </Button>
         </div>
       </div>
