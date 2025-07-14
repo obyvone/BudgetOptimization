@@ -3,11 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import { ArrowLeft, Download, HandHeart, CreditCard, Users, DollarSign } from "lucide-react";
+import { ArrowLeft, Download, HandHeart, CreditCard, Users, DollarSign, TrendingUp } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/hooks/use-language";
 import jsPDF from "jspdf";
 import type { RecommendationResult } from "@/lib/types";
+import MarketInsights from "./market-insights";
 
 interface ResultsSectionProps {
   results: RecommendationResult;
@@ -386,6 +387,9 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
             {t.exportReport}
           </Button>
         </div>
+
+        {/* Real-Time Market Analysis */}
+        <MarketInsights results={results} formatCurrency={formatCurrency} />
 
         {/* Budget Breakdown & Cost Analysis */}
         <Card className="mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">

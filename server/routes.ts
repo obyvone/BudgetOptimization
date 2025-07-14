@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertAssessmentSchema } from "@shared/schema";
 import { z } from "zod";
+import { realTimeDataService } from "./services/realTimeDataService";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get neighborhoods (Nova Scotia focus)
@@ -16,6 +17,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get real-time market analysis for a location
+  app.get("/api/market-analysis/:location", async (req, res) => {
+    try {
+      const { location } = req.params;
+      const { budget, householdSize, housingIntent, downPayment } = req.query;
+      
+      if (!budget) {
+        return res.status(400).json({ message: "Budget parameter is required" });
+      }
+
+      const analysis = await realTimeDataService.analyzeBudget(
+        parseInt(budget as string),
+        location,
+        householdSize as string || "1",
+        housingIntent as 'rent' | 'buy' || 'rent',
+        downPayment ? parseInt(downPayment as string) : undefined
+      );
+
+      const locationData = await realTimeDataService.getLocationAnalysis(location);
+      const advice = realTimeDataService.getDetailedAdvice(analysis, location);
+
+      res.json({
+        location,
+        analysis,
+        locationData,
+        advice,
+        lastUpdated: new Date()
+      });
+    } catch (error) {
+      console.error('Market analysis error:', error);
+      res.status(500).json({ message: "Failed to fetch market analysis" });
+    }
+  });
+
   // Create assessment and get recommendations
   app.post("/api/assessments", async (req, res) => {
     try {
@@ -24,6 +59,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Get Nova Scotia neighborhoods (always filter for Nova Scotia)
       const neighborhoods = await storage.getNeighborhoodsByProvince("nova-scotia");
+      
+      // Get real-time market data for enhanced analysis
+      let realTimeAnalysis = null;
+      try {
+        realTimeAnalysis = await realTimeDataService.analyzeBudget(
+          validatedData.monthlyBudget,
+          validatedData.destination || "halifax",
+          validatedData.householdSize,
+          validatedData.housingIntent,
+          validatedData.downPayment
+        );
+      } catch (error) {
+        console.log('Using fallback data - real-time analysis unavailable');
+      }
       
       // Enhanced recommendation algorithm for renters and buyers
       const recommendations = neighborhoods
@@ -89,7 +138,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         .sort((a, b) => b.matchScore - a.matchScore)
         .slice(0, 6); // Top 6 recommendations
       
-      res.json({ assessment, recommendations });
+      res.json({ 
+        assessment, 
+        recommendations,
+        realTimeAnalysis,
+        marketInsights: realTimeAnalysis ? {
+          warnings: realTimeAnalysis.warnings,
+          recommendations: realTimeAnalysis.recommendations,
+          breakdown: realTimeAnalysis.breakdown
+        } : null
+      });
     } catch (error) {
       if (error instanceof z.ZodError) {
         res.status(400).json({ message: "Invalid assessment data", errors: error.errors });

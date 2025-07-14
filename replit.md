@@ -53,12 +53,15 @@ Two main entities define the application's data model:
    - Visual representation (image URLs)
 
 ### Core Features
-- **Multi-step Assessment Form**: Progressive data collection with validation
+- **Multi-step Assessment Form**: Progressive data collection with validation and data persistence for editing
 - **Smart Recommendation Engine**: Algorithm-based neighborhood matching with dual rent/buy support
+- **Real-time Market Data Integration**: Web scraping from Kijiji, Rentals.ca, and grocery store flyers for live pricing
+- **Intelligent Budget Analysis**: AI-powered warnings and recommendations based on actual market conditions
 - **Advanced Filtering System**: Budget-based filtering, transit access prioritization, and sorting options
 - **Real-time Neighborhood Comparisons**: Side-by-side comparison of up to 3 neighborhoods
+- **Live Market Intelligence**: Fresh data from rental sites and grocery stores updated within 24 hours
 - **Results Dashboard**: Interactive dashboard with budget impact indicators and service access ratings
-- **Cost Analysis**: Comprehensive breakdown of living expenses for renters and buyers
+- **Cost Analysis**: Comprehensive breakdown using real-world pricing data for renters and buyers
 - **Transit & Services Access**: Detailed scoring of walkability, safety, and proximity to essential services
 - **Multilingual Support**: Complete interface translation in English, French, and Spanish with persistent language preferences
 - **Responsive Design**: Mobile-first approach with desktop optimization
@@ -90,6 +93,8 @@ The recommendation system uses a weighted scoring approach:
 - **Database**: Neon Database for serverless PostgreSQL hosting
 - **UI Framework**: Radix UI for accessible component primitives
 - **Validation**: Zod for runtime type checking and validation
+- **Web Scraping**: Axios and Cheerio for real-time data extraction from rental and grocery sites
+- **Real-time Data Sources**: Kijiji.ca, Rentals.ca, and No Frills flyers for current market pricing
 - **Image Assets**: Unsplash for neighborhood imagery
 - **Icons**: Lucide React for consistent iconography
 
@@ -153,6 +158,11 @@ Changelog:
 - July 10, 2025. Fixed form initialization to start completely empty - no preset values when users navigate from landing page
 - July 10, 2025. Enhanced reset button functionality to properly clear all form fields and provide true fresh start experience
 - July 10, 2025. Implemented data persistence for "Edit Assessment" functionality - users retain all their previous entries when returning to modify their assessment, preventing data loss
+- July 14, 2025. Fixed navigation bug when editing assessments without changes - users can now proceed to results even if no modifications were made
+- July 14, 2025. Implemented comprehensive web scraping system for real-time market data from Kijiji, Rentals.ca, and No Frills grocery flyers
+- July 14, 2025. Added intelligent budget analysis using live rental prices and grocery costs to provide accurate affordability assessments
+- July 14, 2025. Enhanced results section with "Live Market Intelligence" showing real-time data from Nova Scotia rental sites and grocery stores
+- July 14, 2025. Integrated smart warnings and recommendations based on actual market conditions rather than static database values
 ```
 
 ## User Preferences
