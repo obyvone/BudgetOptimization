@@ -9,6 +9,8 @@ import { useLanguage } from "@/hooks/use-language";
 import jsPDF from "jspdf";
 import type { RecommendationResult } from "@/lib/types";
 import MarketInsights from "./market-insights";
+import EmailReportDialog from "./email-report-dialog";
+import DetailedCostBreakdown from "./detailed-cost-breakdown";
 
 interface ResultsSectionProps {
   results: RecommendationResult;
@@ -21,6 +23,8 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
   const [transitFilter, setTransitFilter] = useState("all");
   const [selectedNeighborhoods, setSelectedNeighborhoods] = useState<number[]>([]);
   const [showComparison, setShowComparison] = useState(false);
+  const [showEmailDialog, setShowEmailDialog] = useState(false);
+  const [downloadCount, setDownloadCount] = useState(0);
   const { toast } = useToast();
   const { t } = useLanguage();
 
@@ -382,10 +386,22 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
               {budgetFilter !== "all" || transitFilter !== "all" ? " (filtered)" : ""}
             </p>
           </div>
-          <Button onClick={handleExportResults} className="bg-accent hover:bg-accent/90">
-            <Download className="mr-2 h-4 w-4" />
-            {t.exportReport}
-          </Button>
+          <div className="flex gap-2">
+            <Button onClick={handleExportResults} className="bg-accent hover:bg-accent/90">
+              <Download className="mr-2 h-4 w-4" />
+              {t.exportReport}
+            </Button>
+            <Button 
+              onClick={() => {
+                setDownloadCount(prev => prev + 1);
+                setShowEmailDialog(true);
+              }}
+              variant="outline" 
+              className="border-blue-600 text-blue-600 hover:bg-blue-50"
+            >
+              📧 Email Detailed Report
+            </Button>
+          </div>
         </div>
 
         {/* Real-Time Market Analysis */}
@@ -847,6 +863,14 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
           </div>
         </CardContent>
       </Card>
+
+      {/* Email Report Dialog */}
+      <EmailReportDialog
+        isOpen={showEmailDialog}
+        onClose={() => setShowEmailDialog(false)}
+        results={results}
+        isFirstDownload={downloadCount === 1}
+      />
     </div>
   );
 }

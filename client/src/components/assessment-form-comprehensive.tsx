@@ -1,0 +1,405 @@
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Textarea } from "@/components/ui/textarea";
+import { useLanguage } from "@/hooks/use-language";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
+import { DollarSign, Home, MapPin, Users, Car, Heart } from "lucide-react";
+import type { RecommendationResult } from "@/lib/types";
+
+interface AssessmentFormProps {
+  onComplete: (result: RecommendationResult) => void;
+  initialData?: RecommendationResult;
+}
+
+export default function AssessmentFormComprehensive({ onComplete, initialData }: AssessmentFormProps) {
+  const { t } = useLanguage();
+  const { toast } = useToast();
+
+  // Form state
+  const [formData, setFormData] = useState({
+    monthlyBudget: initialData?.assessment.monthlyBudget || "",
+    housingIntent: initialData?.assessment.housingIntent || "",
+    downPayment: initialData?.assessment.downPayment || "",
+    destination: initialData?.assessment.destination || "",
+    householdSize: initialData?.assessment.householdSize || "",
+    householdType: initialData?.assessment.householdType || "",
+    accommodationType: initialData?.assessment.accommodationType || "",
+    housingPriorities: initialData?.assessment.housingPriorities || [],
+    transportMethod: initialData?.assessment.transportMethod || "",
+    transportBudget: initialData?.assessment.transportBudget || "",
+    proximities: initialData?.assessment.proximities || [],
+    lifestyle: initialData?.assessment.lifestyle || [],
+    additionalNotes: initialData?.assessment.additionalNotes || ""
+  });
+
+  const mutation = useMutation({
+    mutationFn: async (data: any) => {
+      const response = await apiRequest("/api/assessments", {
+        method: "POST",
+        body: JSON.stringify({
+          monthlyBudget: parseInt(data.monthlyBudget),
+          housingIntent: data.housingIntent,
+          downPayment: data.downPayment ? parseInt(data.downPayment) : undefined,
+          destination: data.destination,
+          householdSize: data.householdSize,
+          householdType: data.householdType,
+          accommodationType: data.accommodationType,
+          housingPriorities: data.housingPriorities,
+          transportMethod: data.transportMethod,
+          transportBudget: data.transportBudget ? parseInt(data.transportBudget) : undefined,
+          proximities: data.proximities,
+          lifestyle: data.lifestyle,
+          additionalNotes: data.additionalNotes
+        })
+      });
+      return response;
+    },
+    onSuccess: (data) => {
+      onComplete(data);
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: "Failed to generate recommendations. Please try again.",
+        variant: "destructive"
+      });
+    }
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.monthlyBudget || !formData.housingIntent || !formData.destination) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in your budget, housing intent, and preferred region.",
+        variant: "destructive"
+      });
+      return;
+    }
+    mutation.mutate(formData);
+  };
+
+  const updateFormData = (field: string, value: any) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const toggleArrayField = (field: string, value: string) => {
+    setFormData(prev => ({
+      ...prev,
+      [field]: prev[field as keyof typeof prev].includes(value)
+        ? prev[field as keyof typeof prev].filter((item: string) => item !== value)
+        : [...prev[field as keyof typeof prev], value]
+    }));
+  };
+
+  const novaScotiaRegions = [
+    { value: "halifax", label: "Halifax Regional Municipality" },
+    { value: "cape-breton", label: "Cape Breton Regional Municipality" },
+    { value: "south-shore", label: "South Shore (Lunenburg, Queens)" },
+    { value: "annapolis-valley", label: "Annapolis Valley (Kings, Annapolis)" },
+    { value: "eastern-shore", label: "Eastern Shore (Guysborough, Antigonish)" }
+  ];
+
+  const householdTypes = ["single", "couple", "family", "roommates", "multigenerational"];
+  const accommodationTypes = ["apartment", "condo", "house", "townhouse", "studio"];
+  const housingPriorities = ["safety", "schools", "transit", "parking", "outdoor-space", "modern-appliances", "pet-friendly"];
+  const transportMethods = ["public-transit", "car", "walking", "cycling", "combination"];
+  const proximityOptions = ["grocery-stores", "healthcare", "schools", "parks", "shopping", "restaurants", "employment-centers", "transit-stations"];
+  const lifestyleOptions = ["urban", "suburban", "rural", "waterfront", "downtown", "quiet-residential"];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Budget Optimization Assessment</h1>
+          <p className="text-lg text-gray-600">Tell us about your needs and budget to get personalized Nova Scotia recommendations</p>
+        </div>
+
+        <Card className="shadow-lg">
+          <CardHeader className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-t-lg">
+            <CardTitle className="text-xl">Complete Assessment Form</CardTitle>
+            <p className="text-blue-100">All information helps us provide the most accurate recommendations</p>
+          </CardHeader>
+          
+          <CardContent className="p-8">
+            <form onSubmit={handleSubmit} className="space-y-8">
+              {/* Budget & Housing Intent */}
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2 mb-3">
+                    <DollarSign className="h-5 w-5 text-green-600" />
+                    <h3 className="text-lg font-semibold">Budget & Housing</h3>
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="monthlyBudget" className="text-sm font-medium">Monthly Budget (CAD)</Label>
+                    <Input
+                      id="monthlyBudget"
+                      type="number"
+                      placeholder="3000"
+                      value={formData.monthlyBudget}
+                      onChange={(e) => updateFormData("monthlyBudget", e.target.value)}
+                      className="mt-1"
+                    />
+                  </div>
+
+                  <div>
+                    <Label className="text-sm font-medium">Housing Intent</Label>
+                    <Select value={formData.housingIntent} onValueChange={(value) => updateFormData("housingIntent", value)}>
+                      <SelectTrigger className="mt-1">
+                        <SelectValue placeholder="Select housing intent" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="rent">Rent</SelectItem>
+                        <SelectItem value="buy">Buy</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  {formData.housingIntent === "buy" && (
+                    <div>
+                      <Label htmlFor="downPayment" className="text-sm font-medium">Down Payment Available (CAD)</Label>
+                      <Input
+                        id="downPayment"
+                        type="number"
+                        placeholder="50000"
+                        value={formData.downPayment}
+                        onChange={(e) => updateFormData("downPayment", e.target.value)}
+                        className="mt-1"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2 mb-3">
+                    <MapPin className="h-5 w-5 text-blue-600" />
+                    <h3 className="text-lg font-semibold">Location</h3>
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="destination" className="text-sm font-medium">Preferred Nova Scotia Region</Label>
+                    <Select value={formData.destination} onValueChange={(value) => updateFormData("destination", value)}>
+                      <SelectTrigger className="mt-1">
+                        <SelectValue placeholder="Select a region" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {novaScotiaRegions.map((region) => (
+                          <SelectItem key={region.value} value={region.value}>
+                            {region.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              </div>
+
+              {/* Household Information */}
+              <div className="space-y-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <Users className="h-5 w-5 text-purple-600" />
+                  <h3 className="text-lg font-semibold">Household Information</h3>
+                </div>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <Label htmlFor="householdSize" className="text-sm font-medium">Household Size</Label>
+                    <Select value={formData.householdSize} onValueChange={(value) => updateFormData("householdSize", value)}>
+                      <SelectTrigger className="mt-1">
+                        <SelectValue placeholder="Select size" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="1">1 person</SelectItem>
+                        <SelectItem value="2">2 people</SelectItem>
+                        <SelectItem value="3-4">3-4 people</SelectItem>
+                        <SelectItem value="5+">5+ people</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="householdType" className="text-sm font-medium">Household Type</Label>
+                    <Select value={formData.householdType} onValueChange={(value) => updateFormData("householdType", value)}>
+                      <SelectTrigger className="mt-1">
+                        <SelectValue placeholder="Select type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {householdTypes.map((type) => (
+                          <SelectItem key={type} value={type}>
+                            {type.charAt(0).toUpperCase() + type.slice(1).replace('-', ' ')}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              </div>
+
+              {/* Housing Preferences */}
+              <div className="space-y-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <Home className="h-5 w-5 text-orange-600" />
+                  <h3 className="text-lg font-semibold">Housing Preferences</h3>
+                </div>
+                
+                <div>
+                  <Label className="text-sm font-medium">Accommodation Type</Label>
+                  <Select value={formData.accommodationType} onValueChange={(value) => updateFormData("accommodationType", value)}>
+                    <SelectTrigger className="mt-1">
+                      <SelectValue placeholder="Select accommodation type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {accommodationTypes.map((type) => (
+                        <SelectItem key={type} value={type}>
+                          {type.charAt(0).toUpperCase() + type.slice(1)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div>
+                  <Label className="text-sm font-medium mb-3 block">Housing Priorities (select all that apply)</Label>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    {housingPriorities.map((priority) => (
+                      <div key={priority} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={priority}
+                          checked={formData.housingPriorities.includes(priority)}
+                          onCheckedChange={() => toggleArrayField("housingPriorities", priority)}
+                        />
+                        <Label htmlFor={priority} className="text-sm">
+                          {priority.charAt(0).toUpperCase() + priority.slice(1).replace('-', ' ')}
+                        </Label>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Transportation */}
+              <div className="space-y-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <Car className="h-5 w-5 text-red-600" />
+                  <h3 className="text-lg font-semibold">Transportation</h3>
+                </div>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <Label className="text-sm font-medium">Primary Transportation Method</Label>
+                    <Select value={formData.transportMethod} onValueChange={(value) => updateFormData("transportMethod", value)}>
+                      <SelectTrigger className="mt-1">
+                        <SelectValue placeholder="Select method" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {transportMethods.map((method) => (
+                          <SelectItem key={method} value={method}>
+                            {method.charAt(0).toUpperCase() + method.slice(1).replace('-', ' ')}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="transportBudget" className="text-sm font-medium">Monthly Transportation Budget (CAD)</Label>
+                    <Input
+                      id="transportBudget"
+                      type="number"
+                      placeholder="200"
+                      value={formData.transportBudget}
+                      onChange={(e) => updateFormData("transportBudget", e.target.value)}
+                      className="mt-1"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Lifestyle & Proximities */}
+              <div className="space-y-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <Heart className="h-5 w-5 text-pink-600" />
+                  <h3 className="text-lg font-semibold">Lifestyle & Preferences</h3>
+                </div>
+                
+                <div>
+                  <Label className="text-sm font-medium mb-3 block">Important Proximities (select all that apply)</Label>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    {proximityOptions.map((proximity) => (
+                      <div key={proximity} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={proximity}
+                          checked={formData.proximities.includes(proximity)}
+                          onCheckedChange={() => toggleArrayField("proximities", proximity)}
+                        />
+                        <Label htmlFor={proximity} className="text-sm">
+                          {proximity.charAt(0).toUpperCase() + proximity.slice(1).replace('-', ' ')}
+                        </Label>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <Label className="text-sm font-medium mb-3 block">Lifestyle Preferences (select all that apply)</Label>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    {lifestyleOptions.map((lifestyle) => (
+                      <div key={lifestyle} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={lifestyle}
+                          checked={formData.lifestyle.includes(lifestyle)}
+                          onCheckedChange={() => toggleArrayField("lifestyle", lifestyle)}
+                        />
+                        <Label htmlFor={lifestyle} className="text-sm">
+                          {lifestyle.charAt(0).toUpperCase() + lifestyle.slice(1).replace('-', ' ')}
+                        </Label>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <Label htmlFor="additionalNotes" className="text-sm font-medium">Additional Notes or Specific Requirements</Label>
+                  <Textarea
+                    id="additionalNotes"
+                    placeholder="Any specific needs, preferences, or concerns we should know about..."
+                    value={formData.additionalNotes}
+                    onChange={(e) => updateFormData("additionalNotes", e.target.value)}
+                    className="mt-1"
+                    rows={3}
+                  />
+                </div>
+              </div>
+
+              {/* Submit Button */}
+              <div className="pt-6 border-t">
+                <Button
+                  type="submit"
+                  disabled={mutation.isPending}
+                  className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white py-3 text-lg font-semibold"
+                >
+                  {mutation.isPending ? (
+                    <div className="flex items-center gap-2">
+                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                      Analyzing Market Data...
+                    </div>
+                  ) : (
+                    "Get My Personalized Recommendations"
+                  )}
+                </Button>
+              </div>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}

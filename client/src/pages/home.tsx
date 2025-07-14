@@ -1,6 +1,7 @@
 import { useState } from "react";
 import WelcomeSection from "@/components/welcome-section";
 import AssessmentFormSimple from "@/components/assessment-form-simple";
+import AssessmentFormComprehensive from "@/components/assessment-form-comprehensive";
 import PreviewSection from "@/components/preview-section";
 import ResultsSection from "@/components/results-section";
 import LanguageSelector from "@/components/language-selector";
@@ -68,7 +69,7 @@ export default function HomePage() {
         )}
         
         {currentView === "assessment" && (
-          <AssessmentFormSimple 
+          <AssessmentFormComprehensive 
             onComplete={handleAssessmentComplete} 
             initialData={results}
           />

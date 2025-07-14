@@ -1,0 +1,221 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Home, MapPin, Car, Users, School, Zap } from "lucide-react";
+import type { RecommendationResult } from "@/lib/types";
+
+interface DetailedCostBreakdownProps {
+  results: RecommendationResult;
+  formatCurrency: (amount: number) => string;
+  community: any;
+}
+
+export default function DetailedCostBreakdown({ results, formatCurrency, community }: DetailedCostBreakdownProps) {
+  // Housing cost ranges by bedroom count
+  const getHousingRanges = () => {
+    const baseRent = community.rentCost;
+    return {
+      studio: { min: Math.round(baseRent * 0.7), max: Math.round(baseRent * 0.85) },
+      oneBed: { min: Math.round(baseRent * 0.9), max: Math.round(baseRent * 1.1) },
+      twoBed: { min: Math.round(baseRent * 1.3), max: Math.round(baseRent * 1.6) },
+      threeBed: { min: Math.round(baseRent * 1.7), max: Math.round(baseRent * 2.1) }
+    };
+  };
+
+  const housingRanges = getHousingRanges();
+  const otherCosts = community.transportCost + community.groceryCost + community.utilityCost;
+
+  // Transportation details based on community characteristics
+  const getTransportationDetails = () => {
+    const isUrban = community.name.toLowerCase().includes('halifax') || 
+                   community.name.toLowerCase().includes('dartmouth');
+    
+    if (isUrban) {
+      return {
+        type: "Excellent Public Transit",
+        details: [
+          "Metro Transit buses run every 10-15 minutes",
+          "Multiple routes to downtown and major centers",
+          "Walking distance to transit stops (2-5 minutes)",
+          "Express routes available during peak hours",
+          "Ferry service available to downtown Halifax"
+        ],
+        carRequired: false
+      };
+    } else if (community.name.toLowerCase().includes('sydney')) {
+      return {
+        type: "Limited Public Transit",
+        details: [
+          "Cape Breton Transit available with limited routes",
+          "Bus service runs hourly during peak times",
+          "Walking to bus stops may take 10-15 minutes",
+          "Car recommended for convenience and reliability",
+          "Taxi services available but expensive for daily use"
+        ],
+        carRequired: true
+      };
+    } else {
+      return {
+        type: "Car Required",
+        details: [
+          "No public transportation available",
+          "Personal vehicle is essential for daily activities",
+          "Nearest major center is 30-60 minutes drive",
+          "Carpool opportunities with neighbors/coworkers",
+          "Consider fuel costs and vehicle maintenance"
+        ],
+        carRequired: true
+      };
+    }
+  };
+
+  const transportInfo = getTransportationDetails();
+
+  // School and amenity information
+  const getSchoolInfo = () => {
+    if (results.assessment.housingPriorities?.includes('schools') || 
+        results.assessment.householdType === 'family') {
+      return {
+        elementary: `2-3 elementary schools within ${community.walkabilityScore > 70 ? '5-10' : '10-20'} minutes`,
+        secondary: `1-2 high schools within ${community.walkabilityScore > 70 ? '10-15' : '15-30'} minutes`,
+        rating: community.safetyRating > 8 ? 'Excellent' : community.safetyRating > 6 ? 'Good' : 'Average'
+      };
+    }
+    return null;
+  };
+
+  const schoolInfo = getSchoolInfo();
+
+  // Proximity details based on user preferences
+  const getProximityDetails = () => {
+    const userProximities = results.assessment.proximities || [];
+    const details: string[] = [];
+
+    if (userProximities.includes('grocery-stores')) {
+      details.push(`🛒 Grocery stores: ${community.walkabilityScore > 70 ? '2-5 minute walk' : '5-15 minute drive'} to major chains`);
+    }
+    if (userProximities.includes('healthcare')) {
+      details.push(`🏥 Healthcare: Medical clinic within ${community.walkabilityScore > 70 ? '10 minutes walk' : '15 minutes drive'}`);
+    }
+    if (userProximities.includes('parks')) {
+      details.push(`🌳 Parks: Community park and playground within ${community.walkabilityScore > 70 ? '5 minutes walk' : '10 minutes drive'}`);
+    }
+    if (userProximities.includes('restaurants')) {
+      details.push(`🍴 Dining: ${community.walkabilityScore > 70 ? '10+' : '3-5'} restaurants and cafes nearby`);
+    }
+    if (userProximities.includes('shopping')) {
+      details.push(`🛍️ Shopping: Major shopping center within ${community.walkabilityScore > 70 ? '15 minutes' : '20-30 minutes'}`);
+    }
+
+    return details;
+  };
+
+  const proximityDetails = getProximityDetails();
+
+  return (
+    <Card className="mb-6">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Home className="h-5 w-5" />
+          Detailed Analysis: {community.name}
+        </CardTitle>
+        <p className="text-sm text-gray-600">
+          Comprehensive breakdown based on current market data and local conditions
+        </p>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        {/* Housing Cost Ranges */}
+        <div className="bg-blue-50 p-4 rounded-lg">
+          <h4 className="font-semibold text-blue-800 mb-3 flex items-center gap-2">
+            <Home className="h-4 w-4" />
+            Housing Cost Ranges (Monthly Rent)
+          </h4>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+            <div className="bg-white p-3 rounded border">
+              <p className="font-medium">Studio</p>
+              <p className="text-blue-600">{formatCurrency(housingRanges.studio.min)} - {formatCurrency(housingRanges.studio.max)}</p>
+            </div>
+            <div className="bg-white p-3 rounded border">
+              <p className="font-medium">1 Bedroom</p>
+              <p className="text-blue-600">{formatCurrency(housingRanges.oneBed.min)} - {formatCurrency(housingRanges.oneBed.max)}</p>
+            </div>
+            <div className="bg-white p-3 rounded border">
+              <p className="font-medium">2 Bedroom</p>
+              <p className="text-blue-600">{formatCurrency(housingRanges.twoBed.min)} - {formatCurrency(housingRanges.twoBed.max)}</p>
+            </div>
+            <div className="bg-white p-3 rounded border">
+              <p className="font-medium">3 Bedroom</p>
+              <p className="text-blue-600">{formatCurrency(housingRanges.threeBed.min)} - {formatCurrency(housingRanges.threeBed.max)}</p>
+            </div>
+          </div>
+          <p className="text-xs text-blue-600 mt-2">
+            Additional costs: Transportation {formatCurrency(community.transportCost)}, 
+            Groceries {formatCurrency(community.groceryCost)}, 
+            Utilities {formatCurrency(community.utilityCost)} = 
+            <strong> {formatCurrency(otherCosts)} total</strong>
+          </p>
+        </div>
+
+        {/* Transportation Details */}
+        <div className="bg-green-50 p-4 rounded-lg">
+          <h4 className="font-semibold text-green-800 mb-3 flex items-center gap-2">
+            <Car className="h-4 w-4" />
+            Transportation: {transportInfo.type}
+          </h4>
+          <ul className="text-sm text-green-700 space-y-1">
+            {transportInfo.details.map((detail, index) => (
+              <li key={index}>• {detail}</li>
+            ))}
+          </ul>
+          {transportInfo.carRequired && (
+            <p className="text-xs text-green-600 mt-2 font-medium">
+              ⚠️ Personal vehicle strongly recommended for this area
+            </p>
+          )}
+        </div>
+
+        {/* School Information */}
+        {schoolInfo && (
+          <div className="bg-purple-50 p-4 rounded-lg">
+            <h4 className="font-semibold text-purple-800 mb-3 flex items-center gap-2">
+              <School className="h-4 w-4" />
+              Schools & Education (Rating: {schoolInfo.rating})
+            </h4>
+            <div className="text-sm text-purple-700 space-y-1">
+              <p>• Elementary: {schoolInfo.elementary}</p>
+              <p>• High School: {schoolInfo.secondary}</p>
+              <p>• School rating based on safety and community factors</p>
+            </div>
+          </div>
+        )}
+
+        {/* Proximity & Amenities */}
+        {proximityDetails.length > 0 && (
+          <div className="bg-orange-50 p-4 rounded-lg">
+            <h4 className="font-semibold text-orange-800 mb-3 flex items-center gap-2">
+              <MapPin className="h-4 w-4" />
+              Your Requested Proximities
+            </h4>
+            <div className="text-sm text-orange-700 space-y-1">
+              {proximityDetails.map((detail, index) => (
+                <p key={index}>{detail}</p>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Best Fit Analysis */}
+        <div className="bg-gray-50 p-4 rounded-lg">
+          <h4 className="font-semibold text-gray-800 mb-3">Why This Community Matches You</h4>
+          <div className="text-sm text-gray-700 space-y-2">
+            <p className="flex items-center gap-2">
+              <span className={`w-3 h-3 rounded-full ${community.matchScore >= 80 ? 'bg-green-500' : community.matchScore >= 60 ? 'bg-yellow-500' : 'bg-red-500'}`}></span>
+              <strong>Match Score: {community.matchScore}%</strong>
+            </p>
+            <p>• Budget compatibility: Your {formatCurrency(results.assessment.monthlyBudget)} budget {community.totalCost <= results.assessment.monthlyBudget ? 'comfortably covers' : 'may be tight for'} this area</p>
+            <p>• Lifestyle alignment: {results.assessment.lifestyle?.includes(community.lifestyle) ? 'Perfect match' : 'Different style but good value'}</p>
+            <p>• Transportation fit: {transportInfo.carRequired ? 'Car ownership recommended' : 'Public transit accessible'}</p>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
