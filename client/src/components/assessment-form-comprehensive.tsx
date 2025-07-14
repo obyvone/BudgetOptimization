@@ -41,25 +41,24 @@ export default function AssessmentFormComprehensive({ onComplete, initialData }:
 
   const mutation = useMutation({
     mutationFn: async (data: any) => {
-      const response = await apiRequest("/api/assessments", {
-        method: "POST",
-        body: JSON.stringify({
-          monthlyBudget: parseInt(data.monthlyBudget),
-          housingIntent: data.housingIntent,
-          downPayment: data.downPayment ? parseInt(data.downPayment) : undefined,
-          destination: data.destination,
-          householdSize: data.householdSize,
-          householdType: data.householdType,
-          accommodationType: data.accommodationType,
-          housingPriorities: data.housingPriorities,
-          transportMethod: data.transportMethod,
-          transportBudget: data.transportBudget ? parseInt(data.transportBudget) : undefined,
-          proximities: data.proximities,
-          lifestyle: data.lifestyle,
-          additionalNotes: data.additionalNotes
-        })
-      });
-      return response;
+      const requestData = {
+        monthlyBudget: parseInt(data.monthlyBudget),
+        housingIntent: data.housingIntent,
+        downPayment: data.downPayment ? parseInt(data.downPayment) : undefined,
+        destination: data.destination,
+        householdSize: data.householdSize,
+        householdType: data.householdType,
+        accommodationType: data.accommodationType,
+        housingPriorities: data.housingPriorities || [],
+        transportMethod: data.transportMethod || "public-transit",
+        transportBudget: data.transportBudget || "0",
+        proximities: data.proximities || [],
+        lifestyle: data.lifestyle || [],
+        additionalNotes: data.additionalNotes || ""
+      };
+      
+      const response = await apiRequest("POST", "/api/assessments", requestData);
+      return response.json();
     },
     onSuccess: (data) => {
       onComplete(data);
