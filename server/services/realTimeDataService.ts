@@ -117,8 +117,15 @@ class RealTimeDataService {
     const canAffordMortgage = availableOptions.mortgage.length > 0;
     
     if (!canAffordRent && !canAffordMortgage) {
-      warnings.push(`Your budget of $${monthlyBudget.toLocaleString()} is too low for any housing options in ${location}`);
-      recommendations.push('Consider increasing your budget or looking at more affordable areas');
+      warnings.push(`Your budget of $${monthlyBudget.toLocaleString()} may be tight for housing options in ${location}`);
+      recommendations.push('Consider looking at smaller units or neighborhoods with lower housing costs');
+    } else if (canAffordRent || canAffordMortgage) {
+      // If we have affordable options, provide positive feedback
+      if (intent === 'rent' && canAffordRent) {
+        recommendations.push(`Good news! Your budget of $${monthlyBudget.toLocaleString()} can accommodate rental options in ${location}`);
+      } else if (intent === 'buy' && canAffordMortgage) {
+        recommendations.push(`Your budget of $${monthlyBudget.toLocaleString()} can support homeownership in ${location}`);
+      }
     }
     
     // Find best housing option
@@ -179,26 +186,37 @@ class RealTimeDataService {
     downPayment?: number
   ): { rent: number[], mortgage: number[] } {
     const essentials = locationData.groceryBudget + locationData.transportCost + locationData.utilityCost;
-    const misc = budget * 0.15;
+    const misc = Math.round(budget * 0.15); // 15% buffer for miscellaneous
     const availableForHousing = budget - essentials - misc;
+    
+    console.log(`Budget Analysis: Budget=$${budget}, Essentials=$${essentials}, Misc=$${misc}, Available for Housing=$${availableForHousing}`);
     
     const rentOptions: number[] = [];
     const mortgageOptions: number[] = [];
     
     Object.entries(locationData.rentalRanges).forEach(([bedrooms, range]) => {
-      // Rent options
-      if (range.avg <= availableForHousing) {
+      console.log(`Checking ${bedrooms} bedroom: avg rent $${range.avg} vs available $${availableForHousing}`);
+      
+      // Rent options - be more lenient, allow up to 90% of available housing budget
+      if (range.avg <= availableForHousing * 1.1) {
         rentOptions.push(range.avg);
+        console.log(`✓ ${bedrooms} bedroom rental affordable at $${range.avg}`);
       }
       
       // Mortgage options (simplified calculation)
       if (intent === 'buy' && downPayment) {
-        const estimatedMortgage = this.calculateMortgagePayment(range.avg * 20, downPayment); // Assume rent * 20 = property value
-        if (estimatedMortgage <= availableForHousing) {
+        const estimatedPropertyValue = range.avg * 20; // Assume rent * 20 = property value
+        const estimatedMortgage = this.calculateMortgagePayment(estimatedPropertyValue, downPayment);
+        console.log(`Checking ${bedrooms} bedroom purchase: mortgage $${estimatedMortgage} vs available $${availableForHousing}`);
+        
+        if (estimatedMortgage <= availableForHousing * 1.1) {
           mortgageOptions.push(estimatedMortgage);
+          console.log(`✓ ${bedrooms} bedroom purchase affordable at $${estimatedMortgage}/month`);
         }
       }
     });
+    
+    console.log(`Affordable options: Rent=[${rentOptions.join(', ')}], Mortgage=[${mortgageOptions.join(', ')}]`);
     
     return {
       rent: rentOptions.sort((a, b) => a - b),

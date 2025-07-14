@@ -111,10 +111,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
           let score = 0;
           
           // Budget compatibility (50% weight)
-          const budgetRatio = validatedData.monthlyBudget / totalCost;
-          if (budgetRatio >= 1.2) score += 50; // Well within budget
-          else if (budgetRatio >= 1.0) score += 40; // Within budget
-          else if (budgetRatio >= 0.9) score += 20; // Slightly over budget
+          // Add 15% buffer for miscellaneous expenses to total cost for fair comparison
+          const totalCostWithBuffer = totalCost + Math.round(validatedData.monthlyBudget * 0.15);
+          const budgetRatio = validatedData.monthlyBudget / totalCostWithBuffer;
+          
+          console.log(`${neighborhood.name}: Total cost $${totalCost}, with buffer $${totalCostWithBuffer}, budget $${validatedData.monthlyBudget}, ratio ${budgetRatio.toFixed(2)}`);
+          
+          if (budgetRatio >= 1.1) score += 50; // Well within budget
+          else if (budgetRatio >= 0.95) score += 40; // Within budget
+          else if (budgetRatio >= 0.85) score += 20; // Slightly over budget
+          else score += 0; // Over budget
           
           // Lifestyle match (30% weight)
           const userLifestyles = validatedData.lifestyle || [];
