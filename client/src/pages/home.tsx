@@ -36,6 +36,11 @@ export default function HomePage() {
     setCurrentView("results");
   };
 
+  const handleStartOver = () => {
+    setResults(null);
+    setCurrentView("welcome");
+  };
+
   return (
     <div className="bg-neutral-50 min-h-screen">
       {/* Header */}
@@ -86,7 +91,8 @@ export default function HomePage() {
         {currentView === "results" && results && (
           <ResultsSection 
             results={results} 
-            onBackToAssessment={handleBackToAssessment} 
+            onBackToAssessment={handleBackToAssessment}
+            onStartOver={handleStartOver}
           />
         )}
       </main>

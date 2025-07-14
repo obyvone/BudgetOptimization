@@ -15,9 +15,10 @@ import DetailedCostBreakdown from "./detailed-cost-breakdown";
 interface ResultsSectionProps {
   results: RecommendationResult;
   onBackToAssessment: () => void;
+  onStartOver?: () => void;
 }
 
-export default function ResultsSection({ results, onBackToAssessment }: ResultsSectionProps) {
+export default function ResultsSection({ results, onBackToAssessment, onStartOver }: ResultsSectionProps) {
   const [sortBy, setSortBy] = useState("match");
   const [budgetFilter, setBudgetFilter] = useState("all");
   const [transitFilter, setTransitFilter] = useState("all");
@@ -368,14 +369,24 @@ export default function ResultsSection({ results, onBackToAssessment }: ResultsS
   return (
     <div>
       <div className="mb-6">
-        <Button 
-          variant="ghost" 
-          onClick={onBackToAssessment}
-          className="mb-4"
-        >
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          {t.backToAssessment}
-        </Button>
+        <div className="flex gap-3 mb-4">
+          <Button 
+            variant="ghost" 
+            onClick={onBackToAssessment}
+          >
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Edit Assessment
+          </Button>
+          {onStartOver && (
+            <Button 
+              variant="outline" 
+              onClick={onStartOver}
+              className="text-blue-600 border-blue-600 hover:bg-blue-50"
+            >
+              🔄 Start Fresh Assessment
+            </Button>
+          )}
+        </div>
         
         <div className="flex items-center justify-between mb-6">
           <div>
