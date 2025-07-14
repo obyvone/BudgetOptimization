@@ -110,6 +110,39 @@ export default function AssessmentFormSimple({ onComplete, initialData }: Assess
   const onSubmit = (data: AssessmentFormData) => {
     if (isSubmitting) return;
     setIsSubmitting(true);
+    
+    // If we have initial data (editing mode), check if this is the same data
+    if (initialData?.assessment) {
+      // Compare current form data with initial data to see if anything changed
+      const hasChanges = (
+        data.monthlyBudget !== initialData.assessment.monthlyBudget ||
+        data.housingIntent !== initialData.assessment.housingIntent ||
+        data.downPayment !== initialData.assessment.downPayment ||
+        data.destination !== initialData.assessment.destination ||
+        data.householdSize !== initialData.assessment.householdSize ||
+        data.householdType !== initialData.assessment.householdType ||
+        data.accommodationType !== initialData.assessment.accommodationType ||
+        data.transportMethod !== initialData.assessment.transportMethod ||
+        data.transportBudget !== initialData.assessment.transportBudget ||
+        JSON.stringify(data.housingPriorities) !== JSON.stringify(initialData.assessment.housingPriorities || []) ||
+        JSON.stringify(data.proximities) !== JSON.stringify(initialData.assessment.proximities || []) ||
+        JSON.stringify(data.lifestyle) !== JSON.stringify(initialData.assessment.lifestyle || []) ||
+        data.additionalNotes !== (initialData.assessment.additionalNotes || "")
+      );
+
+      // If no changes were made, proceed with existing results instead of making API call
+      if (!hasChanges) {
+        setIsSubmitting(false);
+        onComplete(initialData);
+        toast({
+          title: "Using Existing Results",
+          description: "No changes detected, proceeding with your current recommendations.",
+        });
+        return;
+      }
+    }
+    
+    // Proceed with API call for new or changed data
     createAssessmentMutation.mutate(data);
   };
 
