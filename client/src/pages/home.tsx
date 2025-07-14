@@ -2,7 +2,7 @@ import { useState } from "react";
 import WelcomeSection from "@/components/welcome-section";
 import AssessmentFormSimple from "@/components/assessment-form-simple";
 import AssessmentFormOptimized from "@/components/assessment-form-optimized";
-import PreviewSection from "@/components/preview-section";
+import PreviewSectionLinear from "@/components/preview-section-linear";
 import ResultsSection from "@/components/results-section";
 import LanguageSelector from "@/components/language-selector";
 import { HelpCircle, Home, Bot, Heart } from "lucide-react";
@@ -81,7 +81,7 @@ export default function HomePage() {
         )}
         
         {currentView === "preview" && results && (
-          <PreviewSection 
+          <PreviewSectionLinear 
             results={results} 
             onBackToAssessment={handleBackToAssessment}
             onProceedToResults={handleProceedToResults}
