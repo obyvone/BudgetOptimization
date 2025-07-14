@@ -115,27 +115,78 @@ export default function AssessmentFormComprehensive({ onComplete, initialData }:
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Budget Optimization Assessment</h1>
           <p className="text-lg text-gray-600">Tell us about your needs and budget to get personalized Nova Scotia recommendations</p>
+          <div className="mt-4 flex justify-center">
+            <div className="bg-white px-4 py-2 rounded-full shadow-sm border">
+              <span className="text-sm text-gray-600">🕒 Takes 3-5 minutes • Get instant results</span>
+            </div>
+          </div>
         </div>
 
-        <Card className="shadow-lg">
-          <CardHeader className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-t-lg">
-            <CardTitle className="text-xl">Complete Assessment Form</CardTitle>
-            <p className="text-blue-100">All information helps us provide the most accurate recommendations</p>
-          </CardHeader>
-          
-          <CardContent className="p-8">
-            <form onSubmit={handleSubmit} className="space-y-8">
-              {/* Budget & Housing Intent */}
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="space-y-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <DollarSign className="h-5 w-5 text-green-600" />
-                    <h3 className="text-lg font-semibold">Budget & Housing</h3>
+        <div className="grid lg:grid-cols-3 gap-8">
+          {/* Progress & Info Sidebar */}
+          <div className="lg:col-span-1">
+            <Card className="sticky top-4">
+              <CardHeader>
+                <CardTitle className="text-lg">Assessment Progress</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+                    <DollarSign className="h-4 w-4 text-green-600" />
+                    <span className="text-sm font-medium">Budget & Housing</span>
                   </div>
+                  <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
+                    <MapPin className="h-4 w-4 text-blue-600" />
+                    <span className="text-sm font-medium">Location & Household</span>
+                  </div>
+                  <div className="flex items-center gap-3 p-2 bg-purple-50 rounded-lg">
+                    <Car className="h-4 w-4 text-purple-600" />
+                    <span className="text-sm font-medium">Transportation</span>
+                  </div>
+                  <div className="flex items-center gap-3 p-2 bg-pink-50 rounded-lg">
+                    <Heart className="h-4 w-4 text-pink-600" />
+                    <span className="text-sm font-medium">Lifestyle Preferences</span>
+                  </div>
+                </div>
+                
+                <div className="mt-6 p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border">
+                  <h4 className="font-semibold text-gray-800 mb-2">What You'll Get:</h4>
+                  <ul className="text-sm text-gray-600 space-y-1">
+                    <li>• Personalized community recommendations</li>
+                    <li>• Real-time cost breakdowns</li>
+                    <li>• Housing affordability analysis</li>
+                    <li>• Transportation & proximity insights</li>
+                  </ul>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Main Form */}
+          <div className="lg:col-span-2">
+            <Card className="shadow-lg">
+              <CardHeader className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+                <CardTitle className="text-xl">Complete Assessment</CardTitle>
+                <p className="text-blue-100">All fields help us provide accurate recommendations</p>
+              </CardHeader>
+              
+              <CardContent className="p-8">
+                <form onSubmit={handleSubmit} className="space-y-10">
+              {/* Section 1: Budget & Housing */}
+              <div className="space-y-6">
+                <div className="border-l-4 border-green-500 pl-4">
+                  <div className="flex items-center gap-2 mb-4">
+                    <DollarSign className="h-6 w-6 text-green-600" />
+                    <h3 className="text-xl font-bold text-gray-800">Budget & Housing Intent</h3>
+                  </div>
+                  <p className="text-gray-600 mb-6">Start with your financial foundation and housing goals</p>
+                </div>
+                
+                <div className="grid md:grid-cols-2 gap-8">
                   
                   <div>
                     <Label htmlFor="monthlyBudget" className="text-sm font-medium">Total Monthly Budget (CAD)</Label>
@@ -200,12 +251,21 @@ export default function AssessmentFormComprehensive({ onComplete, initialData }:
                     </div>
                   )}
                 </div>
+              </div>
 
-                <div className="space-y-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <MapPin className="h-5 w-5 text-blue-600" />
-                    <h3 className="text-lg font-semibold">Location</h3>
+              {/* Section 2: Location & Household */}
+              <div className="space-y-6">
+                <div className="border-l-4 border-blue-500 pl-4">
+                  <div className="flex items-center gap-2 mb-4">
+                    <MapPin className="h-6 w-6 text-blue-600" />
+                    <h3 className="text-xl font-bold text-gray-800">Location & Household Details</h3>
                   </div>
+                  <p className="text-gray-600 mb-6">Tell us about your preferred location and living situation</p>
+                </div>
+                
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div className="space-y-4">
+                    <h4 className="font-medium text-gray-700 border-b pb-2">Preferred Region</h4>
                   
                   <div>
                     <Label htmlFor="destination" className="text-sm font-medium">Preferred Nova Scotia Region</Label>
