@@ -467,13 +467,13 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
               </div>
             </div>
 
-            {/* Detailed Cost Breakdown */}
+            {/* Most Affordable Options */}
             {getCommunitiesInBudget().length > 0 && (
-              <div className="mb-6">
-                <h4 className="font-semibold text-neutral-800 mb-4">Your Top Affordable Options - Detailed Cost Breakdown</h4>
-                <p className="text-sm text-neutral-600 mb-4">Here are detailed monthly costs for your best matches within your ${results.assessment.monthlyBudget.toLocaleString()} budget:</p>
+              <div className="mb-8">
+                <h4 className="font-semibold text-neutral-800 mb-4">🟢 Your Most Affordable Options</h4>
+                <p className="text-sm text-neutral-600 mb-4">Communities that fit comfortably within your ${results.assessment.monthlyBudget.toLocaleString()} budget:</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {getCommunitiesInBudget().slice(0, 4).map((community, index) => {
+                  {getCommunitiesInBudget().slice(0, 6).map((community, index) => {
                     const housingCost = results.assessment.housingIntent === 'buy' 
                       ? calculateHousingCost(community) 
                       : community.rentCost;
@@ -483,9 +483,15 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                     const miscBuffer = (housingCost + community.transportCost + community.groceryCost + community.utilityCost) * 0.15;
                     
                     return (
-                      <div key={index} className="bg-white p-4 rounded-lg border">
-                        <h5 className="font-semibold text-neutral-700 mb-3">{community.name}</h5>
-                        <div className="space-y-2 text-sm">
+                      <div key={index} className="bg-green-50 p-4 rounded-lg border border-green-200">
+                        <div className="flex items-center justify-between mb-3">
+                          <h5 className="font-semibold text-neutral-700">{community.name}</h5>
+                          <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
+                            {((results.assessment.monthlyBudget / totalCost - 1) * 100).toFixed(0)}% under budget
+                          </span>
+                        </div>
+                        
+                        <div className="space-y-2 text-sm mb-4">
                           <div className="flex justify-between">
                             <span>🏠 {results.assessment.housingIntent === 'buy' ? 'Mortgage + Taxes + Insurance' : 'Rent'}:</span>
                             <span className="font-medium">{formatCurrency(housingCost)}</span>
@@ -508,23 +514,183 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           </div>
                           <div className="flex justify-between border-t pt-2 font-semibold">
                             <span>💰 Total Monthly Cost:</span>
-                            <span className={totalCost <= results.assessment.monthlyBudget ? 'text-green-600' : 'text-red-600'}>
-                              {formatCurrency(totalCost)}
-                            </span>
+                            <span className="text-green-600">{formatCurrency(totalCost)}</span>
                           </div>
                           <div className="flex justify-between text-xs">
                             <span>Remaining from your budget:</span>
-                            <span className={results.assessment.monthlyBudget - totalCost >= 0 ? 'text-green-600' : 'text-red-600'}>
+                            <span className="text-green-600 font-medium">
                               {formatCurrency(results.assessment.monthlyBudget - totalCost)}
                             </span>
                           </div>
                         </div>
+
+                        {/* Access to Transit & Services */}
+                        <div className="bg-white rounded-lg p-3 mb-3">
+                          <h6 className="font-medium text-sm mb-2">Access to Transit & Services</h6>
+                          <div className="grid grid-cols-2 gap-2 text-xs">
+                            <div className="flex items-center justify-between">
+                              <span className="text-neutral-600">Transit Score:</span>
+                              <div className="flex items-center gap-1">
+                                <div className="flex">
+                                  {[1, 2, 3, 4, 5].map(star => (
+                                    <div 
+                                      key={star}
+                                      className={`w-2 h-2 rounded-full ${
+                                        star <= community.walkabilityScore 
+                                          ? 'bg-blue-500' 
+                                          : 'bg-neutral-300'
+                                      }`}
+                                    />
+                                  ))}
+                                </div>
+                                <span className="font-medium">
+                                  {community.walkabilityScore === 5 ? 'Excellent' :
+                                   community.walkabilityScore >= 4 ? 'Very Good' :
+                                   community.walkabilityScore >= 3 ? 'Good' : 'Limited'}
+                                </span>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-neutral-600">Safety:</span>
+                              <span className="font-medium">{community.safetyRating}/5</span>
+                            </div>
+                          </div>
+                          
+                          {/* Service Proximity Indicators */}
+                          <div className="mt-2 flex flex-wrap gap-1">
+                            {community.proximities.slice(0, 6).map(service => (
+                              <span key={service} className="text-xs bg-neutral-100 px-2 py-1 rounded">
+                                {service.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        <button className="w-full bg-green-600 text-white py-2 px-4 rounded hover:bg-green-700 text-sm font-medium">
+                          View Details & Listings
+                        </button>
                       </div>
                     );
                   })}
                 </div>
               </div>
             )}
+
+            {/* Premium/Stretch Budget Options */}
+            <div className="mb-8">
+              <h4 className="font-semibold text-neutral-800 mb-4">🟡 Premium & Stretch Budget Options</h4>
+              <p className="text-sm text-neutral-600 mb-4">Higher-end communities that may require stretching your budget or considering as future goals:</p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {filteredRecommendations
+                  .filter(community => {
+                    const totalCost = results.assessment.housingIntent === 'buy' 
+                      ? calculateMonthlyBuyingCost(community) 
+                      : calculateMonthlyRentingCost(community);
+                    return totalCost > results.assessment.monthlyBudget;
+                  })
+                  .slice(0, 6)
+                  .map((community, index) => {
+                    const housingCost = results.assessment.housingIntent === 'buy' 
+                      ? calculateHousingCost(community) 
+                      : community.rentCost;
+                    const totalCost = results.assessment.housingIntent === 'buy' 
+                      ? calculateMonthlyBuyingCost(community) 
+                      : calculateMonthlyRentingCost(community);
+                    const miscBuffer = (housingCost + community.transportCost + community.groceryCost + community.utilityCost) * 0.15;
+                    const overBudget = totalCost - results.assessment.monthlyBudget;
+                    
+                    return (
+                      <div key={index} className="bg-orange-50 p-4 rounded-lg border border-orange-200">
+                        <div className="flex items-center justify-between mb-3">
+                          <h5 className="font-semibold text-neutral-700">{community.name}</h5>
+                          <span className="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded">
+                            {formatCurrency(overBudget)} over budget
+                          </span>
+                        </div>
+                        
+                        <div className="space-y-2 text-sm mb-4">
+                          <div className="flex justify-between">
+                            <span>🏠 {results.assessment.housingIntent === 'buy' ? 'Mortgage + Taxes + Insurance' : 'Rent'}:</span>
+                            <span className="font-medium">{formatCurrency(housingCost)}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>🚗 Transportation:</span>
+                            <span className="font-medium">{formatCurrency(community.transportCost)}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>🛒 Groceries:</span>
+                            <span className="font-medium">{formatCurrency(community.groceryCost)}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>⚡ Utilities:</span>
+                            <span className="font-medium">{formatCurrency(community.utilityCost)}</span>
+                          </div>
+                          <div className="flex justify-between border-t pt-2">
+                            <span>💡 Miscellaneous (15%):</span>
+                            <span className="font-medium">{formatCurrency(miscBuffer)}</span>
+                          </div>
+                          <div className="flex justify-between border-t pt-2 font-semibold">
+                            <span>💰 Total Monthly Cost:</span>
+                            <span className="text-orange-600">{formatCurrency(totalCost)}</span>
+                          </div>
+                          <div className="flex justify-between text-xs">
+                            <span>Additional income needed:</span>
+                            <span className="text-orange-600 font-medium">
+                              {formatCurrency(overBudget)}/month
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Access to Transit & Services */}
+                        <div className="bg-white rounded-lg p-3 mb-3">
+                          <h6 className="font-medium text-sm mb-2">Access to Transit & Services</h6>
+                          <div className="grid grid-cols-2 gap-2 text-xs">
+                            <div className="flex items-center justify-between">
+                              <span className="text-neutral-600">Transit Score:</span>
+                              <div className="flex items-center gap-1">
+                                <div className="flex">
+                                  {[1, 2, 3, 4, 5].map(star => (
+                                    <div 
+                                      key={star}
+                                      className={`w-2 h-2 rounded-full ${
+                                        star <= community.walkabilityScore 
+                                          ? 'bg-blue-500' 
+                                          : 'bg-neutral-300'
+                                      }`}
+                                    />
+                                  ))}
+                                </div>
+                                <span className="font-medium">
+                                  {community.walkabilityScore === 5 ? 'Excellent' :
+                                   community.walkabilityScore >= 4 ? 'Very Good' :
+                                   community.walkabilityScore >= 3 ? 'Good' : 'Limited'}
+                                </span>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-neutral-600">Safety:</span>
+                              <span className="font-medium">{community.safetyRating}/5</span>
+                            </div>
+                          </div>
+                          
+                          {/* Service Proximity Indicators */}
+                          <div className="mt-2 flex flex-wrap gap-1">
+                            {community.proximities.slice(0, 6).map(service => (
+                              <span key={service} className="text-xs bg-neutral-100 px-2 py-1 rounded">
+                                {service.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        <button className="w-full bg-orange-600 text-white py-2 px-4 rounded hover:bg-orange-700 text-sm font-medium">
+                          View Details & Listings
+                        </button>
+                      </div>
+                    );
+                  })}
+              </div>
+            </div>
 
             {/* Hidden Costs Warning */}
             <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
@@ -551,66 +717,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
           </CardContent>
         </Card>
 
-        {/* Filter and Sort Controls */}
-        <Card className="mb-6">
-          <CardContent className="p-4">
-            <div className="flex flex-wrap items-center gap-4">
-              <div>
-                <label className="block text-xs font-medium text-neutral-600 mb-1">Sort by:</label>
-                <Select value={sortBy} onValueChange={setSortBy}>
-                  <SelectTrigger className="w-40">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="match">Best Match</SelectItem>
-                    <SelectItem value="price">Lowest Cost</SelectItem>
-                    <SelectItem value="transit">Best Transit</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              
-              <div>
-                <label className="block text-xs font-medium text-neutral-600 mb-1">Budget Fit:</label>
-                <Select value={budgetFilter} onValueChange={setBudgetFilter}>
-                  <SelectTrigger className="w-40">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Options</SelectItem>
-                    <SelectItem value="within">Within Budget</SelectItem>
-                    <SelectItem value="stretch">Stretch Budget</SelectItem>
-                    <SelectItem value="tight">Over Budget</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              
-              <div>
-                <label className="block text-xs font-medium text-neutral-600 mb-1">Transit Access:</label>
-                <Select value={transitFilter} onValueChange={setTransitFilter}>
-                  <SelectTrigger className="w-40">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Levels</SelectItem>
-                    <SelectItem value="excellent">Excellent (4-5)</SelectItem>
-                    <SelectItem value="good">Good (3+)</SelectItem>
-                    <SelectItem value="basic">Basic (&lt;3)</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
 
-              {selectedNeighborhoods.length > 0 && (
-                <Button 
-                  onClick={() => setShowComparison(!showComparison)}
-                  variant="outline"
-                  className="ml-auto"
-                >
-                  Compare ({selectedNeighborhoods.length})
-                </Button>
-              )}
-            </div>
-          </CardContent>
-        </Card>
 
         {/* Real-time Comparison Panel */}
         {showComparison && selectedNeighborhoods.length > 1 && (
@@ -694,194 +801,6 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
           </Card>
         )}
       </div>
-
-      {/* Section Separator */}
-      <div className="my-8 text-center">
-        <div className="border-t border-neutral-200 mb-4"></div>
-        <h3 className="text-2xl font-bold text-neutral-800 mb-2">All Community Options</h3>
-        <p className="text-neutral-600">Browse all {filteredRecommendations.length} communities that match your preferences. Use filters to narrow down your search.</p>
-      </div>
-
-      {/* Results Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 mb-8">
-        {filteredRecommendations.map((recommendation) => (
-          <Card key={recommendation.id} className="overflow-hidden hover:shadow-xl transition-shadow">
-            <img 
-              src={recommendation.imageUrl || "https://images.unsplash.com/photo-1564013799919-ab600027ffc6"} 
-              alt={`${recommendation.name} neighborhood`}
-              className="w-full h-48 object-cover"
-            />
-            
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-xl font-bold text-neutral-800">{recommendation.name}</h3>
-                <div className="flex items-center space-x-2">
-                  <Checkbox
-                    checked={selectedNeighborhoods.includes(recommendation.id)}
-                    onCheckedChange={() => toggleComparison(recommendation.id)}
-                    className="data-[state=checked]:bg-primary"
-                  />
-                  <div className="flex items-center space-x-1">
-                    <div className={`w-3 h-3 rounded-full ${getMatchIndicatorColor(recommendation.matchScore)}`}></div>
-                    <span className={`text-sm font-medium ${getMatchScoreColor(recommendation.matchScore)}`}>
-                      {recommendation.matchScore}% Match
-                    </span>
-                  </div>
-                </div>
-              </div>
-              
-              <p className="text-neutral-600 text-sm mb-4">{recommendation.description}</p>
-              
-              <div className="space-y-3 mb-4">
-                {/* Budget Impact Indicator */}
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-neutral-600">Estimated Monthly Cost:</span>
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-primary">${recommendation.totalCost.toLocaleString()}</span>
-                    {(() => {
-                      const ratio = results.assessment.monthlyBudget / recommendation.totalCost;
-                      if (ratio >= 1.2) return <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Well within budget</span>;
-                      if (ratio >= 1.0) return <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Within budget</span>;
-                      if (ratio >= 0.8) return <span className="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded">Stretch budget</span>;
-                      return <span className="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Over budget</span>;
-                    })()}
-                  </div>
-                </div>
-                
-                <div className="bg-neutral-50 rounded-lg p-3">
-                  <div className="grid grid-cols-2 gap-3 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-neutral-600">
-                        {results.assessment.housingIntent === "buy" ? "Housing:" : "Rent:"}
-                      </span>
-                      <span className="font-medium">
-                        ${(recommendation.housingCost || recommendation.rentCost).toLocaleString()}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-neutral-600">Transport:</span>
-                      <span className="font-medium">${recommendation.transportCost}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-neutral-600">Groceries:</span>
-                      <span className="font-medium">${recommendation.groceryCost}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-neutral-600">Utilities:</span>
-                      <span className="font-medium">${recommendation.utilityCost}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Transit and Services Access */}
-              <div className="bg-blue-50 rounded-lg p-3 mb-4">
-                <h4 className="font-medium text-sm mb-2">Access to Transit & Services</h4>
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="text-neutral-600">Transit Score:</span>
-                    <div className="flex items-center gap-1">
-                      <div className="flex">
-                        {[1, 2, 3, 4, 5].map(star => (
-                          <div 
-                            key={star}
-                            className={`w-3 h-3 rounded-full ${
-                              star <= recommendation.walkabilityScore 
-                                ? 'bg-blue-500' 
-                                : 'bg-neutral-300'
-                            }`}
-                          />
-                        ))}
-                      </div>
-                      <span className="font-medium">
-                        {recommendation.walkabilityScore === 5 ? 'Excellent' :
-                         recommendation.walkabilityScore >= 4 ? 'Very Good' :
-                         recommendation.walkabilityScore >= 3 ? 'Good' : 'Limited'}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-neutral-600">Safety Rating:</span>
-                    <div className="flex items-center gap-1">
-                      <div className="flex">
-                        {[1, 2, 3, 4, 5].map(star => (
-                          <div 
-                            key={star}
-                            className={`w-3 h-3 rounded-full ${
-                              star <= recommendation.safetyRating 
-                                ? 'bg-green-500' 
-                                : 'bg-neutral-300'
-                            }`}
-                          />
-                        ))}
-                      </div>
-                      <span className="font-medium">{recommendation.safetyRating}/5</span>
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Service Proximity Indicators */}
-                <div className="mt-3 grid grid-cols-3 gap-1 text-xs">
-                  {recommendation.proximities.slice(0, 6).map(service => (
-                    <span key={service} className="bg-white px-2 py-1 rounded text-center">
-                      {service.replace(/([A-Z])/g, ' $1').trim()}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-2 mb-4">
-                {recommendation.tags.map((tag) => (
-                  <span 
-                    key={tag}
-                    className="px-2 py-1 bg-primary/10 text-primary rounded text-xs"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              
-              <Button 
-                onClick={() => handleViewDetails(recommendation.name.toLowerCase().replace(/\s+/g, '-'))}
-                className="w-full"
-              >
-                View Details & Listings
-              </Button>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-
-      {/* Additional Resources */}
-      <Card>
-        <CardHeader>
-          <h3 className="text-xl font-bold text-neutral-800">Additional Resources for Newcomers</h3>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div className="p-4 border border-neutral-200 rounded-lg hover:border-primary hover:bg-primary/5 transition-colors cursor-pointer">
-              <HandHeart className="text-primary h-8 w-8 mb-3" />
-              <h4 className="font-medium text-neutral-800 mb-2">Settlement Services</h4>
-              <p className="text-sm text-neutral-600">Find local organizations that help newcomers with housing, employment, and integration support.</p>
-              <button className="text-primary text-sm font-medium mt-2 hover:underline">Learn More →</button>
-            </div>
-            
-            <div className="p-4 border border-neutral-200 rounded-lg hover:border-primary hover:bg-primary/5 transition-colors cursor-pointer">
-              <CreditCard className="text-primary h-8 w-8 mb-3" />
-              <h4 className="font-medium text-neutral-800 mb-2">Financial Assistance</h4>
-              <p className="text-sm text-neutral-600">Discover subsidies, grants, and low-income housing programs available in your area.</p>
-              <button className="text-primary text-sm font-medium mt-2 hover:underline">Explore Options →</button>
-            </div>
-            
-            <div className="p-4 border border-neutral-200 rounded-lg hover:border-primary hover:bg-primary/5 transition-colors cursor-pointer">
-              <Users className="text-primary h-8 w-8 mb-3" />
-              <h4 className="font-medium text-neutral-800 mb-2">Community Networks</h4>
-              <p className="text-sm text-neutral-600">Connect with local cultural communities and volunteer programs to build your social network.</p>
-              <button className="text-primary text-sm font-medium mt-2 hover:underline">Connect Now →</button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
 
       {/* Email Report Dialog */}
       <EmailReportDialog
