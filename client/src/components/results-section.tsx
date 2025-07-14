@@ -470,9 +470,10 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
             {/* Detailed Cost Breakdown */}
             {getCommunitiesInBudget().length > 0 && (
               <div className="mb-6">
-                <h4 className="font-semibold text-neutral-800 mb-4">Monthly Cost Breakdown</h4>
+                <h4 className="font-semibold text-neutral-800 mb-4">Your Top Affordable Options - Detailed Cost Breakdown</h4>
+                <p className="text-sm text-neutral-600 mb-4">Here are detailed monthly costs for your best matches within your ${results.assessment.monthlyBudget.toLocaleString()} budget:</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {getCommunitiesInBudget().slice(0, 2).map((community, index) => {
+                  {getCommunitiesInBudget().slice(0, 4).map((community, index) => {
                     const housingCost = results.assessment.housingIntent === 'buy' 
                       ? calculateHousingCost(community) 
                       : community.rentCost;
@@ -692,6 +693,13 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
             </CardContent>
           </Card>
         )}
+      </div>
+
+      {/* Section Separator */}
+      <div className="my-8 text-center">
+        <div className="border-t border-neutral-200 mb-4"></div>
+        <h3 className="text-2xl font-bold text-neutral-800 mb-2">All Community Options</h3>
+        <p className="text-neutral-600">Browse all {filteredRecommendations.length} communities that match your preferences. Use filters to narrow down your search.</p>
       </div>
 
       {/* Results Grid */}
