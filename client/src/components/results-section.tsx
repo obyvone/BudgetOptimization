@@ -470,7 +470,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
             {/* Detailed Cost Breakdown */}
             {getCommunitiesInBudget().length > 0 && (
               <div className="mb-6">
-                <h4 className="font-semibold text-neutral-800 mb-4">Sample Monthly Cost Breakdown</h4>
+                <h4 className="font-semibold text-neutral-800 mb-4">Monthly Cost Breakdown</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {getCommunitiesInBudget().slice(0, 2).map((community, index) => {
                     const housingCost = results.assessment.housingIntent === 'buy' 
