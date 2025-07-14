@@ -54,7 +54,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create assessment and get recommendations
   app.post("/api/assessments", async (req, res) => {
     try {
+      console.log("Request body:", req.body);
       const validatedData = insertAssessmentSchema.parse(req.body);
+      console.log("Validated data:", validatedData);
       const assessment = await storage.createAssessment(validatedData);
       
       // Get Nova Scotia neighborhoods (always filter for Nova Scotia)
@@ -149,8 +151,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         } : null
       });
     } catch (error) {
+      console.error("Assessment error:", error);
       if (error instanceof z.ZodError) {
-        res.status(400).json({ message: "Invalid assessment data", errors: error.errors });
+        console.error("Validation errors:", error.errors);
+        res.status(400).json({ 
+          message: "Invalid assessment data", 
+          errors: error.errors.map(e => ({ path: e.path, message: e.message }))
+        });
       } else {
         res.status(500).json({ message: "Failed to create assessment" });
       }

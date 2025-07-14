@@ -51,6 +51,7 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
         accommodationType: data.accommodationType,
         housingPriorities: data.housingPriorities || [],
         transportMethod: data.transportMethod || "public-transit",
+        transportBudget: "0",
 
         proximities: data.proximities || [],
         lifestyle: data.lifestyle || [],
