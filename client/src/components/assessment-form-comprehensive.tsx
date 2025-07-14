@@ -138,7 +138,7 @@ export default function AssessmentFormComprehensive({ onComplete, initialData }:
                   </div>
                   
                   <div>
-                    <Label htmlFor="monthlyBudget" className="text-sm font-medium">Monthly Budget (CAD)</Label>
+                    <Label htmlFor="monthlyBudget" className="text-sm font-medium">Total Monthly Budget (CAD)</Label>
                     <Input
                       id="monthlyBudget"
                       type="number"
@@ -147,6 +147,30 @@ export default function AssessmentFormComprehensive({ onComplete, initialData }:
                       onChange={(e) => updateFormData("monthlyBudget", e.target.value)}
                       className="mt-1"
                     />
+                    <div className="mt-2 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <p className="text-xs text-blue-700 font-medium mb-1">✓ Your budget covers everything:</p>
+                      <div className="text-xs text-blue-600 space-y-1">
+                        <div className="flex justify-between">
+                          <span>• Housing (rent/mortgage + utilities)</span>
+                          <span>~60-70%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>• Groceries & food</span>
+                          <span>~10-15%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>• Transportation (included below)</span>
+                          <span>~5-15%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>• Miscellaneous (phone, clothes, etc.)</span>
+                          <span>~10-20%</span>
+                        </div>
+                      </div>
+                      <p className="text-xs text-blue-700 mt-2 font-medium">
+                        💡 The transportation budget below is part of this total amount
+                      </p>
+                    </div>
                   </div>
 
                   <div>
@@ -318,6 +342,9 @@ export default function AssessmentFormComprehensive({ onComplete, initialData }:
                       onChange={(e) => updateFormData("transportBudget", e.target.value)}
                       className="mt-1"
                     />
+                    <p className="text-xs text-orange-600 mt-1 flex items-center gap-1">
+                      ⚠️ This amount should be PART OF your total monthly budget above
+                    </p>
                   </div>
                 </div>
               </div>
