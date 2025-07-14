@@ -33,7 +33,7 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
     accommodationType: initialData?.assessment.accommodationType || "",
     housingPriorities: initialData?.assessment.housingPriorities || [],
     transportMethod: initialData?.assessment.transportMethod || "",
-    transportBudget: initialData?.assessment.transportBudget || "",
+
     proximities: initialData?.assessment.proximities || [],
     lifestyle: initialData?.assessment.lifestyle || [],
     additionalNotes: initialData?.assessment.additionalNotes || ""
@@ -51,7 +51,7 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
         accommodationType: data.accommodationType,
         housingPriorities: data.housingPriorities || [],
         transportMethod: data.transportMethod || "public-transit",
-        transportBudget: data.transportBudget || "0",
+
         proximities: data.proximities || [],
         lifestyle: data.lifestyle || [],
         additionalNotes: data.additionalNotes || ""
@@ -223,7 +223,7 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
                                 <span>~10-15%</span>
                               </div>
                               <div className="flex justify-between">
-                                <span>• Transportation (specified below)</span>
+                                <span>• Transportation</span>
                                 <span>~5-15%</span>
                               </div>
                               <div className="flex justify-between">
@@ -374,37 +374,23 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
                       <p className="text-gray-600 mb-6">How will you get around your new community?</p>
                     </div>
                     
-                    <div className="grid md:grid-cols-2 gap-8">
-                      <div>
-                        <Label className="text-sm font-medium">Primary Transportation Method</Label>
-                        <Select value={formData.transportMethod} onValueChange={(value) => updateFormData("transportMethod", value)}>
-                          <SelectTrigger className="mt-1">
-                            <SelectValue placeholder="Select method" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {transportMethods.map((method) => (
-                              <SelectItem key={method} value={method}>
-                                {method.charAt(0).toUpperCase() + method.slice(1).replace('-', ' ')}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-
-                      <div>
-                        <Label htmlFor="transportBudget" className="text-sm font-medium">Monthly Transportation Budget (CAD)</Label>
-                        <Input
-                          id="transportBudget"
-                          type="number"
-                          placeholder="200"
-                          value={formData.transportBudget}
-                          onChange={(e) => updateFormData("transportBudget", e.target.value)}
-                          className="mt-1"
-                        />
-                        <p className="text-xs text-orange-600 mt-1">
-                          ⚠️ This amount should be PART OF your total monthly budget above
-                        </p>
-                      </div>
+                    <div className="max-w-md">
+                      <Label className="text-sm font-medium">Primary Transportation Method</Label>
+                      <Select value={formData.transportMethod} onValueChange={(value) => updateFormData("transportMethod", value)}>
+                        <SelectTrigger className="mt-1">
+                          <SelectValue placeholder="Select method" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {transportMethods.map((method) => (
+                            <SelectItem key={method} value={method}>
+                              {method.charAt(0).toUpperCase() + method.slice(1).replace('-', ' ')}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <p className="text-xs text-gray-500 mt-1">
+                        This helps us factor transportation costs into your total budget
+                      </p>
                     </div>
                   </section>
 

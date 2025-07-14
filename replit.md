@@ -163,6 +163,8 @@ Changelog:
 - July 14, 2025. Added intelligent budget analysis using live rental prices and grocery costs to provide accurate affordability assessments
 - July 14, 2025. Enhanced results section with "Live Market Intelligence" showing real-time data from Nova Scotia rental sites and grocery stores
 - July 14, 2025. Integrated smart warnings and recommendations based on actual market conditions rather than static database values
+- July 14, 2025. Redesigned assessment form for optimal UX with progress sidebar, color-coded sections, better visual hierarchy, and logical organization of fields
+- July 14, 2025. Simplified transportation section by removing redundant budget field - users now only enter total monthly budget once, with transportation method used for cost allocation
 ```
 
 ## User Preferences
