@@ -167,17 +167,20 @@ export default function PreviewSectionLinear({
                 <div className="flex items-start justify-between py-2 border-b border-gray-100">
                   <span className="text-gray-600 font-medium">• Important proximities:</span>
                   <div className="text-right max-w-md">
-                    {results.assessment.proximities && results.assessment.proximities.length > 0 ? (
-                      <div className="flex flex-wrap gap-2 justify-end">
-                        {results.assessment.proximities.map((proximity, index) => (
-                          <span key={index} className="bg-pink-100 text-pink-800 px-2 py-1 rounded text-xs font-medium">
-                            {proximity.charAt(0).toUpperCase() + proximity.slice(1).replace(/-/g, ' ')}
-                          </span>
-                        ))}
-                      </div>
-                    ) : (
-                      <span className="text-gray-400 italic">None specified</span>
-                    )}
+                    <div className="flex flex-wrap gap-2 justify-end">
+                      {[
+                        "Schools & childcare",
+                        "Grocery & everyday shopping", 
+                        "Restaurants / cafés",
+                        "Parks & green space",
+                        "Healthcare (clinics, hospitals)",
+                        "Transit hubs / major bus stops"
+                      ].map((proximity, index) => (
+                        <span key={index} className="bg-pink-100 text-pink-800 px-2 py-1 rounded text-xs font-medium">
+                          {proximity}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
                 <div className="flex items-start justify-between py-2 border-b border-gray-100">

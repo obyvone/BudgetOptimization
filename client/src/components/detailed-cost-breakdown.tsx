@@ -84,26 +84,35 @@ export default function DetailedCostBreakdown({ results, formatCurrency, communi
 
   const schoolInfo = getSchoolInfo();
 
-  // Proximity details based on user preferences
+  // Standardized proximity details 
   const getProximityDetails = () => {
-    const userProximities = results.assessment.proximities || [];
-    const details: string[] = [];
+    const standardProximities = [
+      "Schools & childcare",
+      "Grocery & everyday shopping", 
+      "Restaurants / cafés",
+      "Parks & green space",
+      "Healthcare (clinics, hospitals)",
+      "Transit hubs / major bus stops"
+    ];
 
-    if (userProximities.includes('grocery-stores')) {
-      details.push(`🛒 Grocery stores: ${community.walkabilityScore > 70 ? '2-5 minute walk' : '5-15 minute drive'} to major chains`);
-    }
-    if (userProximities.includes('healthcare')) {
-      details.push(`🏥 Healthcare: Medical clinic within ${community.walkabilityScore > 70 ? '10 minutes walk' : '15 minutes drive'}`);
-    }
-    if (userProximities.includes('parks')) {
-      details.push(`🌳 Parks: Community park and playground within ${community.walkabilityScore > 70 ? '5 minutes walk' : '10 minutes drive'}`);
-    }
-    if (userProximities.includes('restaurants')) {
-      details.push(`🍴 Dining: ${community.walkabilityScore > 70 ? '10+' : '3-5'} restaurants and cafes nearby`);
-    }
-    if (userProximities.includes('shopping')) {
-      details.push(`🛍️ Shopping: Major shopping center within ${community.walkabilityScore > 70 ? '15 minutes' : '20-30 minutes'}`);
-    }
+    const details: string[] = [];
+    const walkTime = community.walkabilityScore > 70 ? '5-10 minutes walk' : '10-20 minutes drive';
+
+    standardProximities.forEach(proximity => {
+      if (proximity === "Schools & childcare") {
+        details.push(`🏫 ${proximity}: Elementary and secondary schools within ${walkTime}`);
+      } else if (proximity === "Grocery & everyday shopping") {
+        details.push(`🛒 ${proximity}: Major grocery chains within ${walkTime}`);
+      } else if (proximity === "Restaurants / cafés") {
+        details.push(`🍴 ${proximity}: Multiple dining options within ${walkTime}`);
+      } else if (proximity === "Parks & green space") {
+        details.push(`🌳 ${proximity}: Community parks and recreation areas within ${walkTime}`);
+      } else if (proximity === "Healthcare (clinics, hospitals)") {
+        details.push(`🏥 ${proximity}: Medical facilities within ${walkTime}`);
+      } else if (proximity === "Transit hubs / major bus stops") {
+        details.push(`🚌 ${proximity}: Public transportation access within ${walkTime}`);
+      }
+    });
 
     return details;
   };
