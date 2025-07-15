@@ -246,7 +246,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid email address" });
       }
 
-      await sendDetailedReport({ email, results });
+      console.log("Email report request received:", {
+        email,
+        hasAssessment: !!results.assessment,
+        hasRecommendations: !!results.recommendations,
+        hasFullRecommendations: !!results.fullRecommendations,
+        recommendationCount: results.recommendations?.length || 0,
+        fullRecommendationCount: results.fullRecommendations?.length || 0
+      });
+      
+      // Ensure we have full recommendations data for the email
+      const emailResults = {
+        ...results,
+        fullRecommendations: results.fullRecommendations || results.recommendations || [],
+        totalCommunities: results.totalCommunities || (results.fullRecommendations?.length || results.recommendations?.length || 0)
+      };
+
+      await sendDetailedReport({ email, results: emailResults });
       
       res.json({ 
         success: true, 

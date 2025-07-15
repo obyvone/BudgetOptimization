@@ -58,6 +58,17 @@ export default function EmailReportDialog({ isOpen, onClose, results, isFirstDow
     setIsProcessing(true);
     
     try {
+      console.log("Sending email report with data:", { 
+        email, 
+        resultsSummary: {
+          hasAssessment: !!results.assessment,
+          hasRecommendations: !!results.recommendations,
+          hasFullRecommendations: !!results.fullRecommendations,
+          recommendationCount: results.recommendations?.length || 0,
+          fullRecommendationCount: results.fullRecommendations?.length || 0
+        }
+      });
+      
       const response = await apiRequest("/api/send-report", {
         method: "POST",
         headers: {
@@ -65,9 +76,15 @@ export default function EmailReportDialog({ isOpen, onClose, results, isFirstDow
         },
         body: JSON.stringify({
           email,
-          results
+          results: {
+            ...results,
+            // Ensure we have the full recommendations data for the email
+            fullRecommendations: results.fullRecommendations || results.recommendations || []
+          }
         }),
       });
+
+      console.log("Email API response:", response);
 
       toast({
         title: "Report Sent!",
@@ -79,8 +96,15 @@ export default function EmailReportDialog({ isOpen, onClose, results, isFirstDow
     } catch (error) {
       console.error("Failed to send email:", error);
       
-      // Check if it's a configuration error
-      const errorMessage = error instanceof Error ? error.message : "Unknown error";
+      // More detailed error handling
+      let errorMessage = "Unknown error";
+      if (error instanceof Error) {
+        errorMessage = error.message;
+      } else if (typeof error === 'object' && error !== null) {
+        errorMessage = JSON.stringify(error);
+      }
+      
+      console.log("Email error details:", { errorMessage, error });
       
       if (errorMessage.includes("not configured") || errorMessage.includes("API key")) {
         toast({
@@ -88,10 +112,16 @@ export default function EmailReportDialog({ isOpen, onClose, results, isFirstDow
           description: "The email service needs to be configured. Please contact support or try again later.",
           variant: "destructive"
         });
+      } else if (errorMessage.includes("403") || errorMessage.includes("Forbidden")) {
+        toast({
+          title: "Email Service Temporarily Unavailable",
+          description: "The email service is being configured. Your assessment is saved and you can try downloading the report again later.",
+          variant: "destructive"
+        });
       } else {
         toast({
           title: "Email Failed",
-          description: "Unable to send the report. Please check your email address and try again.",
+          description: `Unable to send the report: ${errorMessage.substring(0, 100)}${errorMessage.length > 100 ? '...' : ''}`,
           variant: "destructive"
         });
       }
