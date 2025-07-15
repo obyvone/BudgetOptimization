@@ -158,8 +158,14 @@ class RealTimeDataService {
         return cost + essentialCosts + miscellaneousCost <= monthlyBudget;
       });
     
-    if (neededBedrooms > Math.max(...availableBedroomOptions)) {
-      warnings.push(`You need ${neededBedrooms} bedrooms but can only afford up to ${Math.max(...availableBedroomOptions)} bedrooms`);
+    if (availableBedroomOptions.length > 0) {
+      const maxAffordableBedrooms = Math.max(...availableBedroomOptions);
+      if (neededBedrooms > maxAffordableBedrooms) {
+        warnings.push(`You need ${neededBedrooms} bedrooms but can only afford up to ${maxAffordableBedrooms} bedrooms`);
+      }
+    } else {
+      // No affordable bedroom options
+      warnings.push(`Your current budget may not cover housing costs in ${location}. Consider increasing your budget or looking at more affordable areas.`);
     }
 
     return {
