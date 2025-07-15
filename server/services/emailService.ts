@@ -12,8 +12,12 @@ interface EmailReportRequest {
 
 export async function sendDetailedReport({ email, results }: EmailReportRequest): Promise<boolean> {
   if (!process.env.SENDGRID_API_KEY) {
+    console.log('SendGrid API key not found. Please add SENDGRID_API_KEY to environment secrets.');
     throw new Error('SendGrid API key not configured');
   }
+
+  console.log('Attempting to send email to:', email);
+  console.log('SendGrid API key present:', !!process.env.SENDGRID_API_KEY);
 
   const { assessment, fullRecommendations = [], totalCommunities = 0 } = results;
   

@@ -79,11 +79,22 @@ export default function EmailReportDialog({ isOpen, onClose, results, isFirstDow
     } catch (error) {
       console.error("Failed to send email:", error);
       
-      toast({
-        title: "Email Failed",
-        description: "Unable to send the report. Please check your email address and try again.",
-        variant: "destructive"
-      });
+      // Check if it's a configuration error
+      const errorMessage = error instanceof Error ? error.message : "Unknown error";
+      
+      if (errorMessage.includes("not configured") || errorMessage.includes("API key")) {
+        toast({
+          title: "Email Service Setup Required",
+          description: "The email service needs to be configured. Please contact support or try again later.",
+          variant: "destructive"
+        });
+      } else {
+        toast({
+          title: "Email Failed",
+          description: "Unable to send the report. Please check your email address and try again.",
+          variant: "destructive"
+        });
+      }
       
       setIsProcessing(false);
     }
