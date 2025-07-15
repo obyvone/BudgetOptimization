@@ -558,9 +558,16 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           
                           {/* Service Proximity Indicators */}
                           <div className="mt-2 flex flex-wrap gap-1">
-                            {community.proximities.slice(0, 6).map(service => (
+                            {[
+                              "Schools & childcare",
+                              "Grocery & everyday shopping", 
+                              "Restaurants / cafés",
+                              "Parks & green space",
+                              "Healthcare (clinics, hospitals)",
+                              "Transit hubs / major bus stops"
+                            ].map(service => (
                               <span key={service} className="text-xs bg-neutral-100 px-2 py-1 rounded">
-                                {service.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
+                                {service}
                               </span>
                             ))}
                           </div>
@@ -675,9 +682,16 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           
                           {/* Service Proximity Indicators */}
                           <div className="mt-2 flex flex-wrap gap-1">
-                            {community.proximities.slice(0, 6).map(service => (
+                            {[
+                              "Schools & childcare",
+                              "Grocery & everyday shopping", 
+                              "Restaurants / cafés",
+                              "Parks & green space",
+                              "Healthcare (clinics, hospitals)",
+                              "Transit hubs / major bus stops"
+                            ].map(service => (
                               <span key={service} className="text-xs bg-neutral-100 px-2 py-1 rounded">
-                                {service.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
+                                {service}
                               </span>
                             ))}
                           </div>
