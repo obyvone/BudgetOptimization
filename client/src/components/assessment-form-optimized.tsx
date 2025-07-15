@@ -30,7 +30,7 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
     destination: initialData?.assessment.destination || "",
     householdSize: initialData?.assessment.householdSize || "",
     householdType: initialData?.assessment.householdType || "",
-    accommodationType: initialData?.assessment.accommodationType || "",
+
     housingPriorities: initialData?.assessment.housingPriorities || [],
     transportMethod: initialData?.assessment.transportMethod || "",
 
@@ -48,7 +48,7 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
         destination: data.destination,
         householdSize: data.householdSize,
         householdType: data.householdType,
-        accommodationType: data.accommodationType,
+
         housingPriorities: data.housingPriorities || [],
         transportMethod: data.transportMethod || "public-transit",
         transportBudget: "0",
@@ -108,7 +108,7 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
   ];
 
   const householdTypes = ["single", "couple", "family", "roommates", "multigenerational"];
-  const accommodationTypes = ["apartment", "condo", "house", "townhouse", "studio"];
+
   const housingPriorities = ["safety", "schools", "transit", "parking", "outdoor-space", "modern-appliances", "pet-friendly"];
   const transportMethods = ["public-transit", "car", "walking", "cycling", "combination"];
   const proximityOptions = [
@@ -339,22 +339,6 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
                       </div>
 
                       <div className="space-y-4">
-                        <div>
-                          <Label className="text-sm font-medium">Accommodation Type</Label>
-                          <Select value={formData.accommodationType} onValueChange={(value) => updateFormData("accommodationType", value)}>
-                            <SelectTrigger className="mt-1">
-                              <SelectValue placeholder="Select type" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {accommodationTypes.map((type) => (
-                                <SelectItem key={type} value={type}>
-                                  {type.charAt(0).toUpperCase() + type.slice(1)}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        </div>
-
                         <div>
                           <Label className="text-sm font-medium mb-3 block">Housing Priorities (select all that apply)</Label>
                           <div className="grid grid-cols-2 gap-3 max-h-32 overflow-y-auto">

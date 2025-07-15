@@ -120,10 +120,7 @@ export default function PreviewSectionLinear({
                 <span>Housing Preferences</span>
               </h3>
               <div className="ml-8 space-y-3">
-                <div className="flex items-center justify-between py-2 border-b border-gray-100">
-                  <span className="text-gray-600 font-medium">• Accommodation type:</span>
-                  <span className="font-semibold text-orange-600 capitalize bg-orange-50 px-3 py-1 rounded-full">{results.assessment.accommodationType}</span>
-                </div>
+
                 <div className="flex items-start justify-between py-2 border-b border-gray-100">
                   <span className="text-gray-600 font-medium">• Housing priorities:</span>
                   <div className="text-right max-w-md">
