@@ -118,7 +118,11 @@ export default function AssessmentFormComprehensive({ onComplete, initialData }:
     "Healthcare (clinics, hospitals)",
     "Transit hubs / major bus stops"
   ];
-  const lifestyleOptions = ["urban", "suburban", "rural", "waterfront", "downtown", "quiet-residential"];
+  const lifestyleOptions = [
+    "Urban Core (Downtown, nightlife, high density)",
+    "Suburban Residential (Quiet streets, single-family homes, parks)",
+    "Small-Town / Rural (Low density, village or countryside living)"
+  ];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
