@@ -110,7 +110,14 @@ export default function AssessmentFormComprehensive({ onComplete, initialData }:
   const accommodationTypes = ["apartment", "condo", "house", "townhouse", "studio"];
   const housingPriorities = ["safety", "schools", "transit", "parking", "outdoor-space", "modern-appliances", "pet-friendly"];
   const transportMethods = ["public-transit", "car", "walking", "cycling", "combination"];
-  const proximityOptions = ["grocery-stores", "healthcare", "schools", "parks", "shopping", "restaurants", "employment-centers", "transit-stations"];
+  const proximityOptions = [
+    "Schools & childcare",
+    "Grocery & everyday shopping", 
+    "Restaurants / cafés",
+    "Parks & green space",
+    "Healthcare (clinics, hospitals)",
+    "Transit hubs / major bus stops"
+  ];
   const lifestyleOptions = ["urban", "suburban", "rural", "waterfront", "downtown", "quiet-residential"];
 
   return (
