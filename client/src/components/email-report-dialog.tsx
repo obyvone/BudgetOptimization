@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { Mail, CreditCard, Check, Star } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 
 interface EmailReportDialogProps {
   isOpen: boolean;
@@ -53,13 +54,39 @@ export default function EmailReportDialog({ isOpen, onClose, results, isFirstDow
     }, 2000);
   };
 
-  const handleSendReport = () => {
-    // Simulate sending email
-    toast({
-      title: "Report Sent!",
-      description: `Your detailed Nova Scotia affordability analysis has been sent to ${email}`,
-    });
-    onClose();
+  const handleSendReport = async () => {
+    setIsProcessing(true);
+    
+    try {
+      const response = await apiRequest("/api/send-report", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          results
+        }),
+      });
+
+      toast({
+        title: "Report Sent!",
+        description: `Your detailed Nova Scotia affordability analysis has been sent to ${email}`,
+      });
+      
+      setIsProcessing(false);
+      onClose();
+    } catch (error) {
+      console.error("Failed to send email:", error);
+      
+      toast({
+        title: "Email Failed",
+        description: "Unable to send the report. Please check your email address and try again.",
+        variant: "destructive"
+      });
+      
+      setIsProcessing(false);
+    }
   };
 
   if (showPayment) {
@@ -188,8 +215,8 @@ export default function EmailReportDialog({ isOpen, onClose, results, isFirstDow
             <Button variant="outline" onClick={onClose} className="flex-1">
               Cancel
             </Button>
-            <Button onClick={handleEmailSubmit} disabled={!email} className="flex-1">
-              {isFirstDownload ? "Send FREE Report" : "Continue"}
+            <Button onClick={handleEmailSubmit} disabled={!email || isProcessing} className="flex-1">
+              {isProcessing ? "Sending..." : (isFirstDownload ? "Send FREE Report" : "Continue")}
             </Button>
           </div>
 

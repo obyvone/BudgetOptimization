@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { insertAssessmentSchema } from "@shared/schema";
 import { z } from "zod";
 import { realTimeDataService } from "./services/realTimeDataService";
+import { sendDetailedReport } from "./services/emailService";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get neighborhoods (Nova Scotia focus)
@@ -214,6 +215,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
       } else {
         res.status(500).json({ message: "Failed to create assessment" });
       }
+    }
+  });
+
+  // Send detailed email report
+  app.post("/api/send-report", async (req, res) => {
+    try {
+      const { email, results } = req.body;
+      
+      if (!email || !results) {
+        return res.status(400).json({ message: "Email and results are required" });
+      }
+
+      // Basic email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return res.status(400).json({ message: "Invalid email address" });
+      }
+
+      await sendDetailedReport({ email, results });
+      
+      res.json({ 
+        success: true, 
+        message: `Detailed report sent successfully to ${email}` 
+      });
+    } catch (error) {
+      console.error("Email sending error:", error);
+      
+      if (error instanceof Error && error.message.includes('SendGrid API key')) {
+        return res.status(500).json({ 
+          message: "Email service not configured. Please contact support." 
+        });
+      }
+      
+      res.status(500).json({ 
+        message: "Failed to send email report. Please try again." 
+      });
     }
   });
 
