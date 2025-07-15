@@ -21,6 +21,14 @@ export default function EmailReportDialog({ isOpen, onClose, results, isFirstDow
   const [isProcessing, setIsProcessing] = useState(false);
   const { toast } = useToast();
 
+  // Reset state when dialog opens/closes
+  const handleClose = () => {
+    setEmail("");
+    setShowPayment(false);
+    setIsProcessing(false);
+    onClose();
+  };
+
   const handleEmailSubmit = () => {
     if (!email) {
       toast({
@@ -90,7 +98,7 @@ export default function EmailReportDialog({ isOpen, onClose, results, isFirstDow
       });
       
       setIsProcessing(false);
-      onClose();
+      handleClose();
     } catch (error) {
       console.error("Failed to send email:", error);
       
@@ -130,7 +138,7 @@ export default function EmailReportDialog({ isOpen, onClose, results, isFirstDow
 
   if (showPayment) {
     return (
-      <Dialog open={isOpen} onOpenChange={onClose}>
+      <Dialog open={isOpen} onOpenChange={handleClose}>
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
@@ -206,7 +214,7 @@ export default function EmailReportDialog({ isOpen, onClose, results, isFirstDow
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+    <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">

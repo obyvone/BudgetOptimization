@@ -69,6 +69,24 @@ export interface Translation {
   backToAssessment: string;
   viewDetails: string;
   
+  // Email dialog
+  emailReportTitle: string;
+  emailReportDescription: string;
+  emailAddress: string;
+  sendFreeReport: string;
+  emailRequired: string;
+  emailRequiredDesc: string;
+  reportSent: string;
+  reportSentDesc: string;
+  emailFailed: string;
+  emailFailedDesc: string;
+  
+  // Payment dialog
+  premiumReportTitle: string;
+  premiumReportDescription: string;
+  paymentSuccessful: string;
+  paymentSuccessfulDesc: string;
+  
   // Filtering
   filterBy: string;
   budgetFilter: string;
@@ -493,4 +511,5 @@ export const translations: Record<string, Translation> = {
 export const supportedLanguages = [
   { code: 'en', name: 'English', flag: '🇨🇦' },
   { code: 'fr', name: 'Français', flag: '🇨🇦' },
+  { code: 'es', name: 'Español', flag: '🇪🇸' },
 ];
