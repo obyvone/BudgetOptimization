@@ -128,7 +128,7 @@ class RealTimeDataService {
       }
     }
     
-    // Find best housing option
+    // Find best housing option - always show a realistic estimate
     let selectedHousingCost = 0;
     if (housingIntent === 'rent' && canAffordRent) {
       selectedHousingCost = availableOptions.rent[0];
@@ -137,6 +137,16 @@ class RealTimeDataService {
     } else if (canAffordRent) {
       selectedHousingCost = availableOptions.rent[0];
       recommendations.push('Consider renting as buying may not be affordable with your current budget');
+    } else {
+      // Even if nothing is "affordable", show the cheapest option for realistic breakdown
+      if (housingIntent === 'rent') {
+        selectedHousingCost = locationData.rentalRanges[0]?.avg || locationData.rentalRanges[1]?.avg || 1000;
+      } else {
+        // For buying, estimate based on cheapest rental * 20 for property value
+        const cheapestRental = locationData.rentalRanges[0]?.avg || locationData.rentalRanges[1]?.avg || 1000;
+        const estimatedPropertyValue = cheapestRental * 20;
+        selectedHousingCost = this.calculateMortgagePayment(estimatedPropertyValue, downPayment || 0);
+      }
     }
     
     const remainingBudget = monthlyBudget - selectedHousingCost - essentialCosts - miscellaneousCost;
