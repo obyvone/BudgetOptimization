@@ -24,6 +24,7 @@ export const neighborhoods = pgTable("neighborhoods", {
   name: text("name").notNull(),
   description: text("description").notNull(),
   province: text("province").notNull(),
+  region: text("region"), // halifax, cape-breton, south-shore, annapolis-valley, eastern-shore
   rentCost: integer("rent_cost").notNull(),
   purchasePrice: integer("purchase_price").default(500000), // Average home price
   transportCost: integer("transport_cost").notNull(),

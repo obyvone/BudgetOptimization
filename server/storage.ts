@@ -6,6 +6,7 @@ export interface IStorage {
   createAssessment(assessment: InsertAssessment): Promise<Assessment>;
   getNeighborhoods(): Promise<Neighborhood[]>;
   getNeighborhoodsByProvince(province: string): Promise<Neighborhood[]>;
+  getNeighborhoodsByRegion(region: string): Promise<Neighborhood[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -26,6 +27,13 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(neighborhoods)
       .where(eq(neighborhoods.province, province));
+  }
+
+  async getNeighborhoodsByRegion(region: string): Promise<Neighborhood[]> {
+    return await db
+      .select()
+      .from(neighborhoods)
+      .where(eq(neighborhoods.region, region));
   }
 }
 

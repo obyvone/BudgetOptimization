@@ -165,6 +165,10 @@ Changelog:
 - July 14, 2025. Integrated smart warnings and recommendations based on actual market conditions rather than static database values
 - July 14, 2025. Redesigned assessment form for optimal UX with progress sidebar, color-coded sections, better visual hierarchy, and logical organization of fields
 - July 14, 2025. Simplified transportation section by removing redundant budget field - users now only enter total monthly budget once, with transportation method used for cost allocation
+- July 15, 2025. Fixed critical geographic accuracy issue - Halifax selection now properly shows only Halifax Regional Municipality communities (Bedford, Dartmouth, Cole Harbour, etc.) instead of incorrectly including Cape Breton areas like Glace Bay and Sydney
+- July 15, 2025. Implemented region-based neighborhood filtering with proper database schema additions to ensure accurate geographic targeting for all Nova Scotia regions
+- July 15, 2025. Limited main results display to 3 communities as requested, with full 10 communities available via detailed email report for better user experience and monetization strategy
+- July 15, 2025. Enhanced budget breakdown to show realistic housing costs even when technically over budget, eliminating confusing $0 housing values in favor of actual market estimates
 ```
 
 ## User Preferences

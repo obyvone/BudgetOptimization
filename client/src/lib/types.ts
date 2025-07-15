@@ -8,7 +8,9 @@ export interface NeighborhoodRecommendation extends Neighborhood {
 
 export interface RecommendationResult {
   assessment: Assessment;
-  recommendations: NeighborhoodRecommendation[];
+  recommendations: NeighborhoodRecommendation[]; // Main 3 communities for display
+  fullRecommendations?: NeighborhoodRecommendation[]; // Full 10 for email report
+  totalCommunities?: number; // Total number available
   realTimeAnalysis?: {
     canAffordRent: boolean;
     canAffordMortgage: boolean;

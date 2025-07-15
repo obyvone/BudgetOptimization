@@ -59,8 +59,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.log("Validated data:", validatedData);
       const assessment = await storage.createAssessment(validatedData);
       
-      // Get Nova Scotia neighborhoods (always filter for Nova Scotia)
-      const neighborhoods = await storage.getNeighborhoodsByProvince("nova-scotia");
+      // Get neighborhoods based on destination - use region-specific filtering for accuracy
+      let neighborhoods: Neighborhood[] = [];
+      
+      // Map destinations to specific regions for accurate geographic targeting
+      const regionMap: Record<string, string> = {
+        "halifax": "halifax",
+        "cape-breton": "cape-breton", 
+        "south-shore": "south-shore",
+        "annapolis-valley": "annapolis-valley",
+        "eastern-shore": "eastern-shore"
+      };
+      
+      if (regionMap[validatedData.destination]) {
+        neighborhoods = await storage.getNeighborhoodsByRegion(regionMap[validatedData.destination]);
+      } else {
+        // Fallback to all Nova Scotia neighborhoods
+        neighborhoods = await storage.getNeighborhoodsByProvince("nova-scotia");
+      }
       
       // Get real-time market data for enhanced analysis
       let realTimeAnalysis = null;
@@ -164,13 +180,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
           };
         })
         .filter(n => n.matchScore > 30) // Show more matches - budget compatibility gets 50 points alone
-        .sort((a, b) => b.matchScore - a.matchScore)
-        .slice(0, 6); // Top 6 recommendations
+        .sort((a, b) => b.matchScore - a.matchScore);
+
+      console.log(`\nFinal sorted recommendations with scores:`);
+      recommendations.slice(0, 10).forEach(rec => {
+        console.log(`${rec.name}: Score ${rec.matchScore}, Total cost $${rec.totalCost}`);
+      });
+      
+      // Show 3 communities on main page, keep full 10 for email report
+      const mainRecommendations = recommendations.slice(0, 3);
+      const fullRecommendations = recommendations.slice(0, 10);
       
       res.json({ 
         assessment, 
-        recommendations,
+        recommendations: mainRecommendations, // Only 3 for main display
+        fullRecommendations, // Full 10 for email report
         realTimeAnalysis,
+        totalCommunities: fullRecommendations.length,
         marketInsights: realTimeAnalysis ? {
           warnings: realTimeAnalysis.warnings,
           recommendations: realTimeAnalysis.recommendations,

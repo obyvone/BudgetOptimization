@@ -396,6 +396,12 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
               Showing {filteredRecommendations.length} of {results.recommendations.length} {t.resultsDescription}
               {budgetFilter !== "all" || transitFilter !== "all" ? " (filtered)" : ""}
             </p>
+            <div className="mt-3 p-3 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
+              <p className="text-blue-700 text-sm">
+                <strong>Smart Affordability Preview:</strong> Showing top 3 communities that match your criteria. 
+                <span className="font-medium"> Get the complete analysis of up to 10 communities with our detailed email report!</span>
+              </p>
+            </div>
           </div>
           <div className="flex gap-2">
             <Button onClick={handleExportResults} className="bg-accent hover:bg-accent/90">
