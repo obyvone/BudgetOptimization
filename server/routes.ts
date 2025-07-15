@@ -218,6 +218,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Test email service configuration
+  app.get("/api/email-test", async (req, res) => {
+    try {
+      const hasApiKey = !!process.env.SENDGRID_API_KEY;
+      res.json({ 
+        configured: hasApiKey,
+        message: hasApiKey ? "SendGrid API key is configured" : "SendGrid API key is missing"
+      });
+    } catch (error) {
+      res.status(500).json({ message: "Error checking email configuration" });
+    }
+  });
+
   // Send detailed email report
   app.post("/api/send-report", async (req, res) => {
     try {
@@ -244,7 +257,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       if (error instanceof Error && error.message.includes('SendGrid API key')) {
         return res.status(500).json({ 
-          message: "Email service not configured. Please contact support." 
+          message: "Email service not configured. Please add the SendGrid API key to your environment secrets." 
         });
       }
       
