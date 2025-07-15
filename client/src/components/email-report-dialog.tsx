@@ -69,20 +69,18 @@ export default function EmailReportDialog({ isOpen, onClose, results, isFirstDow
         }
       });
       
-      const response = await apiRequest("/api/send-report", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
+      const response = await apiRequest(
+        "POST",
+        "/api/send-report",
+        {
           email,
           results: {
             ...results,
             // Ensure we have the full recommendations data for the email
             fullRecommendations: results.fullRecommendations || results.recommendations || []
           }
-        }),
-      });
+        }
+      );
 
       console.log("Email API response:", response);
 
