@@ -203,10 +203,12 @@ class RealTimeDataService {
     Object.entries(locationData.rentalRanges).forEach(([bedrooms, range]) => {
       console.log(`Checking ${bedrooms} bedroom: avg rent $${range.avg} vs available $${availableForHousing}`);
       
-      // Rent options - be more lenient, allow up to 90% of available housing budget
+      // Rent options - be more lenient, allow up to 110% of available housing budget
       if (range.avg <= availableForHousing * 1.1) {
         rentOptions.push(range.avg);
         console.log(`✓ ${bedrooms} bedroom rental affordable at $${range.avg}`);
+      } else {
+        console.log(`✗ ${bedrooms} bedroom rental too expensive: $${range.avg} vs available $${availableForHousing}`);
       }
       
       // Mortgage options (simplified calculation)

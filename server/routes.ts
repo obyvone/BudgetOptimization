@@ -122,9 +122,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
           else if (budgetRatio >= 0.85) score += 20; // Slightly over budget
           else score += 0; // Over budget
           
-          // Lifestyle match (30% weight)
+          // Lifestyle match (30% weight) - flexible matching
           const userLifestyles = validatedData.lifestyle || [];
-          if (userLifestyles.includes(neighborhood.lifestyle)) {
+          let lifestyleMatch = false;
+          
+          for (const userLifestyle of userLifestyles) {
+            if (userLifestyle.toLowerCase().includes('urban') && neighborhood.lifestyle === 'urban') {
+              lifestyleMatch = true;
+              break;
+            }
+            if (userLifestyle.toLowerCase().includes('suburban') && neighborhood.lifestyle === 'suburban') {
+              lifestyleMatch = true;
+              break;
+            }
+            if (userLifestyle.toLowerCase().includes('rural') && neighborhood.lifestyle === 'rural') {
+              lifestyleMatch = true;
+              break;
+            }
+          }
+          
+          if (lifestyleMatch) {
             score += 30;
           }
           
@@ -133,16 +150,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
           const matchingProximities = userProximities.filter((p: string) => 
             neighborhood.proximities.includes(p)
           );
-          score += (matchingProximities.length / Math.max(userProximities.length, 1)) * 20;
+          const proximityScore = (matchingProximities.length / Math.max(userProximities.length, 1)) * 20;
+          score += proximityScore;
+          
+          const finalScore = Math.min(100, Math.round(score));
+          console.log(`${neighborhood.name}: Budget(${budgetRatio >= 1.1 ? 50 : budgetRatio >= 0.95 ? 40 : budgetRatio >= 0.85 ? 20 : 0}) + Lifestyle(${lifestyleMatch ? 30 : 0}) + Proximity(${Math.round(proximityScore)}) = ${finalScore}`);
           
           return {
             ...neighborhood,
             housingCost,
             totalCost,
-            matchScore: Math.min(100, Math.round(score)),
+            matchScore: finalScore,
           };
         })
-        .filter(n => n.matchScore > 50) // Only show decent matches
+        .filter(n => n.matchScore > 30) // Show more matches - budget compatibility gets 50 points alone
         .sort((a, b) => b.matchScore - a.matchScore)
         .slice(0, 6); // Top 6 recommendations
       
