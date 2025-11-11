@@ -52,9 +52,7 @@ export default function HomePage() {
                 <Home className="text-primary h-8 w-8" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-neutral-800">
-                  BoT buddy
-                </h1>
+                <h1 className="text-xl font-bold text-neutral-800">BoS buddy</h1>
                 <p className="text-sm text-neutral-600">{t.appSubtitle}</p>
               </div>
             </div>
@@ -67,7 +65,6 @@ export default function HomePage() {
           </div>
         </div>
       </header>
-
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {currentView === "welcome" && (
           <WelcomeSection onStartAssessment={handleStartAssessment} />
@@ -96,7 +93,6 @@ export default function HomePage() {
           />
         )}
       </main>
-
       {/* Footer */}
       <footer className="bg-neutral-800 text-white mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
