@@ -52,7 +52,7 @@ export default function HomePage() {
                 <Home className="text-primary h-8 w-8" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-neutral-800">BoS buddy</h1>
+                <h1 className="text-xl font-bold text-neutral-800">BoS App</h1>
                 <p className="text-sm text-neutral-600">{t.appSubtitle}</p>
               </div>
             </div>
