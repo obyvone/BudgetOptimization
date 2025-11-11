@@ -102,7 +102,7 @@ export default function HomePage() {
                 <div className="w-8 h-8 flex items-center justify-center">
                   <Home className="text-primary h-6 w-6" />
                 </div>
-                <span className="text-lg font-bold text-white">BoS buddy</span>
+                <span className="text-lg font-bold text-white">BoS App</span>
               </div>
               <p className="text-neutral-300 text-sm">Empowering newcomers to make informed decisions about where to live.</p>
             </div>
