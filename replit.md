@@ -1,8 +1,8 @@
-# BoT buddy - Budget Optimization Tool
+# BoS App - Budget Optimization Solution
 
 ## Overview
 
-BoT buddy (Budget Optimization Tool) by OBY Creations is an AI-powered decision-making companion focused on Nova Scotia that answers the critical question: "Can I actually afford to live in Nova Scotia?" Designed for newcomers, renters, homebuyers, and people relocating within Maritime communities, it provides personalized, real-time affordability insights for Nova Scotia regions that replace outdated stats and word-of-mouth with clear, customized cost breakdowns tailored to unique lifestyles and budgets.
+BoS App (Budget Optimization Solution) by OBY Creations is an AI-powered decision-making companion focused on Nova Scotia that answers the critical question: "Can I actually afford to live in Nova Scotia?" Designed for newcomers, renters, homebuyers, and people relocating within Maritime communities, it provides personalized, real-time affordability insights for Nova Scotia regions that replace outdated stats and word-of-mouth with clear, customized cost breakdowns tailored to unique lifestyles and budgets.
 
 ## System Architecture
 

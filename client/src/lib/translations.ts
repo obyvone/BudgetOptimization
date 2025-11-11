@@ -154,10 +154,10 @@ export interface Translation {
 
 export const translations: Record<string, Translation> = {
   en: {
-    appName: "BoT buddy",
-    appSubtitle: "Budget Optimization Tool",
+    appName: "BoS App",
+    appSubtitle: "Budget Optimization Solution",
     
-    welcomeTitle: "Can I Actually Afford to Live Here?",
+    welcomeTitle: "Can I Actually Afford to Live There?",
     welcomeDescription: "Stop relying on outdated stats and word of mouth. Get personalized, real-time affordability insights tailored to your unique lifestyle and budget.",
     welcomeSubtitle: "Your AI-powered decision-making companion for confident, sustainable, and affordable living.",
     startAssessment: "Get My Affordability Analysis",
@@ -272,10 +272,10 @@ export const translations: Record<string, Translation> = {
   },
   
   fr: {
-    appName: "BoT buddy",
-    appSubtitle: "Outil d'Optimisation Budgétaire",
+    appName: "BoS App",
+    appSubtitle: "Solution d'Optimisation Budgétaire",
     
-    welcomeTitle: "Puis-je vraiment me permettre de vivre ici?",
+    welcomeTitle: "Puis-je vraiment me permettre de vivre là-bas?",
     welcomeDescription: "Arrêtez de vous fier à des statistiques obsolètes et au bouche-à-oreille. Obtenez des informations d'accessibilité personnalisées et en temps réel adaptées à votre style de vie et budget uniques.",
     welcomeSubtitle: "Votre compagnon de prise de décision alimenté par l'IA pour une vie confiante, durable et abordable.",
     startAssessment: "Obtenir Mon Analyse d'Accessibilité",
@@ -390,10 +390,10 @@ export const translations: Record<string, Translation> = {
   },
   
   es: {
-    appName: "BoT buddy",
-    appSubtitle: "Herramienta de Optimización Presupuestaria",
+    appName: "BoS App",
+    appSubtitle: "Solución de Optimización Presupuestaria",
     
-    welcomeTitle: "¿Realmente puedo permitirme vivir aquí?",
+    welcomeTitle: "¿Realmente puedo permitirme vivir allí?",
     welcomeDescription: "Deja de depender de estadísticas obsoletas y rumores. Obtén información de asequibilidad personalizada y en tiempo real adaptada a tu estilo de vida y presupuesto únicos.",
     welcomeSubtitle: "Tu compañero de toma de decisiones impulsado por IA para una vida confiante, sostenible y asequible.",
     startAssessment: "Obtener Mi Análisis de Asequibilidad",

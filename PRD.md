@@ -583,6 +583,6 @@ The following are explicitly NOT included in the current proof of concept:
 
 ---
 
-**Document Prepared By:** BoT buddy Development Team  
+**Document Prepared By:** BoS App Development Team  
 **Contact:** OBY Creations  
 **Last Review Date:** October 22, 2025
