@@ -101,10 +101,12 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
 
   const novaScotiaRegions = [
     { value: "halifax", label: "Halifax Regional Municipality" },
-    { value: "cape-breton", label: "Cape Breton Regional Municipality" },
-    { value: "south-shore", label: "South Shore (Lunenburg, Queens)" },
-    { value: "annapolis-valley", label: "Annapolis Valley (Kings, Annapolis)" },
-    { value: "eastern-shore", label: "Eastern Shore (Guysborough, Antigonish)" }
+    { value: "cape-breton", label: "Cape Breton Island" },
+    { value: "eastern-shore", label: "Eastern Shore" },
+    { value: "northumberland-shore", label: "Northumberland Shore" },
+    { value: "bay-of-fundy-annapolis", label: "Bay of Fundy & Annapolis Valley" },
+    { value: "south-shore", label: "South Shore" },
+    { value: "yarmouth-acadian", label: "Yarmouth & Acadian Shores" }
   ];
 
   const householdTypes = ["single", "couple", "family", "roommates", "multigenerational"];
