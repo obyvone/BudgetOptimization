@@ -182,7 +182,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
             matchScore: finalScore,
           };
         })
-        .filter(n => n.matchScore > 30) // Show more matches - budget compatibility gets 50 points alone
         .sort((a, b) => b.matchScore - a.matchScore);
 
       console.log(`\nFinal sorted recommendations with scores:`);
@@ -190,9 +189,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.log(`${rec.name}: Score ${rec.matchScore}, Total cost $${rec.totalCost}`);
       });
       
+      // Always show top results, even if over budget - users need to see options
+      // Filter to show matches with some compatibility, but ensure at least 3 results
+      const filteredRecommendations = recommendations.filter(n => n.matchScore > 0);
+      const resultsToShow = filteredRecommendations.length >= 3 
+        ? filteredRecommendations 
+        : recommendations.slice(0, Math.max(6, recommendations.length)); // Show at least 6 if filtering removes too many
+      
       // Show 3 communities on main page, keep full 10 for email report
-      const mainRecommendations = recommendations.slice(0, 3);
-      const fullRecommendations = recommendations.slice(0, 10);
+      const mainRecommendations = resultsToShow.slice(0, 3);
+      const fullRecommendations = resultsToShow.slice(0, 10);
       
       res.json({ 
         assessment, 
