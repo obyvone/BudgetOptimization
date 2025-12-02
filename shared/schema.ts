@@ -24,7 +24,7 @@ export const neighborhoods = pgTable("neighborhoods", {
   name: text("name").notNull(),
   description: text("description").notNull(),
   province: text("province").notNull(),
-  region: text("region"), // halifax, cape-breton, south-shore, annapolis-valley, eastern-shore
+  region: text("region"), // halifax, cape-breton, south-shore, annapolis-valley, eastern-shore, northumberland-shore, yarmouth-acadian-shores
   rentCost: integer("rent_cost").notNull(),
   purchasePrice: integer("purchase_price").default(500000), // Average home price
   transportCost: integer("transport_cost").notNull(),
@@ -38,6 +38,17 @@ export const neighborhoods = pgTable("neighborhoods", {
   imageUrl: text("image_url"),
   safetyRating: integer("safety_rating").notNull().default(5),
   walkabilityScore: integer("walkability_score").notNull().default(5),
+  localBus: text("local_bus").default("No"),
+  communityShuttle: text("community_shuttle").default("No"),
+  intercityBus: text("intercity_bus").default("No"),
+  hospitals: text("hospitals").array().default([]),
+  restaurants: text("restaurants").array().default([]),
+  universities: text("universities").array().default([]),
+  englishSchools: text("english_schools").array().default([]),
+  frenchAcadianSchools: text("french_acadian_schools").array().default([]),
+  frenchImmersionSchools: text("french_immersion_schools").array().default([]),
+  walkInClinics: text("walk_in_clinics").array().default([]),
+  groceryStores: text("grocery_stores").array().default([]),
 });
 
 export const insertAssessmentSchema = createInsertSchema(assessments).omit({
