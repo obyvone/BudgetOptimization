@@ -457,6 +457,59 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
               <div className="mb-8">
                 <h4 className="font-semibold text-neutral-800 mb-4">🟢 Your Most Affordable Options</h4>
                 <p className="text-sm text-neutral-600 mb-4">Communities that fit comfortably within your ${results.assessment.monthlyBudget.toLocaleString()} budget:</p>
+                
+                {/* Budget Reality Check - moved here */}
+                {results.marketInsights?.warnings && results.marketInsights.warnings.length > 0 && (
+                  <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                    <h4 className="font-semibold text-yellow-800 mb-2">⚠️ Budget Reality Check</h4>
+                    <ul className="text-sm text-yellow-700 space-y-1">
+                      {results.marketInsights.warnings.map((warning: string, index: number) => (
+                        <li key={index}>• {warning}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                
+                {/* Smart Recommendations - moved here */}
+                {results.marketInsights?.recommendations && results.marketInsights.recommendations.length > 0 && (
+                  <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                    <h4 className="font-semibold text-blue-800 mb-2">💡 Smart Recommendations</h4>
+                    <ul className="text-sm text-blue-700 space-y-1">
+                      {results.marketInsights.recommendations.map((rec: string, index: number) => (
+                        <li key={index}>• {rec}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* Cost breakdown blocks - moved here */}
+                {results.marketInsights?.breakdown && (
+                  <div className="grid grid-cols-2 md:grid-cols-5 gap-3 text-center mb-6">
+                    <div className="p-3 bg-white rounded-lg border">
+                      <p className="text-xs text-neutral-600">Housing</p>
+                      <p className="font-bold text-lg">{formatCurrency(results.marketInsights.breakdown.housing)}</p>
+                      <p className="text-xs text-blue-600">From rental sites</p>
+                    </div>
+                    <div className="p-3 bg-white rounded-lg border">
+                      <p className="text-xs text-neutral-600">Groceries</p>
+                      <p className="font-bold text-lg">{formatCurrency(results.marketInsights.breakdown.groceries)}</p>
+                      <p className="text-xs text-green-600">From store flyers</p>
+                    </div>
+                    <div className="p-3 bg-white rounded-lg border">
+                      <p className="text-xs text-neutral-600">Transport</p>
+                      <p className="font-bold text-lg">{formatCurrency(results.marketInsights.breakdown.transport)}</p>
+                    </div>
+                    <div className="p-3 bg-white rounded-lg border">
+                      <p className="text-xs text-neutral-600">Utilities</p>
+                      <p className="font-bold text-lg">{formatCurrency(results.marketInsights.breakdown.utilities)}</p>
+                    </div>
+                    <div className="p-3 bg-white rounded-lg border">
+                      <p className="text-xs text-neutral-600">Buffer</p>
+                      <p className="font-bold text-lg">{formatCurrency(results.marketInsights.breakdown.miscellaneous)}</p>
+                    </div>
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {getCommunitiesInBudget().slice(0, 6).map((community, index) => {
                     const housingCost = results.assessment.housingIntent === 'buy' 
