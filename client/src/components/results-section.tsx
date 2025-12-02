@@ -240,7 +240,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
       yPosition += 6;
       doc.text(`Housing Intent: ${results.assessment.housingIntent === 'buy' ? 'Buy' : 'Rent'}`, margin, yPosition);
       yPosition += 6;
-      doc.text(`Transport: ${results.assessment.transportMethod}`, margin, yPosition);
+      doc.text(`Transport: ${(results.assessment.transportMethods || []).join(', ') || 'Not specified'}`, margin, yPosition);
 
       yPosition += 20;
       doc.setFontSize(14);

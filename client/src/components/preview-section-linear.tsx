@@ -41,9 +41,15 @@ export default function PreviewSectionLinear({
   };
 
   const formatTransportMethod = (method: string) => {
+    if (!method) return 'Not specified';
     return method.replace(/-/g, ' ').split(' ').map(word => 
       word.charAt(0).toUpperCase() + word.slice(1)
     ).join(' ');
+  };
+
+  const formatTransportMethods = (methods: string[] | undefined) => {
+    if (!methods || methods.length === 0) return 'Not specified';
+    return methods.map(m => formatTransportMethod(m)).join(', ');
   };
 
   return (
@@ -147,9 +153,27 @@ export default function PreviewSectionLinear({
                 <span>Transportation</span>
               </h3>
               <div className="ml-8">
-                <div className="flex items-center justify-between py-2 border-b border-gray-100">
-                  <span className="text-gray-600 font-medium">• Primary mode:</span>
-                  <span className="font-semibold text-indigo-600 bg-indigo-50 px-4 py-2 rounded-lg">{formatTransportMethod(results.assessment.transportMethod)}</span>
+                <div className="flex items-start justify-between py-2 border-b border-gray-100">
+                  <span className="text-gray-600 font-medium">• Transportation methods:</span>
+                  <div className="text-right max-w-md">
+                    {(() => {
+                      const methods = results.assessment.transportMethods || [];
+                      const legacyMethod = (results.assessment as any).transportMethod;
+                      const allMethods = methods.length > 0 ? methods : (legacyMethod ? [legacyMethod] : []);
+                      
+                      return allMethods.length > 0 ? (
+                        <div className="flex flex-wrap gap-2 justify-end">
+                          {allMethods.filter(Boolean).map((method: string, index: number) => (
+                            <span key={index} className="bg-indigo-100 text-indigo-800 px-2 py-1 rounded text-xs font-medium">
+                              {formatTransportMethod(method)}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="text-gray-400 italic">Not specified</span>
+                      );
+                    })()}
+                  </div>
                 </div>
               </div>
             </div>

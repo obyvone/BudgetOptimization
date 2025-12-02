@@ -409,14 +409,14 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
                             "combination": "Combination"
                           };
                           return (
-                            <div 
+                            <label 
                               key={method} 
+                              htmlFor={`transport-${method}`}
                               className={`flex items-center space-x-3 p-3 border rounded-lg cursor-pointer transition-colors ${
                                 formData.transportMethods.includes(method)
                                   ? "border-purple-500 bg-purple-50"
                                   : "border-gray-200 hover:border-purple-300"
                               }`}
-                              onClick={() => toggleArrayField("transportMethods", method)}
                             >
                               <Checkbox
                                 id={`transport-${method}`}
@@ -424,11 +424,11 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
                                 onCheckedChange={() => toggleArrayField("transportMethods", method)}
                                 data-testid={`checkbox-transport-${method}`}
                               />
-                              <Label htmlFor={`transport-${method}`} className="text-sm cursor-pointer flex items-center gap-2">
+                              <span className="text-sm flex items-center gap-2">
                                 <span>{icons[method] || "🚗"}</span>
                                 {labels[method] || method.charAt(0).toUpperCase() + method.slice(1).replace('-', ' ')}
-                              </Label>
-                            </div>
+                              </span>
+                            </label>
                           );
                         })}
                       </div>
@@ -505,6 +505,7 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
                       <Button 
                         type="submit" 
                         disabled={mutation.isPending}
+                        data-testid="button-submit-assessment"
                         className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white px-8 py-3 text-lg font-semibold"
                       >
                         {mutation.isPending ? (

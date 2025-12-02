@@ -73,11 +73,13 @@ export default function PreviewSection({
   };
 
   const getTransportMethodLabel = (method: string) => {
+    if (!method) return 'Not specified';
     const methodMap: Record<string, string> = {
       'public-transit': t.publicTransit,
       'car': t.car,
       'walking': t.walking,
       'cycling': t.cycling,
+      'combination': 'Combination',
     };
     return methodMap[method] || method;
   };
@@ -222,9 +224,17 @@ export default function PreviewSection({
           <CardContent className="space-y-3">
             <div>
               <span className="font-medium">{t.transportMethod}:</span>
-              <Badge variant="secondary" className="ml-2">
-                {getTransportMethodLabel(assessment.transportMethod)}
-              </Badge>
+              <div className="flex flex-wrap gap-1 mt-1">
+                {assessment.transportMethods && assessment.transportMethods.length > 0 ? (
+                  assessment.transportMethods.map((method: string, index: number) => (
+                    <Badge key={index} variant="secondary" className="text-xs">
+                      {getTransportMethodLabel(method)}
+                    </Badge>
+                  ))
+                ) : (
+                  <Badge variant="secondary" className="ml-2">Not specified</Badge>
+                )}
+              </div>
             </div>
             {assessment.transportBudget && (
               <div>
