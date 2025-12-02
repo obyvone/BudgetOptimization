@@ -369,56 +369,44 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
   return (
     <div>
       <div className="mb-6">
-        <div className="flex gap-3 mb-4">
-          <Button 
-            variant="outline" 
-            onClick={onBackToAssessment}
-            className="text-blue-600 border-blue-600 hover:bg-blue-50"
-          >
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Edit Assessment
-          </Button>
-          {onStartOver && (
+        {/* Page Header - Centered title with navigation buttons on right */}
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex-1 text-center">
+            <h2 className="text-3xl font-bold text-neutral-800">{t.resultsTitle}</h2>
+            <p className="text-base text-neutral-500 mt-2 italic">{t.resultsSubtitle}</p>
+          </div>
+          <div className="flex gap-3">
             <Button 
               variant="outline" 
-              onClick={onStartOver}
+              onClick={onBackToAssessment}
               className="text-blue-600 border-blue-600 hover:bg-blue-50"
             >
-              🔄 Start Fresh Assessment
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Edit Assessment
             </Button>
-          )}
+            {onStartOver && (
+              <Button 
+                variant="outline" 
+                onClick={onStartOver}
+                className="text-blue-600 border-blue-600 hover:bg-blue-50"
+              >
+                🔄 Start Fresh Assessment
+              </Button>
+            )}
+          </div>
         </div>
         
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h2 className="text-3xl font-bold text-neutral-800">{t.resultsTitle}</h2>
-            <p className="text-base text-neutral-500 mb-2 italic">{t.resultsSubtitle}</p>
-            <p className="text-neutral-600 mt-2">
-              Showing {filteredRecommendations.length} of {results.recommendations.length} {t.resultsDescription}
-              {budgetFilter !== "all" || transitFilter !== "all" ? " (filtered)" : ""}
+        {/* Results summary info */}
+        <div className="mb-6">
+          <p className="text-neutral-600 text-center">
+            Showing {filteredRecommendations.length} of {results.recommendations.length} {t.resultsDescription}
+            {budgetFilter !== "all" || transitFilter !== "all" ? " (filtered)" : ""}
+          </p>
+          <div className="mt-3 p-3 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg max-w-3xl mx-auto">
+            <p className="text-blue-700 text-sm">
+              <strong>Smart Affordability Preview:</strong> Showing top 3 communities that match your criteria. 
+              <span className="font-medium"> Get the complete analysis of up to 10 communities with our detailed email report!</span>
             </p>
-            <div className="mt-3 p-3 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
-              <p className="text-blue-700 text-sm">
-                <strong>Smart Affordability Preview:</strong> Showing top 3 communities that match your criteria. 
-                <span className="font-medium"> Get the complete analysis of up to 10 communities with our detailed email report!</span>
-              </p>
-            </div>
-          </div>
-          <div className="flex gap-2">
-            <Button onClick={handleExportResults} className="bg-accent hover:bg-accent/90">
-              <Download className="mr-2 h-4 w-4" />
-              {t.exportReport}
-            </Button>
-            <Button 
-              onClick={() => {
-                setDownloadCount(prev => prev + 1);
-                setShowEmailDialog(true);
-              }}
-              variant="outline" 
-              className="border-blue-600 text-blue-600 hover:bg-blue-50"
-            >
-              📧 Email Detailed Report
-            </Button>
           </div>
         </div>
 
@@ -430,7 +418,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-blue-800">
               <DollarSign className="h-5 w-5" />
-              Your Smart Affordability Analysis
+              Budget Breakdown & Cost Analysis
             </CardTitle>
             <p className="text-sm text-blue-600 mt-2">
               Real-time breakdown showing what your {formatCurrency(results.assessment.monthlyBudget)} budget can access across Nova Scotia's housing market
@@ -734,6 +722,28 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                   </ul>
                 </div>
               </div>
+            </div>
+
+            {/* Export Buttons - Matching styles */}
+            <div className="flex justify-center gap-4 mt-8 pt-6 border-t border-blue-200">
+              <Button 
+                onClick={handleExportResults} 
+                variant="outline"
+                className="text-blue-600 border-blue-600 hover:bg-blue-50"
+              >
+                <Download className="mr-2 h-4 w-4" />
+                {t.exportReport}
+              </Button>
+              <Button 
+                onClick={() => {
+                  setDownloadCount(prev => prev + 1);
+                  setShowEmailDialog(true);
+                }}
+                variant="outline" 
+                className="text-blue-600 border-blue-600 hover:bg-blue-50"
+              >
+                📧 Email Detailed Report
+              </Button>
             </div>
           </CardContent>
         </Card>
