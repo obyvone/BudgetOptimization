@@ -611,10 +611,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           </div>
                         </div>
 
-                        <button className="w-full bg-green-600 text-white py-2 px-4 rounded hover:bg-green-700 text-sm font-medium">
-                          View Details & Listings
-                        </button>
-                      </div>
+                        </div>
                     );
                   })}
                 </div>
@@ -741,10 +738,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           </div>
                         </div>
 
-                        <button className="w-full bg-orange-600 text-white py-2 px-4 rounded hover:bg-orange-700 text-sm font-medium">
-                          View Details & Listings
-                        </button>
-                      </div>
+                        </div>
                     );
                   })}
               </div>
