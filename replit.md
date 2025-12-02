@@ -45,12 +45,14 @@ Two main entities define the application's data model:
    - Lifestyle preferences and proximity requirements
 
 2. **Neighborhoods Table**: Contains detailed neighborhood information
-   - Basic information (name, description, province)
+   - Basic information (name, description, province, region)
    - Cost breakdown (rent, purchase prices, transport, groceries, utilities)
    - Homeowner costs (property tax, home insurance)
    - Lifestyle characteristics and amenities
    - Safety and walkability ratings
    - Visual representation (image URLs)
+   - Transit availability (local bus, community shuttle, intercity bus)
+   - Services: hospitals, restaurants, universities, English schools, French-Acadian schools, French-Immersion schools, walk-in clinics, grocery stores
 
 ### Core Features
 - **Multi-step Assessment Form**: Progressive data collection with validation and data persistence for editing
@@ -171,6 +173,12 @@ Changelog:
 - July 15, 2025. Enhanced budget breakdown to show realistic housing costs even when technically over budget, eliminating confusing $0 housing values in favor of actual market estimates
 - July 15, 2025. Completed email report system with SendGrid integration - email simulation working perfectly with 14,400 characters of detailed community analysis, professional HTML formatting, and complete error handling. Ready for production with sender email verification.
 - July 15, 2025. Activated production email delivery mode - system successfully sending real emails with "Detailed report sent successfully" status, processing 10 communities with 14,394 characters. Email delivery confirmed via SendGrid API, troubleshooting delivery delay with user.
+- December 2, 2025. Major data update: Expanded to 42 communities across 7 Nova Scotia regions (6 per region) with comprehensive transit and services information
+- December 2, 2025. Added new database fields: localBus, communityShuttle, intercityBus (transit options), plus hospitals, restaurants, universities, englishSchools, frenchAcadianSchools, frenchImmersionSchools, walkInClinics, groceryStores (services arrays)
+- December 2, 2025. Enhanced community cards with dynamic Transit Options section showing Local Bus, Shuttle, and Intercity Bus availability with color-coded badges
+- December 2, 2025. Added Available Services section displaying hospitals, clinics, grocery stores, restaurants, universities, and schools specific to each community
+- December 2, 2025. Updated region values: halifax-regional-municipality, cape-breton-island, eastern-shore, northumberland-shore, bay-of-fundy-annapolis-valley, south-shore, yarmouth-acadian-shores
+- December 2, 2025. Reorganized results page: Budget Reality Check and Smart Recommendations moved below "Your Most Affordable Options" header
 ```
 
 ## User Preferences

@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertAssessmentSchema } from "@shared/schema";
+import { insertAssessmentSchema, type Neighborhood } from "@shared/schema";
 import { z } from "zod";
 import { realTimeDataService } from "./services/realTimeDataService";
 import { sendDetailedReport } from "./services/emailService";
@@ -65,11 +65,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Map destinations to specific regions for accurate geographic targeting
       const regionMap: Record<string, string> = {
-        "halifax": "halifax",
-        "cape-breton": "cape-breton", 
+        "halifax-regional-municipality": "halifax-regional-municipality",
+        "cape-breton-island": "cape-breton-island", 
         "south-shore": "south-shore",
-        "annapolis-valley": "annapolis-valley",
-        "eastern-shore": "eastern-shore"
+        "bay-of-fundy-annapolis-valley": "bay-of-fundy-annapolis-valley",
+        "eastern-shore": "eastern-shore",
+        "northumberland-shore": "northumberland-shore",
+        "yarmouth-acadian-shores": "yarmouth-acadian-shores"
       };
       
       if (regionMap[validatedData.destination]) {
@@ -86,8 +88,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           validatedData.monthlyBudget,
           validatedData.destination || "halifax",
           validatedData.householdSize,
-          validatedData.housingIntent,
-          validatedData.downPayment
+          (validatedData.housingIntent as 'rent' | 'buy') || 'rent',
+          validatedData.downPayment ?? undefined
         );
       } catch (error) {
         console.log('Using fallback data - real-time analysis unavailable');

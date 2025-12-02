@@ -210,7 +210,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
       yPosition += 6;
       doc.text(`Household: ${results.assessment.householdSize} (${results.assessment.householdType})`, margin, yPosition);
       yPosition += 6;
-      doc.text(`Accommodation: ${results.assessment.accommodationType}`, margin, yPosition);
+      doc.text(`Housing Intent: ${results.assessment.housingIntent === 'buy' ? 'Buy' : 'Rent'}`, margin, yPosition);
       yPosition += 6;
       doc.text(`Transport: ${results.assessment.transportMethod}`, margin, yPosition);
 
@@ -565,7 +565,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                         {/* Access to Transit & Services */}
                         <div className="bg-white rounded-lg p-3 mb-3">
                           <h6 className="font-medium text-sm mb-2">Access to Transit & Services</h6>
-                          <div className="grid grid-cols-2 gap-2 text-xs">
+                          <div className="grid grid-cols-2 gap-2 text-xs mb-3">
                             <div className="flex items-center justify-between">
                               <span className="text-neutral-600">Transit Score:</span>
                               <div className="flex items-center gap-1">
@@ -594,21 +594,90 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                             </div>
                           </div>
                           
-                          {/* Service Proximity Indicators */}
-                          <div className="mt-2 flex flex-wrap gap-1">
-                            {[
-                              "Schools & childcare",
-                              "Grocery & everyday shopping", 
-                              "Restaurants / cafés",
-                              "Parks & green space",
-                              "Healthcare (clinics, hospitals)",
-                              "Transit hubs / major bus stops"
-                            ].map(service => (
-                              <span key={service} className="text-xs bg-neutral-100 px-2 py-1 rounded">
-                                {service}
+                          {/* Transit Options */}
+                          <div className="mb-3">
+                            <p className="text-xs font-medium text-neutral-700 mb-1">🚌 Transit Options:</p>
+                            <div className="flex flex-wrap gap-1">
+                              <span className={`text-xs px-2 py-1 rounded ${community.localBus === 'Yes' ? 'bg-green-100 text-green-800' : community.localBus === 'Partial' ? 'bg-yellow-100 text-yellow-800' : 'bg-neutral-100 text-neutral-500'}`} data-testid={`transit-localbus-${community.id}`}>
+                                Local Bus: {community.localBus || 'No'}
                               </span>
-                            ))}
+                              <span className={`text-xs px-2 py-1 rounded ${community.communityShuttle === 'Yes' ? 'bg-green-100 text-green-800' : community.communityShuttle === 'Limited' ? 'bg-yellow-100 text-yellow-800' : 'bg-neutral-100 text-neutral-500'}`} data-testid={`transit-shuttle-${community.id}`}>
+                                Shuttle: {community.communityShuttle || 'No'}
+                              </span>
+                              <span className={`text-xs px-2 py-1 rounded ${community.intercityBus === 'Yes' ? 'bg-green-100 text-green-800' : community.intercityBus === 'Nearby' ? 'bg-yellow-100 text-yellow-800' : 'bg-neutral-100 text-neutral-500'}`} data-testid={`transit-intercity-${community.id}`}>
+                                Intercity: {community.intercityBus || 'No'}
+                              </span>
+                            </div>
                           </div>
+                        </div>
+
+                        {/* Available Services Section */}
+                        <div className="bg-white rounded-lg p-3">
+                          <h6 className="font-medium text-sm mb-2">📍 Available Services</h6>
+                          
+                          {/* Hospitals */}
+                          {community.hospitals && community.hospitals.length > 0 && community.hospitals[0] !== 'None' && (
+                            <div className="mb-2" data-testid={`services-hospitals-${community.id}`}>
+                              <p className="text-xs font-medium text-red-700">🏥 Hospitals:</p>
+                              <p className="text-xs text-neutral-600">{community.hospitals.join('; ')}</p>
+                            </div>
+                          )}
+                          
+                          {/* Walk-in Clinics */}
+                          {community.walkInClinics && community.walkInClinics.length > 0 && community.walkInClinics[0] !== 'None' && (
+                            <div className="mb-2" data-testid={`services-clinics-${community.id}`}>
+                              <p className="text-xs font-medium text-pink-700">🩺 Walk-in Clinics:</p>
+                              <p className="text-xs text-neutral-600">{community.walkInClinics.join('; ')}</p>
+                            </div>
+                          )}
+                          
+                          {/* Grocery Stores */}
+                          {community.groceryStores && community.groceryStores.length > 0 && (
+                            <div className="mb-2" data-testid={`services-grocery-${community.id}`}>
+                              <p className="text-xs font-medium text-green-700">🛒 Grocery Stores:</p>
+                              <p className="text-xs text-neutral-600">{community.groceryStores.join('; ')}</p>
+                            </div>
+                          )}
+                          
+                          {/* Restaurants */}
+                          {community.restaurants && community.restaurants.length > 0 && (
+                            <div className="mb-2" data-testid={`services-restaurants-${community.id}`}>
+                              <p className="text-xs font-medium text-orange-700">🍽️ Restaurants:</p>
+                              <p className="text-xs text-neutral-600">{community.restaurants.join('; ')}</p>
+                            </div>
+                          )}
+                          
+                          {/* Universities */}
+                          {community.universities && community.universities.length > 0 && community.universities[0] !== 'None' && (
+                            <div className="mb-2" data-testid={`services-universities-${community.id}`}>
+                              <p className="text-xs font-medium text-purple-700">🎓 Universities:</p>
+                              <p className="text-xs text-neutral-600">{community.universities.join('; ')}</p>
+                            </div>
+                          )}
+                          
+                          {/* English Schools */}
+                          {community.englishSchools && community.englishSchools.length > 0 && community.englishSchools[0] !== 'None' && (
+                            <div className="mb-2" data-testid={`services-english-schools-${community.id}`}>
+                              <p className="text-xs font-medium text-blue-700">📚 English Schools:</p>
+                              <p className="text-xs text-neutral-600">{community.englishSchools.join('; ')}</p>
+                            </div>
+                          )}
+                          
+                          {/* French Acadian Schools */}
+                          {community.frenchAcadianSchools && community.frenchAcadianSchools.length > 0 && community.frenchAcadianSchools[0] !== 'None' && (
+                            <div className="mb-2" data-testid={`services-french-acadian-${community.id}`}>
+                              <p className="text-xs font-medium text-indigo-700">🇫🇷 French-Acadian Schools:</p>
+                              <p className="text-xs text-neutral-600">{community.frenchAcadianSchools.join('; ')}</p>
+                            </div>
+                          )}
+                          
+                          {/* French Immersion Schools */}
+                          {community.frenchImmersionSchools && community.frenchImmersionSchools.length > 0 && community.frenchImmersionSchools[0] !== 'None' && (
+                            <div className="mb-2" data-testid={`services-french-immersion-${community.id}`}>
+                              <p className="text-xs font-medium text-cyan-700">🌐 French-Immersion Schools:</p>
+                              <p className="text-xs text-neutral-600">{community.frenchImmersionSchools.join('; ')}</p>
+                            </div>
+                          )}
                         </div>
 
                         </div>
@@ -692,7 +761,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                         {/* Access to Transit & Services */}
                         <div className="bg-white rounded-lg p-3 mb-3">
                           <h6 className="font-medium text-sm mb-2">Access to Transit & Services</h6>
-                          <div className="grid grid-cols-2 gap-2 text-xs">
+                          <div className="grid grid-cols-2 gap-2 text-xs mb-3">
                             <div className="flex items-center justify-between">
                               <span className="text-neutral-600">Transit Score:</span>
                               <div className="flex items-center gap-1">
@@ -721,21 +790,90 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                             </div>
                           </div>
                           
-                          {/* Service Proximity Indicators */}
-                          <div className="mt-2 flex flex-wrap gap-1">
-                            {[
-                              "Schools & childcare",
-                              "Grocery & everyday shopping", 
-                              "Restaurants / cafés",
-                              "Parks & green space",
-                              "Healthcare (clinics, hospitals)",
-                              "Transit hubs / major bus stops"
-                            ].map(service => (
-                              <span key={service} className="text-xs bg-neutral-100 px-2 py-1 rounded">
-                                {service}
+                          {/* Transit Options */}
+                          <div className="mb-3">
+                            <p className="text-xs font-medium text-neutral-700 mb-1">🚌 Transit Options:</p>
+                            <div className="flex flex-wrap gap-1">
+                              <span className={`text-xs px-2 py-1 rounded ${community.localBus === 'Yes' ? 'bg-green-100 text-green-800' : community.localBus === 'Partial' ? 'bg-yellow-100 text-yellow-800' : 'bg-neutral-100 text-neutral-500'}`} data-testid={`transit-localbus-${community.id}`}>
+                                Local Bus: {community.localBus || 'No'}
                               </span>
-                            ))}
+                              <span className={`text-xs px-2 py-1 rounded ${community.communityShuttle === 'Yes' ? 'bg-green-100 text-green-800' : community.communityShuttle === 'Limited' ? 'bg-yellow-100 text-yellow-800' : 'bg-neutral-100 text-neutral-500'}`} data-testid={`transit-shuttle-${community.id}`}>
+                                Shuttle: {community.communityShuttle || 'No'}
+                              </span>
+                              <span className={`text-xs px-2 py-1 rounded ${community.intercityBus === 'Yes' ? 'bg-green-100 text-green-800' : community.intercityBus === 'Nearby' ? 'bg-yellow-100 text-yellow-800' : 'bg-neutral-100 text-neutral-500'}`} data-testid={`transit-intercity-${community.id}`}>
+                                Intercity: {community.intercityBus || 'No'}
+                              </span>
+                            </div>
                           </div>
+                        </div>
+
+                        {/* Available Services Section */}
+                        <div className="bg-white rounded-lg p-3">
+                          <h6 className="font-medium text-sm mb-2">📍 Available Services</h6>
+                          
+                          {/* Hospitals */}
+                          {community.hospitals && community.hospitals.length > 0 && community.hospitals[0] !== 'None' && (
+                            <div className="mb-2" data-testid={`services-hospitals-${community.id}`}>
+                              <p className="text-xs font-medium text-red-700">🏥 Hospitals:</p>
+                              <p className="text-xs text-neutral-600">{community.hospitals.join('; ')}</p>
+                            </div>
+                          )}
+                          
+                          {/* Walk-in Clinics */}
+                          {community.walkInClinics && community.walkInClinics.length > 0 && community.walkInClinics[0] !== 'None' && (
+                            <div className="mb-2" data-testid={`services-clinics-${community.id}`}>
+                              <p className="text-xs font-medium text-pink-700">🩺 Walk-in Clinics:</p>
+                              <p className="text-xs text-neutral-600">{community.walkInClinics.join('; ')}</p>
+                            </div>
+                          )}
+                          
+                          {/* Grocery Stores */}
+                          {community.groceryStores && community.groceryStores.length > 0 && (
+                            <div className="mb-2" data-testid={`services-grocery-${community.id}`}>
+                              <p className="text-xs font-medium text-green-700">🛒 Grocery Stores:</p>
+                              <p className="text-xs text-neutral-600">{community.groceryStores.join('; ')}</p>
+                            </div>
+                          )}
+                          
+                          {/* Restaurants */}
+                          {community.restaurants && community.restaurants.length > 0 && (
+                            <div className="mb-2" data-testid={`services-restaurants-${community.id}`}>
+                              <p className="text-xs font-medium text-orange-700">🍽️ Restaurants:</p>
+                              <p className="text-xs text-neutral-600">{community.restaurants.join('; ')}</p>
+                            </div>
+                          )}
+                          
+                          {/* Universities */}
+                          {community.universities && community.universities.length > 0 && community.universities[0] !== 'None' && (
+                            <div className="mb-2" data-testid={`services-universities-${community.id}`}>
+                              <p className="text-xs font-medium text-purple-700">🎓 Universities:</p>
+                              <p className="text-xs text-neutral-600">{community.universities.join('; ')}</p>
+                            </div>
+                          )}
+                          
+                          {/* English Schools */}
+                          {community.englishSchools && community.englishSchools.length > 0 && community.englishSchools[0] !== 'None' && (
+                            <div className="mb-2" data-testid={`services-english-schools-${community.id}`}>
+                              <p className="text-xs font-medium text-blue-700">📚 English Schools:</p>
+                              <p className="text-xs text-neutral-600">{community.englishSchools.join('; ')}</p>
+                            </div>
+                          )}
+                          
+                          {/* French Acadian Schools */}
+                          {community.frenchAcadianSchools && community.frenchAcadianSchools.length > 0 && community.frenchAcadianSchools[0] !== 'None' && (
+                            <div className="mb-2" data-testid={`services-french-acadian-${community.id}`}>
+                              <p className="text-xs font-medium text-indigo-700">🇫🇷 French-Acadian Schools:</p>
+                              <p className="text-xs text-neutral-600">{community.frenchAcadianSchools.join('; ')}</p>
+                            </div>
+                          )}
+                          
+                          {/* French Immersion Schools */}
+                          {community.frenchImmersionSchools && community.frenchImmersionSchools.length > 0 && community.frenchImmersionSchools[0] !== 'None' && (
+                            <div className="mb-2" data-testid={`services-french-immersion-${community.id}`}>
+                              <p className="text-xs font-medium text-cyan-700">🌐 French-Immersion Schools:</p>
+                              <p className="text-xs text-neutral-600">{community.frenchImmersionSchools.join('; ')}</p>
+                            </div>
+                          )}
                         </div>
 
                         </div>
