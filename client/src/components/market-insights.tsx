@@ -17,9 +17,7 @@ export default function MarketInsights({ results, formatCurrency }: MarketInsigh
           <TrendingUp className="h-5 w-5" />
           Live Market Intelligence
         </CardTitle>
-        <p className="text-sm text-green-600 mt-2">
-          Fresh data from Nova Scotia rental sites and grocery stores - updated within 24 hours
-        </p>
+        <p className="text-sm text-green-600 mt-2">Fresh data updated within 24 hours</p>
       </CardHeader>
       <CardContent>
       </CardContent>
