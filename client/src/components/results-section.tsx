@@ -732,12 +732,6 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                     );
                   })}
                 </div>
-                
-                {/* Communities count - centered below cards */}
-                <p className="text-neutral-600 text-center mt-6">
-                  Showing {filteredRecommendations.length} of {results.recommendations.length} {t.resultsDescription}
-                  {budgetFilter !== "all" || transitFilter !== "all" ? " (filtered)" : ""}
-                </p>
               </div>
             )}
 
