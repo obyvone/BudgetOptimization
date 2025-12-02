@@ -32,7 +32,7 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
     householdType: initialData?.assessment.householdType || "",
 
     housingPriorities: initialData?.assessment.housingPriorities || [],
-    transportMethod: initialData?.assessment.transportMethod || "",
+    transportMethods: initialData?.assessment.transportMethods || [],
 
     proximities: initialData?.assessment.proximities || [],
     lifestyle: initialData?.assessment.lifestyle || [],
@@ -50,7 +50,7 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
         householdType: data.householdType,
 
         housingPriorities: data.housingPriorities || [],
-        transportMethod: data.transportMethod || "public-transit",
+        transportMethods: data.transportMethods || [],
         transportBudget: "0",
 
         proximities: data.proximities || [],
@@ -77,8 +77,16 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
     e.preventDefault();
     if (!formData.monthlyBudget || !formData.housingIntent || !formData.destination) {
       toast({
-        title: "Missing Information",
-        description: "Please fill in your budget, housing intent, and preferred region.",
+        title: "Missing Required Fields",
+        description: "Please fill in your Total Monthly Budget, Housing Intent, and Preferred Nova Scotia Region.",
+        variant: "destructive"
+      });
+      return;
+    }
+    if (formData.transportMethods.length === 0) {
+      toast({
+        title: "Transportation Required",
+        description: "Please select at least one transportation method.",
         variant: "destructive"
       });
       return;
@@ -216,7 +224,9 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
                     <div className="grid md:grid-cols-2 gap-8">
                       <div className="space-y-4">
                         <div>
-                          <Label htmlFor="monthlyBudget" className="text-sm font-medium">Total Monthly Budget (CAD)</Label>
+                          <Label htmlFor="monthlyBudget" className="text-sm font-medium">
+                            Total Monthly Budget (CAD) <span className="text-red-500">*</span>
+                          </Label>
                           <Input
                             id="monthlyBudget"
                             type="number"
@@ -224,6 +234,7 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
                             value={formData.monthlyBudget}
                             onChange={(e) => updateFormData("monthlyBudget", e.target.value)}
                             className="mt-1"
+                            data-testid="input-monthly-budget"
                           />
                           <div className="mt-2 p-3 bg-blue-50 rounded-lg border border-blue-200">
                             <p className="text-xs text-blue-700 font-medium mb-1">✓ Your budget covers everything:</p>
@@ -249,9 +260,11 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
                         </div>
 
                         <div>
-                          <Label className="text-sm font-medium">Housing Intent</Label>
+                          <Label className="text-sm font-medium">
+                            Housing Intent <span className="text-red-500">*</span>
+                          </Label>
                           <Select value={formData.housingIntent} onValueChange={(value) => updateFormData("housingIntent", value)}>
-                            <SelectTrigger className="mt-1">
+                            <SelectTrigger className="mt-1" data-testid="select-housing-intent">
                               <SelectValue placeholder="Select housing intent" />
                             </SelectTrigger>
                             <SelectContent>
@@ -278,9 +291,11 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
 
                       <div className="space-y-4">
                         <div>
-                          <Label htmlFor="destination" className="text-sm font-medium">Preferred Nova Scotia Region</Label>
+                          <Label htmlFor="destination" className="text-sm font-medium">
+                            Preferred Nova Scotia Region <span className="text-red-500">*</span>
+                          </Label>
                           <Select value={formData.destination} onValueChange={(value) => updateFormData("destination", value)}>
-                            <SelectTrigger className="mt-1">
+                            <SelectTrigger className="mt-1" data-testid="select-destination">
                               <SelectValue placeholder="Select a region" />
                             </SelectTrigger>
                             <SelectContent>
@@ -372,22 +387,53 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
                       <p className="text-gray-600 mb-6">How will you get around your new community?</p>
                     </div>
                     
-                    <div className="max-w-md">
-                      <Label className="text-sm font-medium">Primary Transportation Method</Label>
-                      <Select value={formData.transportMethod} onValueChange={(value) => updateFormData("transportMethod", value)}>
-                        <SelectTrigger className="mt-1">
-                          <SelectValue placeholder="Select method" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {transportMethods.map((method) => (
-                            <SelectItem key={method} value={method}>
-                              {method.charAt(0).toUpperCase() + method.slice(1).replace('-', ' ')}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <p className="text-xs text-gray-500 mt-1">
-                        This helps us factor transportation costs into your total budget
+                    <div className="max-w-xl">
+                      <Label className="text-sm font-medium mb-3 block">
+                        Transportation Methods <span className="text-red-500">*</span>
+                        <span className="text-gray-500 font-normal ml-2">(select all that apply)</span>
+                      </Label>
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        {transportMethods.map((method) => {
+                          const icons: Record<string, string> = {
+                            "public-transit": "🚌",
+                            "car": "🚗",
+                            "walking": "🚶",
+                            "cycling": "🚴",
+                            "combination": "🔄"
+                          };
+                          const labels: Record<string, string> = {
+                            "public-transit": "Public Transit",
+                            "car": "Personal Vehicle",
+                            "walking": "Walking",
+                            "cycling": "Cycling",
+                            "combination": "Combination"
+                          };
+                          return (
+                            <div 
+                              key={method} 
+                              className={`flex items-center space-x-3 p-3 border rounded-lg cursor-pointer transition-colors ${
+                                formData.transportMethods.includes(method)
+                                  ? "border-purple-500 bg-purple-50"
+                                  : "border-gray-200 hover:border-purple-300"
+                              }`}
+                              onClick={() => toggleArrayField("transportMethods", method)}
+                            >
+                              <Checkbox
+                                id={`transport-${method}`}
+                                checked={formData.transportMethods.includes(method)}
+                                onCheckedChange={() => toggleArrayField("transportMethods", method)}
+                                data-testid={`checkbox-transport-${method}`}
+                              />
+                              <Label htmlFor={`transport-${method}`} className="text-sm cursor-pointer flex items-center gap-2">
+                                <span>{icons[method] || "🚗"}</span>
+                                {labels[method] || method.charAt(0).toUpperCase() + method.slice(1).replace('-', ' ')}
+                              </Label>
+                            </div>
+                          );
+                        })}
+                      </div>
+                      <p className="text-xs text-gray-500 mt-2">
+                        Select all transportation methods you plan to use. We'll show cost estimates for each option.
                       </p>
                     </div>
                   </section>

@@ -12,7 +12,7 @@ export const assessments = pgTable("assessments", {
   householdType: text("household_type").notNull(),
 
   housingPriorities: text("housing_priorities").array().default([]),
-  transportMethod: text("transport_method").notNull(),
+  transportMethods: text("transport_methods").array().default([]),
   transportBudget: text("transport_budget").default("0"),
   proximities: text("proximities").array().default([]),
   lifestyle: text("lifestyle").array().default([]),
@@ -73,7 +73,7 @@ export const assessmentFormSchema = insertAssessmentSchema.extend({
   householdSize: z.string().min(1, "Please select household size"),
   householdType: z.string().min(1, "Please select household type"),
 
-  transportMethod: z.string().min(1, "Please select transport method"),
+  transportMethods: z.array(z.string()).min(1, "Please select at least one transport method"),
   transportBudget: z.string().optional(),
   lifestyle: z.array(z.string()).optional(),
 });
