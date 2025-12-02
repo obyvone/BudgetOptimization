@@ -22,9 +22,6 @@ export default function MarketInsights({ results, formatCurrency }: MarketInsigh
         </p>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-neutral-600 text-center py-4">
-          Market insights analysis in progress...
-        </p>
       </CardContent>
     </Card>
   );
