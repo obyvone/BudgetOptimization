@@ -369,49 +369,39 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
   return (
     <div>
       <div className="mb-6">
-        {/* Page Header - Centered title with navigation buttons on right */}
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex-1 text-center">
-            <h2 className="text-3xl font-bold text-neutral-800">{t.resultsTitle}</h2>
-            <p className="text-base text-neutral-500 mt-2 italic">{t.resultsSubtitle}</p>
-          </div>
-          <div className="flex gap-3">
+        {/* Navigation Buttons - Above heading */}
+        <div className="flex justify-end gap-3 mb-4">
+          <Button 
+            variant="outline" 
+            onClick={onBackToAssessment}
+            className="text-blue-600 border-blue-600 hover:bg-blue-50"
+          >
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Edit Assessment
+          </Button>
+          {onStartOver && (
             <Button 
               variant="outline" 
-              onClick={onBackToAssessment}
+              onClick={onStartOver}
               className="text-blue-600 border-blue-600 hover:bg-blue-50"
             >
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Edit Assessment
+              🔄 Start Fresh Assessment
             </Button>
-            {onStartOver && (
-              <Button 
-                variant="outline" 
-                onClick={onStartOver}
-                className="text-blue-600 border-blue-600 hover:bg-blue-50"
-              >
-                🔄 Start Fresh Assessment
-              </Button>
-            )}
-          </div>
-        </div>
-        
-        {/* Results summary info */}
-        <div className="mb-6">
-          <p className="text-neutral-600 text-center">
-            Showing {filteredRecommendations.length} of {results.recommendations.length} {t.resultsDescription}
-            {budgetFilter !== "all" || transitFilter !== "all" ? " (filtered)" : ""}
-          </p>
-          <div className="mt-3 p-3 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg max-w-3xl mx-auto">
-            <p className="text-blue-700 text-sm">
-              <strong>Smart Affordability Preview:</strong> Showing top 3 communities that match your criteria. 
-              <span className="font-medium"> Get the complete analysis of up to 10 communities with our detailed email report!</span>
-            </p>
-          </div>
+          )}
         </div>
 
-        {/* Real-Time Market Analysis */}
-        <MarketInsights results={results} formatCurrency={formatCurrency} />
+        {/* Page Header - Centered */}
+        <div className="text-center mb-8">
+          <h2 className="text-3xl font-bold text-neutral-800">{t.resultsTitle}</h2>
+          <p className="text-base text-neutral-500 mt-2 italic">{t.resultsSubtitle}</p>
+        </div>
+        
+        {/* Smart Affordability Preview - Bold, larger, left-aligned */}
+        <div className="mb-6 p-4 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
+          <p className="text-blue-800 text-lg font-bold">
+            Smart Affordability Preview: Showing top 3 communities that match your criteria. Get the complete analysis of up to 10 communities with our detailed email report!
+          </p>
+        </div>
 
         {/* Budget Breakdown & Cost Analysis */}
         <Card className="mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
@@ -575,6 +565,12 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                     );
                   })}
                 </div>
+                
+                {/* Communities count - centered below cards */}
+                <p className="text-neutral-600 text-center mt-6">
+                  Showing {filteredRecommendations.length} of {results.recommendations.length} {t.resultsDescription}
+                  {budgetFilter !== "all" || transitFilter !== "all" ? " (filtered)" : ""}
+                </p>
               </div>
             )}
 
@@ -747,6 +743,9 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
             </div>
           </CardContent>
         </Card>
+
+        {/* Live Market Intelligence - At bottom, left-aligned */}
+        <MarketInsights results={results} formatCurrency={formatCurrency} />
 
 
 
