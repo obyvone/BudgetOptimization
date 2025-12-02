@@ -39,6 +39,34 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
     }).format(amount);
   };
 
+  // Get transportation methods from assessment (support both old and new format)
+  const getTransportMethods = () => {
+    const methods = results.assessment.transportMethods || [];
+    // Fallback for old single method format
+    if (methods.length === 0 && (results.assessment as any).transportMethod) {
+      return [(results.assessment as any).transportMethod];
+    }
+    return methods;
+  };
+
+  // Calculate transportation cost by method
+  const getTransportCostByMethod = (method: string, baseTransportCost: number) => {
+    // Cost multipliers and base estimates for different transport methods
+    const costEstimates: Record<string, { multiplier: number; label: string; icon: string }> = {
+      "public-transit": { multiplier: 0.7, label: "Public Transit", icon: "🚌" },
+      "car": { multiplier: 1.5, label: "Personal Vehicle", icon: "🚗" },
+      "walking": { multiplier: 0.1, label: "Walking", icon: "🚶" },
+      "cycling": { multiplier: 0.2, label: "Cycling", icon: "🚴" },
+      "combination": { multiplier: 1.0, label: "Combination", icon: "🔄" }
+    };
+    
+    const estimate = costEstimates[method] || { multiplier: 1.0, label: method, icon: "🚗" };
+    return {
+      ...estimate,
+      cost: Math.round(baseTransportCost * estimate.multiplier)
+    };
+  };
+
   // Helper function to calculate total monthly living cost for buying
   const calculateMonthlyBuyingCost = (neighborhood: any) => {
     const purchasePrice = neighborhood.purchasePrice || 500000;
@@ -534,10 +562,30 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                             <span>🏠 {results.assessment.housingIntent === 'buy' ? 'Mortgage + Taxes + Insurance' : 'Rent'}:</span>
                             <span className="font-medium">{formatCurrency(housingCost)}</span>
                           </div>
-                          <div className="flex justify-between">
-                            <span>🚗 Transportation:</span>
-                            <span className="font-medium">{formatCurrency(community.transportCost)}</span>
+                          
+                          {/* Transportation Costs by Selected Methods */}
+                          <div className="border rounded-lg p-2 bg-purple-50">
+                            <p className="text-xs font-medium text-purple-800 mb-1">🚗 Transportation by Method:</p>
+                            {getTransportMethods().length > 0 ? (
+                              <div className="space-y-1">
+                                {getTransportMethods().map((method: string) => {
+                                  const transportInfo = getTransportCostByMethod(method, community.transportCost);
+                                  return (
+                                    <div key={method} className="flex justify-between text-xs" data-testid={`transport-${method}-${community.id}`}>
+                                      <span className="text-purple-700">{transportInfo.icon} {transportInfo.label}:</span>
+                                      <span className="font-medium text-purple-900">{formatCurrency(transportInfo.cost)}/mo</span>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            ) : (
+                              <div className="flex justify-between text-xs">
+                                <span>🚗 Est. Transportation:</span>
+                                <span className="font-medium">{formatCurrency(community.transportCost)}</span>
+                              </div>
+                            )}
                           </div>
+
                           <div className="flex justify-between">
                             <span>🛒 Groceries:</span>
                             <span className="font-medium">{formatCurrency(community.groceryCost)}</span>
@@ -730,10 +778,30 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                             <span>🏠 {results.assessment.housingIntent === 'buy' ? 'Mortgage + Taxes + Insurance' : 'Rent'}:</span>
                             <span className="font-medium">{formatCurrency(housingCost)}</span>
                           </div>
-                          <div className="flex justify-between">
-                            <span>🚗 Transportation:</span>
-                            <span className="font-medium">{formatCurrency(community.transportCost)}</span>
+                          
+                          {/* Transportation Costs by Selected Methods */}
+                          <div className="border rounded-lg p-2 bg-purple-50">
+                            <p className="text-xs font-medium text-purple-800 mb-1">🚗 Transportation by Method:</p>
+                            {getTransportMethods().length > 0 ? (
+                              <div className="space-y-1">
+                                {getTransportMethods().map((method: string) => {
+                                  const transportInfo = getTransportCostByMethod(method, community.transportCost);
+                                  return (
+                                    <div key={method} className="flex justify-between text-xs" data-testid={`transport-premium-${method}-${community.id}`}>
+                                      <span className="text-purple-700">{transportInfo.icon} {transportInfo.label}:</span>
+                                      <span className="font-medium text-purple-900">{formatCurrency(transportInfo.cost)}/mo</span>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            ) : (
+                              <div className="flex justify-between text-xs">
+                                <span>🚗 Est. Transportation:</span>
+                                <span className="font-medium">{formatCurrency(community.transportCost)}</span>
+                              </div>
+                            )}
                           </div>
+
                           <div className="flex justify-between">
                             <span>🛒 Groceries:</span>
                             <span className="font-medium">{formatCurrency(community.groceryCost)}</span>
