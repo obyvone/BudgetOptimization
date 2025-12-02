@@ -371,8 +371,9 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
       <div className="mb-6">
         <div className="flex gap-3 mb-4">
           <Button 
-            variant="ghost" 
+            variant="outline" 
             onClick={onBackToAssessment}
+            className="text-blue-600 border-blue-600 hover:bg-blue-50"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Edit Assessment
