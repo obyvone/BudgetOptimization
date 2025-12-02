@@ -277,7 +277,7 @@ export const translations: Record<string, Translation> = {
     
     welcomeTitle: "Puis-je vraiment me permettre de vivre là-bas?",
     welcomeDescription: "Arrêtez de vous fier à des statistiques obsolètes et au bouche-à-oreille. Obtenez des informations d'accessibilité personnalisées et en temps réel adaptées à votre style de vie et budget uniques.",
-    welcomeSubtitle: "Votre compagnon de prise de décision alimenté par l'IA pour une vie confiante, durable et abordable.",
+    welcomeSubtitle: "Votre compagnon de prise de décision pour une vie confiante, durable et abordable.",
     startAssessment: "Obtenir Mon Analyse d'Accessibilité",
     
     costEstimation: "Répartition Personnalisée des Coûts",
@@ -395,7 +395,7 @@ export const translations: Record<string, Translation> = {
     
     welcomeTitle: "¿Realmente puedo permitirme vivir allí?",
     welcomeDescription: "Deja de depender de estadísticas obsoletas y rumores. Obtén información de asequibilidad personalizada y en tiempo real adaptada a tu estilo de vida y presupuesto únicos.",
-    welcomeSubtitle: "Tu compañero de toma de decisiones impulsado por IA para una vida confiante, sostenible y asequible.",
+    welcomeSubtitle: "Tu compañero de toma de decisiones para una vida confiante, sostenible y asequible.",
     startAssessment: "Obtener Mi Análisis de Asequibilidad",
     
     costEstimation: "Desglose Personalizado de Costos",
