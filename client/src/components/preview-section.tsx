@@ -225,15 +225,21 @@ export default function PreviewSection({
             <div>
               <span className="font-medium">{t.transportMethod}:</span>
               <div className="flex flex-wrap gap-1 mt-1">
-                {assessment.transportMethods && assessment.transportMethods.length > 0 ? (
-                  assessment.transportMethods.map((method: string, index: number) => (
-                    <Badge key={index} variant="secondary" className="text-xs">
-                      {getTransportMethodLabel(method)}
-                    </Badge>
-                  ))
-                ) : (
-                  <Badge variant="secondary" className="ml-2">Not specified</Badge>
-                )}
+                {(() => {
+                  const methods = (assessment.transportMethods || []).filter(Boolean);
+                  const legacyMethod = (assessment as any).transportMethod;
+                  const allMethods = methods.length > 0 ? methods : (legacyMethod ? [legacyMethod] : []);
+                  
+                  return allMethods.length > 0 ? (
+                    allMethods.map((method: string, index: number) => (
+                      <Badge key={index} variant="secondary" className="text-xs">
+                        {getTransportMethodLabel(method)}
+                      </Badge>
+                    ))
+                  ) : (
+                    <Badge variant="secondary" className="ml-2">Not specified</Badge>
+                  );
+                })()}
               </div>
             </div>
             {assessment.transportBudget && (

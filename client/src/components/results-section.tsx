@@ -41,10 +41,10 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
 
   // Get transportation methods from assessment (support both old and new format)
   const getTransportMethods = () => {
-    const methods = results.assessment.transportMethods || [];
+    const methods = (results.assessment.transportMethods || []).filter(Boolean);
     // Fallback for old single method format
     if (methods.length === 0 && (results.assessment as any).transportMethod) {
-      return [(results.assessment as any).transportMethod];
+      return [(results.assessment as any).transportMethod].filter(Boolean);
     }
     return methods;
   };
