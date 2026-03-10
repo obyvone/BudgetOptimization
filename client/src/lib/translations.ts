@@ -159,13 +159,13 @@ export const translations: Record<string, Translation> = {
     
     welcomeTitle: "Can I Actually Live There?",
     welcomeDescription: "Stop relying on outdated stats and word of mouth. Get personalized, real-time affordability insights tailored to your unique lifestyle and budget.",
-    welcomeSubtitle: "Your AI-powered decision-making companion for confident, sustainable, and affordable living.",
-    startAssessment: "Get My Affordability Analysis",
+    welcomeSubtitle: "Your decision-making companion for confident, sustainable, and affordable living.",
+    startAssessment: "Get My Analysis",
     
     costEstimation: "Personalized Cost Breakdown",
     costEstimationDesc: "Get clear, customized estimates for housing and feeding costs tailored to your unique lifestyle",
     areaAnalysis: "Smart Community Matching",
-    areaAnalysisDesc: "Find communities that fit your life, not just your dreams, with AI-powered recommendations",
+    areaAnalysisDesc: "Find communities that fit your life, not just your dreams, with smart recommendations",
     budgetPlanning: "Real-Time Affordability Insights",
     budgetPlanningDesc: "Access cost-saving alternatives and nearby services when budgets are tight",
     
@@ -283,7 +283,7 @@ export const translations: Record<string, Translation> = {
     costEstimation: "Répartition Personnalisée des Coûts",
     costEstimationDesc: "Obtenez des estimations claires et personnalisées pour les coûts de logement et d'alimentation adaptées à votre style de vie unique",
     areaAnalysis: "Correspondance Intelligente de Communauté",
-    areaAnalysisDesc: "Trouvez des communautés qui correspondent à votre vie, pas seulement à vos rêves, avec des recommandations IA",
+    areaAnalysisDesc: "Trouvez des communautés qui correspondent à votre vie, pas seulement à vos rêves, avec des recommandations intelligentes",
     budgetPlanning: "Informations d'Accessibilité en Temps Réel",
     budgetPlanningDesc: "Accédez à des alternatives économiques et services à proximité quand les budgets sont serrés",
     
@@ -401,7 +401,7 @@ export const translations: Record<string, Translation> = {
     costEstimation: "Desglose Personalizado de Costos",
     costEstimationDesc: "Obtén estimaciones claras y personalizadas para costos de vivienda y alimentación adaptadas a tu estilo de vida único",
     areaAnalysis: "Coincidencia Inteligente de Comunidad",
-    areaAnalysisDesc: "Encuentra comunidades que se ajusten a tu vida, no solo a tus sueños, con recomendaciones impulsadas por IA",
+    areaAnalysisDesc: "Encuentra comunidades que se ajusten a tu vida, no solo a tus sueños, con recomendaciones inteligentes",
     budgetPlanning: "Información de Asequibilidad en Tiempo Real",
     budgetPlanningDesc: "Accede a alternativas de ahorro y servicios cercanos cuando los presupuestos son ajustados",
     
