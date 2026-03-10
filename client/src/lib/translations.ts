@@ -157,7 +157,7 @@ export const translations: Record<string, Translation> = {
     appName: "BoS App",
     appSubtitle: "Budget Optimization Solution",
     
-    welcomeTitle: "Can I Actually Afford to Live There?",
+    welcomeTitle: "Can I Actually Live There?",
     welcomeDescription: "Stop relying on outdated stats and word of mouth. Get personalized, real-time affordability insights tailored to your unique lifestyle and budget.",
     welcomeSubtitle: "Your AI-powered decision-making companion for confident, sustainable, and affordable living.",
     startAssessment: "Get My Affordability Analysis",
