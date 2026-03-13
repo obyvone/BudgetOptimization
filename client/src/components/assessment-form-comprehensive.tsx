@@ -128,7 +128,7 @@ export default function AssessmentFormComprehensive({ onComplete, initialData }:
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Budget Optimization Assessment</h1>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Assessment</h1>
           <p className="text-lg text-gray-600">Tell us about your needs and budget to get personalized Nova Scotia recommendations</p>
           <div className="mt-4 flex justify-center">
             <div className="bg-white px-4 py-2 rounded-full shadow-sm border">
