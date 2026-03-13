@@ -1,13 +1,13 @@
-# BoS App - Budget Optimization Solution
+# NIntel - Budget Optimization Solution
 
 ## Overview
-The BoS App (Budget Optimization Solution) is an AI-powered decision-making tool by OBY Creations designed for individuals considering relocating to or within Nova Scotia. Its primary purpose is to provide personalized, real-time affordability insights, helping users answer "Can I actually afford to live in Nova Scotia?" by offering customized cost breakdowns based on their lifestyle and budget. The app targets newcomers, renters, homebuyers, and those relocating within Maritime communities, aiming to replace outdated information with accurate, tailored financial guidance.
+The NIntel (Budget Optimization Solution) is a decision-making tool by OBY Creations designed for individuals considering relocating to or within Nova Scotia. Its primary purpose is to provide personalized, real-time affordability insights, helping users answer "Can I actually afford to live in Nova Scotia?" by offering customized cost breakdowns based on their lifestyle and budget. The app targets newcomers, renters, homebuyers, and those relocating within Maritime communities, aiming to replace outdated information with accurate, tailored financial guidance.
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
 
 ## System Architecture
-The BoS App utilizes a modern full-stack architecture. The frontend is built with **React 18** and **TypeScript**, using **Wouter** for routing, **Shadcn/ui** (based on Radix UI) for UI components, and **Tailwind CSS** for styling. State management is handled by **TanStack Query**, and forms are managed with **React Hook Form** and **Zod** validation. **Vite** is used for fast development and optimized builds.
+NIntel utilizes a modern full-stack architecture. The frontend is built with **React 18** and **TypeScript**, using **Wouter** for routing, **Shadcn/ui** (based on Radix UI) for UI components, and **Tailwind CSS** for styling. State management is handled by **TanStack Query**, and forms are managed with **React Hook Form** and **Zod** validation. **Vite** is used for fast development and optimized builds.
 
 The backend is developed with **Node.js** and **Express.js**, written in **TypeScript**. Data is stored in a **PostgreSQL** database hosted on **Neon Database**, with **Drizzle ORM** for type-safe interactions and **Drizzle Kit** for schema management. The API follows a **RESTful** design with JSON responses.
 

@@ -52,7 +52,7 @@ export default function HomePage() {
                 <Home className="text-primary h-8 w-8" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-neutral-800">BoS App</h1>
+                <h1 className="text-xl font-bold text-neutral-800">NIntel</h1>
                 <p className="text-sm text-neutral-600">{t.appSubtitle}</p>
               </div>
             </div>
@@ -102,7 +102,7 @@ export default function HomePage() {
                 <div className="w-8 h-8 flex items-center justify-center">
                   <Home className="text-primary h-6 w-6" />
                 </div>
-                <span className="text-lg font-bold text-white">BoS App</span>
+                <span className="text-lg font-bold text-white">NIntel</span>
               </div>
               <p className="text-neutral-300 text-sm">Empowering newcomers to make informed decisions about where to live.</p>
             </div>

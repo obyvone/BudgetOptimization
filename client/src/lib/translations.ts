@@ -154,7 +154,7 @@ export interface Translation {
 
 export const translations: Record<string, Translation> = {
   en: {
-    appName: "BoS App",
+    appName: "NIntel",
     appSubtitle: "Budget Optimization Solution",
     
     welcomeTitle: "Can I Actually Live There?",
@@ -272,7 +272,7 @@ export const translations: Record<string, Translation> = {
   },
   
   fr: {
-    appName: "BoS App",
+    appName: "NIntel",
     appSubtitle: "Solution d'Optimisation Budgétaire",
     
     welcomeTitle: "Puis-je vraiment me permettre de vivre là-bas?",
@@ -390,7 +390,7 @@ export const translations: Record<string, Translation> = {
   },
   
   es: {
-    appName: "BoS App",
+    appName: "NIntel",
     appSubtitle: "Solución de Optimización Presupuestaria",
     
     welcomeTitle: "¿Realmente puedo permitirme vivir allí?",

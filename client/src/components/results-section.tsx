@@ -217,7 +217,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
       // Header
       doc.setFontSize(20);
       doc.setFont("helvetica", "bold");
-      doc.text("BoS App - Neighborhood Cost Analysis", margin, yPosition);
+      doc.text("NIntel - Neighborhood Cost Analysis", margin, yPosition);
       
       yPosition += 20;
       doc.setFontSize(12);
