@@ -155,7 +155,7 @@ export interface Translation {
 export const translations: Record<string, Translation> = {
   en: {
     appName: "NIntel",
-    appSubtitle: "Budget Optimization Solution",
+    appSubtitle: "Neighbourhood Intelligence",
     
     welcomeTitle: "Can I Actually Live There?",
     welcomeDescription: "Stop relying on outdated stats and word of mouth. Get personalized, real-time affordability insights tailored to your unique lifestyle and budget.",
@@ -273,7 +273,7 @@ export const translations: Record<string, Translation> = {
   
   fr: {
     appName: "NIntel",
-    appSubtitle: "Solution d'Optimisation Budgétaire",
+    appSubtitle: "Intelligence de Quartier",
     
     welcomeTitle: "Puis-je vraiment me permettre de vivre là-bas?",
     welcomeDescription: "Arrêtez de vous fier à des statistiques obsolètes et au bouche-à-oreille. Obtenez des informations d'accessibilité personnalisées et en temps réel adaptées à votre style de vie et budget uniques.",
@@ -391,7 +391,7 @@ export const translations: Record<string, Translation> = {
   
   es: {
     appName: "NIntel",
-    appSubtitle: "Solución de Optimización Presupuestaria",
+    appSubtitle: "Inteligencia de Barrio",
     
     welcomeTitle: "¿Realmente puedo permitirme vivir allí?",
     welcomeDescription: "Deja de depender de estadísticas obsoletas y rumores. Obtén información de asequibilidad personalizada y en tiempo real adaptada a tu estilo de vida y presupuesto únicos.",

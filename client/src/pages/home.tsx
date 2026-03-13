@@ -129,7 +129,7 @@ export default function HomePage() {
           </div>
           
           <div className="border-t border-neutral-700 mt-8 pt-8 text-center text-sm text-neutral-400">
-            <p>© 2024 Budget Optimization Solution. Made with ❤️ for newcomers everywhere.</p>
+            <p>© 2024 NIntel - Neighbourhood Intelligence. Made with ❤️ for newcomers everywhere.</p>
           </div>
         </div>
       </footer>

@@ -1,7 +1,7 @@
-# NIntel - Budget Optimization Solution
+# NIntel - Neighbourhood Intelligence
 
 ## Overview
-The NIntel (Budget Optimization Solution) is a decision-making tool by OBY Creations designed for individuals considering relocating to or within Nova Scotia. Its primary purpose is to provide personalized, real-time affordability insights, helping users answer "Can I actually afford to live in Nova Scotia?" by offering customized cost breakdowns based on their lifestyle and budget. The app targets newcomers, renters, homebuyers, and those relocating within Maritime communities, aiming to replace outdated information with accurate, tailored financial guidance.
+The NIntel (Neighbourhood Intelligence) is a decision-making tool by OBY Creations designed for individuals considering relocating to or within Nova Scotia. Its primary purpose is to provide personalized, real-time affordability insights, helping users answer "Can I actually afford to live in Nova Scotia?" by offering customized cost breakdowns based on their lifestyle and budget. The app targets newcomers, renters, homebuyers, and those relocating within Maritime communities, aiming to replace outdated information with accurate, tailored financial guidance.
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
