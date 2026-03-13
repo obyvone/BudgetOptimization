@@ -169,7 +169,7 @@ export const translations: Record<string, Translation> = {
     budgetPlanning: "Real-Time Affordability Insights",
     budgetPlanningDesc: "Access cost-saving alternatives and nearby services when budgets are tight",
     
-    assessmentTitle: "Budget Assessment",
+    assessmentTitle: "Assessment",
     step: "Step",
     of: "of",
     next: "Next",
@@ -287,7 +287,7 @@ export const translations: Record<string, Translation> = {
     budgetPlanning: "Informations d'Accessibilité en Temps Réel",
     budgetPlanningDesc: "Accédez à des alternatives économiques et services à proximité quand les budgets sont serrés",
     
-    assessmentTitle: "Évaluation Budgétaire",
+    assessmentTitle: "Évaluation",
     step: "Étape",
     of: "de",
     next: "Suivant",
@@ -405,7 +405,7 @@ export const translations: Record<string, Translation> = {
     budgetPlanning: "Información de Asequibilidad en Tiempo Real",
     budgetPlanningDesc: "Accede a alternativas de ahorro y servicios cercanos cuando los presupuestos son ajustados",
     
-    assessmentTitle: "Evaluación Presupuestaria",
+    assessmentTitle: "Evaluación",
     step: "Paso",
     of: "de",
     next: "Siguiente",
