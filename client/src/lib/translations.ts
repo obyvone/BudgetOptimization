@@ -206,7 +206,7 @@ export const translations: Record<string, Translation> = {
     lifestyle: "Lifestyle Preferences",
     additionalNotes: "Additional Notes",
     
-    resultsTitle: "Your Smart Affordability Analysis",
+    resultsTitle: "Smart Neighbourhood Search Analysis",
     resultsDescription: "communities",
     resultsSubtitle: "Personalized recommendations to help you live confidently, sustainably, and affordably",
     exportReport: "Export Report",
@@ -324,7 +324,7 @@ export const translations: Record<string, Translation> = {
     lifestyle: "Préférences de Style de Vie",
     additionalNotes: "Notes Supplémentaires",
     
-    resultsTitle: "Votre Analyse d'Accessibilité Intelligente",
+    resultsTitle: "Analyse Intelligente de Recherche de Quartier",
     resultsDescription: "communautés",
     resultsSubtitle: "Recommandations personnalisées pour vous aider à vivre avec confiance, de manière durable et abordable",
     exportReport: "Exporter le Rapport",
@@ -442,7 +442,7 @@ export const translations: Record<string, Translation> = {
     lifestyle: "Preferencias de Estilo de Vida",
     additionalNotes: "Notas Adicionales",
     
-    resultsTitle: "Tu Análisis Inteligente de Asequibilidad",
+    resultsTitle: "Análisis Inteligente de Búsqueda de Barrio",
     resultsDescription: "comunidades",
     resultsSubtitle: "Recomendaciones personalizadas para ayudarte a vivir con confianza, de manera sostenible y asequible",
     exportReport: "Exportar Reporte",
