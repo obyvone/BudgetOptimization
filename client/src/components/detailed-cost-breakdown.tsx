@@ -217,7 +217,7 @@ export default function DetailedCostBreakdown({ results, formatCurrency, communi
           <div className="text-sm text-gray-700 space-y-2">
             <p className="flex items-center gap-2">
               <span className={`w-3 h-3 rounded-full ${community.matchScore >= 80 ? 'bg-green-500' : community.matchScore >= 60 ? 'bg-yellow-500' : 'bg-red-500'}`}></span>
-              <strong>Match Score: {community.matchScore}%</strong>
+              <strong>Estimated compatibility score: {community.matchScore}%</strong>
             </p>
             <p>• Budget compatibility: Your {formatCurrency(results.assessment.monthlyBudget)} budget {community.totalCost <= results.assessment.monthlyBudget ? 'comfortably covers' : 'may be tight for'} this area</p>
             <p>• Lifestyle alignment: {results.assessment.lifestyle?.includes(community.lifestyle) ? 'Perfect match' : 'Different style but good value'}</p>

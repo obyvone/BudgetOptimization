@@ -158,7 +158,7 @@ export const translations: Record<string, Translation> = {
     appSubtitle: "Neighbourhood Intelligence",
     
     welcomeTitle: "Can I Actually Live There?",
-    welcomeDescription: "Stop relying on outdated stats and word of mouth. Get personalized, real-time affordability insights tailored to your unique lifestyle and budget.",
+    welcomeDescription: "Use available market information and planning estimates to explore affordability insights tailored to your lifestyle and budget.",
     welcomeSubtitle: "Your decision-making companion for confident, sustainable, and affordable living.",
     startAssessment: "Get My Analysis",
     
@@ -166,7 +166,7 @@ export const translations: Record<string, Translation> = {
     costEstimationDesc: "Get clear, customized estimates for housing and feeding costs tailored to your unique lifestyle",
     areaAnalysis: "Smart Community Matching",
     areaAnalysisDesc: "Find communities that fit your life, not just your dreams, with smart recommendations",
-    budgetPlanning: "Real-Time Affordability Insights",
+    budgetPlanning: "Affordability Planning Estimates",
     budgetPlanningDesc: "Access cost-saving alternatives and nearby services when budgets are tight",
     
     assessmentTitle: "Assessment",

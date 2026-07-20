@@ -38,7 +38,7 @@ class RealTimeDataService {
       return cached;
     }
 
-    console.log(`Fetching real-time data for ${location}...`);
+    console.log('Refreshing available market information');
     
     try {
       // Fetch rental data
@@ -65,7 +65,7 @@ class RealTimeDataService {
       this.dataCache.set(cacheKey, analysis);
       return analysis;
     } catch (error) {
-      console.error(`Error fetching data for ${location}:`, error);
+      console.error('Market information refresh failed; using fallback planning estimates');
       
       // Return fallback data
       return {
@@ -205,36 +205,29 @@ class RealTimeDataService {
     const misc = Math.round(budget * 0.15); // 15% buffer for miscellaneous
     const availableForHousing = budget - essentials - misc;
     
-    console.log(`Budget Analysis: Budget=$${budget}, Essentials=$${essentials}, Misc=$${misc}, Available for Housing=$${availableForHousing}`);
     
     const rentOptions: number[] = [];
     const mortgageOptions: number[] = [];
     
     Object.entries(locationData.rentalRanges).forEach(([bedrooms, range]) => {
-      console.log(`Checking ${bedrooms} bedroom: avg rent $${range.avg} vs available $${availableForHousing}`);
       
       // Rent options - be more lenient, allow up to 110% of available housing budget
       if (range.avg <= availableForHousing * 1.1) {
         rentOptions.push(range.avg);
-        console.log(`✓ ${bedrooms} bedroom rental affordable at $${range.avg}`);
-      } else {
-        console.log(`✗ ${bedrooms} bedroom rental too expensive: $${range.avg} vs available $${availableForHousing}`);
       }
       
       // Mortgage options (simplified calculation)
       if (intent === 'buy' && downPayment) {
         const estimatedPropertyValue = range.avg * 20; // Assume rent * 20 = property value
         const estimatedMortgage = this.calculateMortgagePayment(estimatedPropertyValue, downPayment);
-        console.log(`Checking ${bedrooms} bedroom purchase: mortgage $${estimatedMortgage} vs available $${availableForHousing}`);
         
         if (estimatedMortgage <= availableForHousing * 1.1) {
           mortgageOptions.push(estimatedMortgage);
-          console.log(`✓ ${bedrooms} bedroom purchase affordable at $${estimatedMortgage}/month`);
         }
       }
     });
     
-    console.log(`Affordable options: Rent=[${rentOptions.join(', ')}], Mortgage=[${mortgageOptions.join(', ')}]`);
+    console.log('Completed anonymous budget analysis');
     
     return {
       rent: rentOptions.sort((a, b) => a - b),

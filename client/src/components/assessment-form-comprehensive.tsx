@@ -168,7 +168,7 @@ export default function AssessmentFormComprehensive({ onComplete, initialData }:
                   <h4 className="font-semibold text-gray-800 mb-2">What You'll Get:</h4>
                   <ul className="text-sm text-gray-600 space-y-1">
                     <li>• Personalized community recommendations</li>
-                    <li>• Real-time cost breakdowns</li>
+                    <li>• Planning cost estimates</li>
                     <li>• Housing affordability analysis</li>
                     <li>• Transportation & proximity insights</li>
                   </ul>
@@ -463,6 +463,14 @@ export default function AssessmentFormComprehensive({ onComplete, initialData }:
 
               {/* Submit Button */}
               <div className="pt-6 border-t">
+                <div className="mb-4 text-sm text-gray-600 space-y-2">
+                  <p>
+                    Your assessment information is stored so the service can generate and retain your results. Do not include sensitive personal information in the notes field.
+                  </p>
+                  <p>
+                    Results are planning estimates and should be independently confirmed. Buying estimates assume a 5.5% mortgage interest rate over 25 years, and affordability comparisons include a 15% allowance for miscellaneous expenses. Rental, grocery, transport, utility, tax, and insurance amounts use the available market information and stored planning estimates.
+                  </p>
+                </div>
                 <Button
                   type="submit"
                   disabled={mutation.isPending}
