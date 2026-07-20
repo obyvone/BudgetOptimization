@@ -295,6 +295,7 @@ export default function AssessmentFormComprehensive({ onComplete, initialData }:
                   </div>
                 </div>
               </div>
+              </div>
 
               {/* Household Information */}
               <div className="space-y-4">
@@ -481,6 +482,8 @@ export default function AssessmentFormComprehensive({ onComplete, initialData }:
           </CardContent>
         </Card>
       </div>
+    </div>
+    </div>
     </div>
   );
 }

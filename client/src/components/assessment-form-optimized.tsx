@@ -98,12 +98,15 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
-  const toggleArrayField = (field: string, value: string) => {
+  const toggleArrayField = (
+    field: "housingPriorities" | "transportMethods" | "proximities" | "lifestyle",
+    value: string,
+  ) => {
     setFormData(prev => ({
       ...prev,
-      [field]: prev[field as keyof typeof prev].includes(value)
-        ? prev[field as keyof typeof prev].filter((item: string) => item !== value)
-        : [...prev[field as keyof typeof prev], value]
+      [field]: prev[field].includes(value)
+        ? prev[field].filter((item) => item !== value)
+        : [...prev[field], value]
     }));
   };
 
