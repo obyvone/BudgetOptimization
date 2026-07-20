@@ -1,5 +1,11 @@
 import sgMail from '@sendgrid/mail';
-import type { RecommendationResult } from '../../shared/schema';
+
+interface RecommendationResult {
+  assessment: any;
+  recommendations?: any[];
+  fullRecommendations?: any[];
+  totalCommunities?: number;
+}
 
 // Set API key directly for testing
 const SENDGRID_API_KEY = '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';

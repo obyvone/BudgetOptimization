@@ -121,9 +121,9 @@ class RealTimeDataService {
       recommendations.push('Consider looking at smaller units or neighborhoods with lower housing costs');
     } else if (canAffordRent || canAffordMortgage) {
       // If we have affordable options, provide positive feedback
-      if (intent === 'rent' && canAffordRent) {
+      if (housingIntent === 'rent' && canAffordRent) {
         recommendations.push(`Good news! Your budget of $${monthlyBudget.toLocaleString()} can accommodate rental options in ${location}`);
-      } else if (intent === 'buy' && canAffordMortgage) {
+      } else if (housingIntent === 'buy' && canAffordMortgage) {
         recommendations.push(`Your budget of $${monthlyBudget.toLocaleString()} can support homeownership in ${location}`);
       }
     }

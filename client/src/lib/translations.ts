@@ -70,22 +70,22 @@ export interface Translation {
   viewDetails: string;
   
   // Email dialog
-  emailReportTitle: string;
-  emailReportDescription: string;
-  emailAddress: string;
-  sendFreeReport: string;
-  emailRequired: string;
-  emailRequiredDesc: string;
-  reportSent: string;
-  reportSentDesc: string;
-  emailFailed: string;
-  emailFailedDesc: string;
+  emailReportTitle?: string;
+  emailReportDescription?: string;
+  emailAddress?: string;
+  sendFreeReport?: string;
+  emailRequired?: string;
+  emailRequiredDesc?: string;
+  reportSent?: string;
+  reportSentDesc?: string;
+  emailFailed?: string;
+  emailFailedDesc?: string;
   
   // Payment dialog
-  premiumReportTitle: string;
-  premiumReportDescription: string;
-  paymentSuccessful: string;
-  paymentSuccessfulDesc: string;
+  premiumReportTitle?: string;
+  premiumReportDescription?: string;
+  paymentSuccessful?: string;
+  paymentSuccessfulDesc?: string;
   
   // Filtering
   filterBy: string;
