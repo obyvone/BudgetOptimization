@@ -15,9 +15,9 @@ export default function MarketInsights({ results, formatCurrency }: MarketInsigh
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-green-800">
           <TrendingUp className="h-5 w-5" />
-          Live Market Intelligence
+          Available Market Information
         </CardTitle>
-        <p className="text-sm text-green-600 mt-2">Fresh data updated within 24 hours</p>
+        <p className="text-sm text-green-600 mt-2">Planning information may include fallback estimates and should be independently confirmed.</p>
       </CardHeader>
       <CardContent>
       </CardContent>

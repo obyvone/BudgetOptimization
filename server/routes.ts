@@ -55,10 +55,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create assessment and get recommendations
   app.post("/api/assessments", async (req, res) => {
     try {
-      console.log("Request body:", req.body);
       const validatedData = insertAssessmentSchema.parse(req.body);
-      console.log("Validated data:", validatedData);
       const assessment = await storage.createAssessment(validatedData);
+      console.log("Assessment stored successfully");
       
       // Get neighborhoods based on destination - use region-specific filtering for accuracy
       let neighborhoods: Neighborhood[] = [];
@@ -92,7 +91,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           validatedData.downPayment ?? undefined
         );
       } catch (error) {
-        console.log('Using fallback data - real-time analysis unavailable');
+        console.log('Using planning estimates because current market information is unavailable');
       }
       
       // Enhanced recommendation algorithm for renters and buyers
@@ -134,8 +133,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
           const totalCostWithBuffer = totalCost + Math.round(validatedData.monthlyBudget * 0.15);
           const budgetRatio = validatedData.monthlyBudget / totalCostWithBuffer;
           
-          console.log(`${neighborhood.name}: Total cost $${totalCost}, with buffer $${totalCostWithBuffer}, budget $${validatedData.monthlyBudget}, ratio ${budgetRatio.toFixed(2)}`);
-          
           if (budgetRatio >= 1.1) score += 50; // Well within budget
           else if (budgetRatio >= 0.95) score += 40; // Within budget
           else if (budgetRatio >= 0.85) score += 20; // Slightly over budget
@@ -173,8 +170,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
           score += proximityScore;
           
           const finalScore = Math.min(100, Math.round(score));
-          console.log(`${neighborhood.name}: Budget(${budgetRatio >= 1.1 ? 50 : budgetRatio >= 0.95 ? 40 : budgetRatio >= 0.85 ? 20 : 0}) + Lifestyle(${lifestyleMatch ? 30 : 0}) + Proximity(${Math.round(proximityScore)}) = ${finalScore}`);
-          
           return {
             ...neighborhood,
             housingCost,
@@ -184,10 +179,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         })
         .sort((a, b) => b.matchScore - a.matchScore);
 
-      console.log(`\nFinal sorted recommendations with scores:`);
-      recommendations.slice(0, 10).forEach(rec => {
-        console.log(`${rec.name}: Score ${rec.matchScore}, Total cost $${rec.totalCost}`);
-      });
+      console.log(`Generated ${recommendations.length} anonymous recommendation candidates`);
       
       // Always show top results, even if over budget - users need to see options
       // Filter to show matches with some compatibility, but ensure at least 3 results
@@ -213,14 +205,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         } : null
       });
     } catch (error) {
-      console.error("Assessment error:", error);
       if (error instanceof z.ZodError) {
-        console.error("Validation errors:", error.errors);
+        console.warn("Assessment validation failed", { issueCount: error.errors.length });
         res.status(400).json({ 
           message: "Invalid assessment data", 
           errors: error.errors.map(e => ({ path: e.path, message: e.message }))
         });
       } else {
+        console.error("Assessment processing failed");
         res.status(500).json({ message: "Failed to create assessment" });
       }
     }
@@ -254,14 +246,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid email address" });
       }
 
-      console.log("Email report request received:", {
-        email,
-        hasAssessment: !!results.assessment,
-        hasRecommendations: !!results.recommendations,
-        hasFullRecommendations: !!results.fullRecommendations,
-        recommendationCount: results.recommendations?.length || 0,
-        fullRecommendationCount: results.fullRecommendations?.length || 0
-      });
+      console.log("Email report request received");
       
       // Ensure we have full recommendations data for the email
       const emailResults = {
@@ -274,14 +259,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json({ 
         success: true, 
-        message: `Detailed report sent successfully to ${email}` 
+        message: "Detailed report sent successfully"
       });
     } catch (error) {
-      console.error("Email sending error:", error);
+      console.error("Email report request failed");
       
-      if (error instanceof Error && error.message.includes('SendGrid API key')) {
-        return res.status(500).json({ 
-          message: "Email service not configured. Please add the SendGrid API key to your environment secrets." 
+      if (error instanceof Error && error.message.includes('unavailable')) {
+        return res.status(503).json({
+          message: "Email is currently unavailable. You can still view your results on this page."
         });
       }
       

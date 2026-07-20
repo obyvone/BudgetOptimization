@@ -262,7 +262,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
 
         doc.setFontSize(10);
         doc.setFont("helvetica", "normal");
-        doc.text(`Match Score: ${rec.matchScore}%`, margin, yPosition);
+        doc.text(`Estimated compatibility score: ${rec.matchScore}%`, margin, yPosition);
         yPosition += 6;
         doc.text(`Total Monthly Cost: $${rec.totalCost.toLocaleString()}`, margin, yPosition);
         yPosition += 6;
@@ -439,7 +439,10 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
               Budget Breakdown & Cost Analysis
             </CardTitle>
             <p className="text-sm text-blue-600 mt-2">
-              Real-time breakdown showing what your {formatCurrency(results.assessment.monthlyBudget)} budget can access across Nova Scotia's housing market
+              Planning estimates showing what your {formatCurrency(results.assessment.monthlyBudget)} budget may access using available Nova Scotia market information
+            </p>
+            <p className="text-sm text-blue-700 mt-2">
+              These results are estimates, not financial advice. Independently confirm housing and living costs before making a decision. The estimated compatibility score combines budget fit, lifestyle preferences, and requested proximities.
             </p>
           </CardHeader>
           <CardContent>
@@ -1044,7 +1047,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                       ))}
                     </tr>
                     <tr className="border-b">
-                      <td className="p-2 font-medium">Match Score</td>
+                      <td className="p-2 font-medium">Estimated compatibility score</td>
                       {getComparisonData().map(neighborhood => (
                         <td key={neighborhood.id} className="p-2">
                           <span className={getMatchScoreColor(neighborhood.matchScore)}>

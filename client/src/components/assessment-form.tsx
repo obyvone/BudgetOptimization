@@ -65,18 +65,15 @@ export default function AssessmentForm({ onComplete }: AssessmentFormProps) {
 
 
   const onSubmit = (data: AssessmentFormData) => {
-    console.log("Form submitted with data:", data);
     if (isSubmitting) return; // Prevent double submission
     setIsSubmitting(true);
     createAssessmentMutation.mutate(data);
   };
 
   const handleGenerateRecommendations = () => {
-    console.log("Generate recommendations button clicked");
     try {
       form.handleSubmit(onSubmit)();
     } catch (error) {
-      console.error("Form submission error:", error);
       toast({
         title: "Error",
         description: "There was an issue with the form. Please check your inputs and try again.",
