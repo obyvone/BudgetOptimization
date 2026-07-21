@@ -10,43 +10,45 @@ interface WelcomeSectionProps {
 export default function WelcomeSection({ onStartAssessment }: WelcomeSectionProps) {
   const { t } = useLanguage();
   return (
-    <div className="text-center mb-8">
+    <div className="mb-8">
       <img 
         src={halifaxWaterfrontImage} 
         alt="Halifax waterfront with colorful historic houses and downtown skyline showcasing Nova Scotia living opportunities" 
-        className="w-full max-w-2xl mx-auto rounded-xl shadow-lg h-64 object-cover mb-6"
+        className="mb-8 h-64 w-full rounded-md border border-slate-200 object-cover sm:h-80"
       />
-      <p className="font-medium text-neutral-800 mb-3 text-[15px]">From here to there with a plan! Your decision-making companion for confident, sustainable, and affordable living.</p>
-      <h1 className="text-3xl sm:text-4xl font-bold text-neutral-800 mb-4">{t.welcomeTitle}</h1>
-      <p className="text-lg text-neutral-600 max-w-3xl mx-auto mb-4">
+      <div className="max-w-3xl">
+      <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-blue-700">Nova Scotia affordability planning</p>
+      <h1 className="mb-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{t.welcomeTitle}</h1>
+      <p className="mb-8 text-lg leading-8 text-slate-600">
         {t.welcomeDescription}
       </p>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-8">
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-neutral-200">
-          <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 mx-auto">
-            <Calculator className="text-primary h-6 w-6" />
+      </div>
+      <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="rounded-md border border-slate-200 bg-white p-6">
+          <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-md bg-slate-100">
+            <Calculator className="h-5 w-5 text-slate-700" aria-hidden="true" />
           </div>
           <h2 className="font-semibold text-neutral-800 mb-2">{t.costEstimation}</h2>
           <p className="text-neutral-600 text-sm">{t.costEstimationDesc}</p>
         </div>
         
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-neutral-200">
-          <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4 mx-auto">
-            <MapPin className="text-secondary h-6 w-6" />
+        <div className="rounded-md border border-slate-200 bg-white p-6">
+          <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-md bg-slate-100">
+            <MapPin className="h-5 w-5 text-slate-700" aria-hidden="true" />
           </div>
           <h2 className="font-semibold text-neutral-800 mb-2">{t.areaAnalysis}</h2>
           <p className="text-neutral-600 text-sm">{t.areaAnalysisDesc}</p>
         </div>
         
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-neutral-200">
-          <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4 mx-auto">
-            <Lightbulb className="text-accent h-6 w-6" />
+        <div className="rounded-md border border-slate-200 bg-white p-6">
+          <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-md bg-slate-100">
+            <Lightbulb className="h-5 w-5 text-slate-700" aria-hidden="true" />
           </div>
           <h2 className="font-semibold text-neutral-800 mb-2">{t.budgetPlanning}</h2>
           <p className="text-neutral-600 text-sm">{t.budgetPlanningDesc}</p>
         </div>
       </div>
-      <Button onClick={onStartAssessment} size="lg" className="min-h-11 bg-primary hover:bg-primary/90">
+      <Button onClick={onStartAssessment} size="lg" className="min-h-11 bg-slate-900 hover:bg-slate-800">
         {t.startAssessment}
         <ArrowRight className="ml-2 h-4 w-4" />
       </Button>

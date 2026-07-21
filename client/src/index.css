@@ -3,26 +3,26 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(0, 0%, 100%);
-  --foreground: hsl(20, 14.3%, 4.1%);
-  --muted: hsl(60, 4.8%, 95.9%);
-  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --background: hsl(210, 20%, 98%);
+  --foreground: hsl(213, 42%, 16%);
+  --muted: hsl(210, 20%, 96%);
+  --muted-foreground: hsl(215, 16%, 42%);
   --popover: hsl(0, 0%, 100%);
   --popover-foreground: hsl(20, 14.3%, 4.1%);
   --card: hsl(0, 0%, 100%);
   --card-foreground: hsl(20, 14.3%, 4.1%);
-  --border: hsl(20, 5.9%, 90%);
-  --input: hsl(20, 5.9%, 90%);
-  --primary: hsl(214, 84%, 56%);
+  --border: hsl(214, 20%, 88%);
+  --input: hsl(214, 20%, 82%);
+  --primary: hsl(213, 55%, 20%);
   --primary-foreground: hsl(210, 40%, 98%);
-  --secondary: hsl(142, 71%, 45%);
+  --secondary: hsl(215, 72%, 48%);
   --secondary-foreground: hsl(210, 40%, 98%);
-  --accent: hsl(38, 92%, 50%);
-  --accent-foreground: hsl(26, 83%, 14%);
+  --accent: hsl(215, 72%, 48%);
+  --accent-foreground: hsl(210, 40%, 98%);
   --destructive: hsl(0, 84.2%, 60.2%);
   --destructive-foreground: hsl(60, 9.1%, 97.8%);
-  --ring: hsl(20, 14.3%, 4.1%);
-  --radius: 0.5rem;
+  --ring: hsl(215, 72%, 42%);
+  --radius: 0.375rem;
   --chart-1: hsl(214, 84%, 56%);
   --chart-2: hsl(142, 71%, 45%);
   --chart-3: hsl(38, 92%, 50%);
@@ -59,11 +59,11 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
-    background-color: hsl(248, 25%, 97%);
+    background-color: hsl(210, 20%, 98%);
   }
 
   :focus-visible {
-    outline: 3px solid hsl(214, 84%, 40%);
+    outline: 3px solid hsl(215, 72%, 42%);
     outline-offset: 3px;
   }
 }
@@ -101,7 +101,7 @@ body,
 }
 
 .selection-button.selected {
-  @apply border-primary bg-primary bg-opacity-10;
+  @apply border-secondary bg-blue-50;
 }
 
 .step-indicator {

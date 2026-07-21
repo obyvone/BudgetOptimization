@@ -36,18 +36,18 @@ export default function HomePage() {
   };
 
   return (
-    <div className="bg-neutral-50 min-h-screen">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       {/* Header */}
-      <header className="bg-white shadow-sm border-b border-neutral-200">
+      <header className="border-b border-slate-200 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 flex items-center justify-center">
-                <Home className="text-primary h-8 w-8" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-md bg-slate-900">
+                <Home className="h-5 w-5 text-white" aria-hidden="true" />
               </div>
               <div>
-                <div className="text-xl font-bold text-neutral-800">NIntel</div>
-                <p className="text-sm text-neutral-600">{t.appSubtitle}</p>
+                <div className="text-lg font-semibold tracking-tight text-slate-900">NIntel</div>
+                <p className="hidden text-xs text-slate-500 sm:block">{t.appSubtitle}</p>
               </div>
             </div>
             <div className="flex items-center">
@@ -56,7 +56,7 @@ export default function HomePage() {
           </div>
         </div>
       </header>
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
         {currentView === "welcome" && (
           <WelcomeSection onStartAssessment={handleStartAssessment} />
         )}
@@ -85,24 +85,10 @@ export default function HomePage() {
         )}
       </main>
       {/* Footer */}
-      <footer className="bg-neutral-800 text-white mt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div>
-            <div>
-              <div className="flex items-center space-x-3 mb-4">
-                <div className="w-8 h-8 flex items-center justify-center">
-                  <Home className="text-primary h-6 w-6" />
-                </div>
-                <span className="text-lg font-bold text-white">NIntel</span>
-              </div>
-              <p className="text-neutral-300 text-sm">Empowering newcomers to make informed decisions about where to live.</p>
-            </div>
-            
-          </div>
-          
-          <div className="border-t border-neutral-700 mt-8 pt-8 text-center text-sm text-neutral-400">
-            <p>© {new Date().getFullYear()} NIntel — Neighbourhood Intelligence.</p>
-          </div>
+      <footer className="mt-16 border-t border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <span className="font-semibold text-slate-700">NIntel</span>
+          <p>© {new Date().getFullYear()} NIntel — Neighbourhood Intelligence.</p>
         </div>
       </footer>
     </div>

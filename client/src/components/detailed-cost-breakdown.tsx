@@ -102,15 +102,15 @@ export default function DetailedCostBreakdown({ results, formatCurrency, communi
       if (proximity === "Schools & childcare") {
         details.push(`🏫 ${proximity}: Elementary and secondary schools within ${walkTime}`);
       } else if (proximity === "Grocery & everyday shopping") {
-        details.push(`🛒 ${proximity}: Major grocery chains within ${walkTime}`);
+        details.push(`${proximity}: Major grocery chains within ${walkTime}`);
       } else if (proximity === "Restaurants / cafés") {
         details.push(`🍴 ${proximity}: Multiple dining options within ${walkTime}`);
       } else if (proximity === "Parks & green space") {
         details.push(`🌳 ${proximity}: Community parks and recreation areas within ${walkTime}`);
       } else if (proximity === "Healthcare (clinics, hospitals)") {
-        details.push(`🏥 ${proximity}: Medical facilities within ${walkTime}`);
+        details.push(`${proximity}: Medical facilities within ${walkTime}`);
       } else if (proximity === "Transit hubs / major bus stops") {
-        details.push(`🚌 ${proximity}: Public transportation access within ${walkTime}`);
+        details.push(`${proximity}: Public transportation access within ${walkTime}`);
       }
     });
 
@@ -132,30 +132,30 @@ export default function DetailedCostBreakdown({ results, formatCurrency, communi
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Housing Cost Ranges */}
-        <div className="bg-blue-50 p-4 rounded-lg">
-          <h4 className="font-semibold text-blue-800 mb-3 flex items-center gap-2">
+        <div className="rounded-md border border-slate-200 bg-white p-4">
+          <h4 className="mb-3 flex items-center gap-2 font-semibold text-slate-800">
             <Home className="h-4 w-4" />
             Housing Cost Ranges (Monthly Rent)
           </h4>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
             <div className="bg-white p-3 rounded border">
               <p className="font-medium">Studio</p>
-              <p className="text-blue-600">{formatCurrency(housingRanges.studio.min)} - {formatCurrency(housingRanges.studio.max)}</p>
+              <p className="tabular-nums text-slate-900">{formatCurrency(housingRanges.studio.min)} - {formatCurrency(housingRanges.studio.max)}</p>
             </div>
             <div className="bg-white p-3 rounded border">
               <p className="font-medium">1 Bedroom</p>
-              <p className="text-blue-600">{formatCurrency(housingRanges.oneBed.min)} - {formatCurrency(housingRanges.oneBed.max)}</p>
+              <p className="tabular-nums text-slate-900">{formatCurrency(housingRanges.oneBed.min)} - {formatCurrency(housingRanges.oneBed.max)}</p>
             </div>
             <div className="bg-white p-3 rounded border">
               <p className="font-medium">2 Bedroom</p>
-              <p className="text-blue-600">{formatCurrency(housingRanges.twoBed.min)} - {formatCurrency(housingRanges.twoBed.max)}</p>
+              <p className="tabular-nums text-slate-900">{formatCurrency(housingRanges.twoBed.min)} - {formatCurrency(housingRanges.twoBed.max)}</p>
             </div>
             <div className="bg-white p-3 rounded border">
               <p className="font-medium">3 Bedroom</p>
-              <p className="text-blue-600">{formatCurrency(housingRanges.threeBed.min)} - {formatCurrency(housingRanges.threeBed.max)}</p>
+              <p className="tabular-nums text-slate-900">{formatCurrency(housingRanges.threeBed.min)} - {formatCurrency(housingRanges.threeBed.max)}</p>
             </div>
           </div>
-          <p className="text-xs text-blue-600 mt-2">
+          <p className="mt-2 text-xs text-slate-600">
             Additional costs: Transportation {formatCurrency(community.transportCost)}, 
             Groceries {formatCurrency(community.groceryCost)}, 
             Utilities {formatCurrency(community.utilityCost)} = 
@@ -164,31 +164,31 @@ export default function DetailedCostBreakdown({ results, formatCurrency, communi
         </div>
 
         {/* Transportation Details */}
-        <div className="bg-green-50 p-4 rounded-lg">
-          <h4 className="font-semibold text-green-800 mb-3 flex items-center gap-2">
+        <div className="rounded-md border border-slate-200 bg-white p-4">
+          <h4 className="mb-3 flex items-center gap-2 font-semibold text-slate-800">
             <Car className="h-4 w-4" />
             Transportation: {transportInfo.type}
           </h4>
-          <ul className="text-sm text-green-700 space-y-1">
+          <ul className="space-y-1 text-sm text-slate-700">
             {transportInfo.details.map((detail, index) => (
               <li key={index}>• {detail}</li>
             ))}
           </ul>
           {transportInfo.carRequired && (
-            <p className="text-xs text-green-600 mt-2 font-medium">
-              ⚠️ Personal vehicle strongly recommended for this area
+            <p className="mt-2 text-xs font-medium text-amber-800">
+              Personal vehicle strongly recommended for this area
             </p>
           )}
         </div>
 
         {/* School Information */}
         {schoolInfo && (
-          <div className="bg-purple-50 p-4 rounded-lg">
-            <h4 className="font-semibold text-purple-800 mb-3 flex items-center gap-2">
+          <div className="rounded-md border border-slate-200 bg-white p-4">
+            <h4 className="mb-3 flex items-center gap-2 font-semibold text-slate-800">
               <School className="h-4 w-4" />
               Schools & Education (Rating: {schoolInfo.rating})
             </h4>
-            <div className="text-sm text-purple-700 space-y-1">
+            <div className="space-y-1 text-sm text-slate-700">
               <p>• Elementary: {schoolInfo.elementary}</p>
               <p>• High School: {schoolInfo.secondary}</p>
               <p>• School rating based on safety and community factors</p>
@@ -198,12 +198,12 @@ export default function DetailedCostBreakdown({ results, formatCurrency, communi
 
         {/* Proximity & Amenities */}
         {proximityDetails.length > 0 && (
-          <div className="bg-orange-50 p-4 rounded-lg">
-            <h4 className="font-semibold text-orange-800 mb-3 flex items-center gap-2">
+          <div className="rounded-md border border-slate-200 bg-white p-4">
+            <h4 className="mb-3 flex items-center gap-2 font-semibold text-slate-800">
               <MapPin className="h-4 w-4" />
               Your Requested Proximities
             </h4>
-            <div className="text-sm text-orange-700 space-y-1">
+            <div className="space-y-1 text-sm text-slate-700">
               {proximityDetails.map((detail, index) => (
                 <p key={index}>{detail}</p>
               ))}

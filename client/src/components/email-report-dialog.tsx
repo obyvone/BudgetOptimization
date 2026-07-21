@@ -104,13 +104,13 @@ export default function EmailReportDialog({ isOpen, onClose, results }: EmailRep
         </DialogHeader>
 
         <div className="space-y-4">
-          <Card className="border-blue-200 bg-blue-50">
+          <Card className="border-slate-200 bg-slate-50 shadow-none">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 mb-2">
                   <Check className="h-4 w-4 text-blue-600" />
-                  <span className="font-semibold text-blue-800">Your report includes:</span>
+                  <span className="font-semibold text-slate-800">Your report includes</span>
                 </div>
-                <ul className="text-sm text-blue-700 space-y-1">
+                <ul className="space-y-1 text-sm text-slate-600">
                   <li>• Budget breakdown for {formatRegionName(results?.assessment?.destination)}</li>
                   <li>• Top neighbourhood recommendations</li>
                   <li>• Affordability warnings & tips</li>
