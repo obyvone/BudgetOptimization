@@ -1,12 +1,21 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import WelcomeSection from "@/components/welcome-section";
-import AssessmentFormOptimized from "@/components/assessment-form-optimized";
-import PreviewSectionLinear from "@/components/preview-section-linear";
-import ResultsSection from "@/components/results-section";
 import LanguageSelector from "@/components/language-selector";
 import { Home } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
 import type { RecommendationResult } from "@/lib/types";
+
+const AssessmentFormOptimized = lazy(() => import("@/components/assessment-form-optimized"));
+const PreviewSectionLinear = lazy(() => import("@/components/preview-section-linear"));
+const ResultsSection = lazy(() => import("@/components/results-section"));
+
+function ViewLoading() {
+  return (
+    <div className="rounded-md border border-slate-200 bg-white p-6 text-sm text-slate-600" role="status">
+      Loading...
+    </div>
+  );
+}
 
 export default function HomePage() {
   const { t } = useLanguage();
@@ -61,28 +70,30 @@ export default function HomePage() {
           <WelcomeSection onStartAssessment={handleStartAssessment} />
         )}
         
-        {currentView === "assessment" && (
-          <AssessmentFormOptimized 
-            onComplete={handleAssessmentComplete} 
-            initialData={results || undefined}
-          />
-        )}
-        
-        {currentView === "preview" && results && (
-          <PreviewSectionLinear 
-            results={results} 
-            onBackToAssessment={handleBackToAssessment}
-            onProceedToResults={handleProceedToResults}
-          />
-        )}
-        
-        {currentView === "results" && results && (
-          <ResultsSection 
-            results={results} 
-            onBackToAssessment={handleBackToAssessment}
-            onStartOver={handleStartOver}
-          />
-        )}
+        <Suspense fallback={<ViewLoading />}>
+          {currentView === "assessment" && (
+            <AssessmentFormOptimized
+              onComplete={handleAssessmentComplete}
+              initialData={results || undefined}
+            />
+          )}
+
+          {currentView === "preview" && results && (
+            <PreviewSectionLinear
+              results={results}
+              onBackToAssessment={handleBackToAssessment}
+              onProceedToResults={handleProceedToResults}
+            />
+          )}
+
+          {currentView === "results" && results && (
+            <ResultsSection
+              results={results}
+              onBackToAssessment={handleBackToAssessment}
+              onStartOver={handleStartOver}
+            />
+          )}
+        </Suspense>
       </main>
       {/* Footer */}
       <footer className="mt-16 border-t border-slate-200 bg-white">

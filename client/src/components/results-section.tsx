@@ -6,7 +6,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { ArrowLeft, Download, HandHeart, CreditCard, Users, DollarSign, TrendingUp } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/hooks/use-language";
-import jsPDF from "jspdf";
 import type { RecommendationResult } from "@/lib/types";
 import MarketInsights from "./market-insights";
 import EmailReportDialog from "./email-report-dialog";
@@ -207,8 +206,9 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
     };
   };
 
-  const handleExportResults = () => {
+  const handleExportResults = async () => {
     try {
+      const { default: jsPDF } = await import("jspdf");
       const doc = new jsPDF();
       const pageWidth = doc.internal.pageSize.width;
       const margin = 20;
