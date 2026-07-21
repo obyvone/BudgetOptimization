@@ -1,7 +1,8 @@
 import { Calculator, MapPin, Lightbulb, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/hooks/use-language";
-import halifaxWaterfrontImage from "@assets/IMG_0189_1752028523269.png";
+import halifaxWaterfrontImage from "@assets/IMG_0189_1752028523269-1024.webp";
+import halifaxWaterfrontImageMobile from "@assets/IMG_0189_1752028523269-640.webp";
 
 interface WelcomeSectionProps {
   onStartAssessment: () => void;
@@ -11,17 +12,24 @@ export default function WelcomeSection({ onStartAssessment }: WelcomeSectionProp
   const { t } = useLanguage();
   return (
     <div className="mb-8">
-      <img 
-        src={halifaxWaterfrontImage} 
-        alt="Halifax waterfront with colorful historic houses and downtown skyline showcasing Nova Scotia living opportunities" 
-        className="mb-8 h-64 w-full rounded-md border border-slate-200 object-cover sm:h-80"
-      />
+      <picture>
+        <source media="(max-width: 640px)" srcSet={halifaxWaterfrontImageMobile} />
+        <img
+          src={halifaxWaterfrontImage}
+          alt="Halifax waterfront with colorful historic houses and downtown skyline showcasing Nova Scotia living opportunities"
+          width="1024"
+          height="1536"
+          decoding="async"
+          fetchPriority="high"
+          className="mb-8 h-64 w-full rounded-md border border-slate-200 object-cover sm:h-80"
+        />
+      </picture>
       <div className="max-w-3xl">
-      <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-blue-700">Nova Scotia affordability planning</p>
-      <h1 className="mb-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{t.welcomeTitle}</h1>
-      <p className="mb-8 text-lg leading-8 text-slate-600">
-        {t.welcomeDescription}
-      </p>
+        <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-blue-700">Nova Scotia affordability planning</p>
+        <h1 className="mb-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{t.welcomeTitle}</h1>
+        <p className="mb-8 text-lg leading-8 text-slate-600">
+          {t.welcomeDescription}
+        </p>
       </div>
       <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className="rounded-md border border-slate-200 bg-white p-6">
