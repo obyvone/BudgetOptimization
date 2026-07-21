@@ -97,7 +97,9 @@ export default function PreviewSectionLinear({
               <div className="ml-8 space-y-3">
                 <div className="flex items-center justify-between py-2 border-b border-gray-100">
                   <span className="font-medium text-slate-600">Household size</span>
-                  <span className="text-right font-medium text-slate-900">{results.assessment.householdSize} people</span>
+                  <span className="text-right font-medium text-slate-900">
+                    {results.assessment.householdSize === "1" ? "1 person" : `${results.assessment.householdSize} people`}
+                  </span>
                 </div>
                 <div className="flex items-center justify-between py-2 border-b border-gray-100">
                   <span className="font-medium text-slate-600">Household type</span>

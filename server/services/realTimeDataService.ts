@@ -93,6 +93,10 @@ class RealTimeDataService {
     downPayment?: number
   ): Promise<BudgetAnalysis> {
     const locationData = await this.getLocationAnalysis(location);
+    const readableLocation = location
+      .split('-')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
     
     // Determine needed bedrooms based on household size
     const neededBedrooms = this.calculateNeededBedrooms(householdSize);
@@ -117,14 +121,14 @@ class RealTimeDataService {
     const canAffordMortgage = availableOptions.mortgage.length > 0;
     
     if (!canAffordRent && !canAffordMortgage) {
-      warnings.push(`Your budget of $${monthlyBudget.toLocaleString()} may be tight for housing options in ${location}`);
-      recommendations.push('Consider looking at smaller units or neighborhoods with lower housing costs');
+      warnings.push(`Available regional housing information was insufficient to confirm options in ${readableLocation}. Compare the community estimates below and independently confirm current listings.`);
+      recommendations.push('Consider looking at smaller units or neighbourhoods with lower housing costs');
     } else if (canAffordRent || canAffordMortgage) {
       // If we have affordable options, provide positive feedback
       if (housingIntent === 'rent' && canAffordRent) {
-        recommendations.push(`Good news! Your budget of $${monthlyBudget.toLocaleString()} can accommodate rental options in ${location}`);
+        recommendations.push(`Good news! Your budget of $${monthlyBudget.toLocaleString()} can accommodate rental options in ${readableLocation}`);
       } else if (housingIntent === 'buy' && canAffordMortgage) {
-        recommendations.push(`Your budget of $${monthlyBudget.toLocaleString()} can support homeownership in ${location}`);
+        recommendations.push(`Your budget of $${monthlyBudget.toLocaleString()} can support homeownership in ${readableLocation}`);
       }
     }
     
@@ -175,7 +179,7 @@ class RealTimeDataService {
       }
     } else {
       // No affordable bedroom options
-      warnings.push(`Your current budget may not cover housing costs in ${location}. Consider increasing your budget or looking at more affordable areas.`);
+      warnings.push(`Available regional information was insufficient to confirm bedroom options in ${readableLocation}. Independently confirm current listings for your household size.`);
     }
 
     return {
@@ -281,17 +285,17 @@ class RealTimeDataService {
     const advice: string[] = [];
     
     if (analysis.warnings.length > 0) {
-      advice.push('⚠️ Budget Concerns:');
-      analysis.warnings.forEach(warning => advice.push(`• ${warning}`));
+      advice.push('?? Budget Concerns:');
+      analysis.warnings.forEach(warning => advice.push(`? ${warning}`));
     }
     
     if (analysis.recommendations.length > 0) {
-      advice.push('💡 Recommendations:');
-      analysis.recommendations.forEach(rec => advice.push(`• ${rec}`));
+      advice.push('?? Recommendations:');
+      analysis.recommendations.forEach(rec => advice.push(`? ${rec}`));
     }
     
     if (analysis.remainingBudget > 0) {
-      advice.push(`💰 You'll have $${analysis.remainingBudget.toLocaleString()} remaining each month for savings and discretionary spending.`);
+      advice.push(`?? You'll have $${analysis.remainingBudget.toLocaleString()} remaining each month for savings and discretionary spending.`);
     }
     
     return advice;

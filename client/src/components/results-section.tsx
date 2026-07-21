@@ -268,13 +268,13 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
         yPosition += 6;
 
         // Cost breakdown
-        doc.text(`  • Rent: $${rec.rentCost.toLocaleString()}`, margin + 10, yPosition);
+        doc.text(`  ? Rent: $${rec.rentCost.toLocaleString()}`, margin + 10, yPosition);
         yPosition += 5;
-        doc.text(`  • Transport: $${rec.transportCost}`, margin + 10, yPosition);
+        doc.text(`  ? Transport: $${rec.transportCost}`, margin + 10, yPosition);
         yPosition += 5;
-        doc.text(`  • Groceries: $${rec.groceryCost}`, margin + 10, yPosition);
+        doc.text(`  ? Groceries: $${rec.groceryCost}`, margin + 10, yPosition);
         yPosition += 5;
-        doc.text(`  • Utilities: $${rec.utilityCost}`, margin + 10, yPosition);
+        doc.text(`  ? Utilities: $${rec.utilityCost}`, margin + 10, yPosition);
         yPosition += 8;
 
         // Description
@@ -393,11 +393,11 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
     <div>
       <div className="mb-6">
         {/* Navigation Buttons - Above heading */}
-        <div className="flex justify-end gap-3 mb-4">
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:justify-end">
           <Button 
             variant="outline" 
             onClick={onBackToAssessment}
-            className="text-blue-600 border-blue-600 hover:bg-blue-50"
+            className="w-full border-blue-600 text-blue-600 hover:bg-blue-50 sm:w-auto"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Edit Assessment
@@ -406,7 +406,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
             <Button 
               variant="outline" 
               onClick={onStartOver}
-              className="text-blue-600 border-blue-600 hover:bg-blue-50"
+              className="w-full border-blue-600 text-blue-600 hover:bg-blue-50 sm:w-auto"
             >
               Start Fresh Assessment
             </Button>
@@ -489,7 +489,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                     <h2 className="mb-2 font-semibold text-yellow-900">Budget reality check</h2>
                     <ul className="text-sm text-yellow-700 space-y-1">
                       {results.marketInsights.warnings.map((warning: string, index: number) => (
-                        <li key={index}>• {warning}</li>
+                        <li key={index}>? {warning}</li>
                       ))}
                     </ul>
                   </div>
@@ -501,7 +501,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                     <h2 className="mb-2 font-semibold text-slate-900">Recommendations</h2>
                     <ul className="space-y-1 text-sm text-slate-700">
                       {results.marketInsights.recommendations.map((rec: string, index: number) => (
-                        <li key={index}>• {rec}</li>
+                        <li key={index}>? {rec}</li>
                       ))}
                     </ul>
                   </div>
