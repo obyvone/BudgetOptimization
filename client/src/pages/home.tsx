@@ -4,7 +4,7 @@ import AssessmentFormOptimized from "@/components/assessment-form-optimized";
 import PreviewSectionLinear from "@/components/preview-section-linear";
 import ResultsSection from "@/components/results-section";
 import LanguageSelector from "@/components/language-selector";
-import { HelpCircle, Home, Bot, Heart } from "lucide-react";
+import { Home } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
 import type { RecommendationResult } from "@/lib/types";
 
@@ -30,11 +30,6 @@ export default function HomePage() {
     setCurrentView("results");
   };
 
-  const handleUpgradeToPremium = () => {
-    // Bypass payment for testing/proof of concept - show detailed results directly
-    setCurrentView("results");
-  };
-
   const handleStartOver = () => {
     setResults(null);
     setCurrentView("welcome");
@@ -51,15 +46,12 @@ export default function HomePage() {
                 <Home className="text-primary h-8 w-8" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-neutral-800">NIntel</h1>
+                <div className="text-xl font-bold text-neutral-800">NIntel</div>
                 <p className="text-sm text-neutral-600">{t.appSubtitle}</p>
               </div>
             </div>
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center">
               <LanguageSelector />
-              <button className="text-neutral-600 hover:text-primary transition-colors" title="Help & Support">
-                <HelpCircle className="h-5 w-5" />
-              </button>
             </div>
           </div>
         </div>
@@ -95,7 +87,7 @@ export default function HomePage() {
       {/* Footer */}
       <footer className="bg-neutral-800 text-white mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
             <div>
               <div className="flex items-center space-x-3 mb-4">
                 <div className="w-8 h-8 flex items-center justify-center">
@@ -106,27 +98,10 @@ export default function HomePage() {
               <p className="text-neutral-300 text-sm">Empowering newcomers to make informed decisions about where to live.</p>
             </div>
             
-            <div>
-              <h4 className="font-semibold mb-3">Resources</h4>
-              <ul className="space-y-2 text-sm text-neutral-300">
-                <li><a href="#" className="hover:text-white transition-colors">Cost of Living Guide</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Housing Search Tips</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Transportation Guide</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Financial Planning</a></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="font-semibold mb-3">Support</h4>
-              <ul className="space-y-2 text-sm text-neutral-300">
-                <li><a href="#" className="hover:text-white transition-colors">Help Center</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Contact Us</a></li>
-              </ul>
-            </div>
           </div>
           
           <div className="border-t border-neutral-700 mt-8 pt-8 text-center text-sm text-neutral-400">
-            <p>© 2024 NIntel - Neighbourhood Intelligence. Made with ❤️ for newcomers everywhere.</p>
+            <p>© {new Date().getFullYear()} NIntel — Neighbourhood Intelligence.</p>
           </div>
         </div>
       </footer>

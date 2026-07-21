@@ -163,7 +163,7 @@ export const translations: Record<string, Translation> = {
     startAssessment: "Get My Analysis",
     
     costEstimation: "Personalized Cost Breakdown",
-    costEstimationDesc: "Get clear, customized estimates for housing and feeding costs tailored to your unique lifestyle",
+    costEstimationDesc: "Get clear, customized estimates for housing and grocery costs tailored to your lifestyle",
     areaAnalysis: "Smart Community Matching",
     areaAnalysisDesc: "Find communities that fit your life, not just your dreams, with smart recommendations",
     budgetPlanning: "Affordability Planning Estimates",
@@ -245,7 +245,7 @@ export const translations: Record<string, Translation> = {
     
     wellWithinBudget: "Well within budget",
     
-    compareNeighborhoods: "Compare Neighborhoods",
+    compareNeighborhoods: "Compare Neighbourhoods",
     selectedForComparison: "Selected for comparison",
     
     ontario: "Ontario",
