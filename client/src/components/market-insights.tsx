@@ -11,13 +11,13 @@ export default function MarketInsights({ results, formatCurrency }: MarketInsigh
   if (!results.marketInsights) return null;
 
   return (
-    <Card className="mb-6 bg-gradient-to-r from-green-50 to-emerald-50 border-green-200">
+    <Card className="mb-6 border-slate-200 bg-white shadow-sm">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-green-800">
+        <CardTitle className="flex items-center gap-2 text-slate-900">
           <TrendingUp className="h-5 w-5" />
           Available Market Information
         </CardTitle>
-        <p className="text-sm text-green-600 mt-2">Planning information may include fallback estimates and should be independently confirmed.</p>
+        <p className="mt-2 text-sm text-slate-600">Planning information may include fallback estimates and should be independently confirmed.</p>
       </CardHeader>
       <CardContent>
       </CardContent>

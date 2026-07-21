@@ -53,14 +53,14 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
   const getTransportCostByMethod = (method: string, baseTransportCost: number) => {
     // Cost multipliers and base estimates for different transport methods
     const costEstimates: Record<string, { multiplier: number; label: string; icon: string }> = {
-      "public-transit": { multiplier: 0.7, label: "Public Transit", icon: "🚌" },
-      "car": { multiplier: 1.5, label: "Personal Vehicle", icon: "🚗" },
-      "walking": { multiplier: 0.1, label: "Walking", icon: "🚶" },
-      "cycling": { multiplier: 0.2, label: "Cycling", icon: "🚴" },
-      "combination": { multiplier: 1.0, label: "Combination", icon: "🔄" }
+      "public-transit": { multiplier: 0.7, label: "Public Transit", icon: "" },
+      "car": { multiplier: 1.5, label: "Personal Vehicle", icon: "" },
+      "walking": { multiplier: 0.1, label: "Walking", icon: "" },
+      "cycling": { multiplier: 0.2, label: "Cycling", icon: "" },
+      "combination": { multiplier: 1.0, label: "Combination", icon: "" }
     };
     
-    const estimate = costEstimates[method] || { multiplier: 1.0, label: method, icon: "🚗" };
+    const estimate = costEstimates[method] || { multiplier: 1.0, label: method, icon: "" };
     return {
       ...estimate,
       cost: Math.round(baseTransportCost * estimate.multiplier)
@@ -408,66 +408,65 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
               onClick={onStartOver}
               className="text-blue-600 border-blue-600 hover:bg-blue-50"
             >
-              🔄 Start Fresh Assessment
+              Start Fresh Assessment
             </Button>
           )}
         </div>
 
-        {/* Page Header - Centered */}
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-neutral-800">{t.resultsTitle}</h1>
-          <p className="text-base text-neutral-500 mt-2 italic">{t.resultsSubtitle}</p>
+        <div className="mb-8">
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-950">{t.resultsTitle}</h1>
+          <p className="mt-2 max-w-3xl text-base text-slate-600">{t.resultsSubtitle}</p>
         </div>
         
         {/* Smart Affordability Preview - Bold, larger, left-aligned */}
-        <div className="mb-6 p-4 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
-          <p className="text-blue-800 text-lg font-bold">
+        <div className="mb-6 rounded-md border border-slate-200 bg-white p-4">
+          <p className="text-base font-medium text-slate-700">
             Smart Affordability Preview: Showing top 3 communities that match your criteria. Get the complete analysis of up to 10 communities with our detailed email report!
           </p>
         </div>
 
         {/* Budget Breakdown & Cost Analysis */}
-        <Card className="mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+        <Card className="mb-6 border-slate-200 bg-white shadow-sm">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-blue-800">
+            <CardTitle className="flex items-center gap-2 text-slate-900">
               <DollarSign className="h-5 w-5" />
               Budget Breakdown & Cost Analysis
             </CardTitle>
-            <p className="text-sm text-blue-600 mt-2">
+            <p className="mt-2 text-sm text-slate-600">
               Planning estimates showing what your {formatCurrency(results.assessment.monthlyBudget)} budget may access using available Nova Scotia market information
             </p>
-            <p className="text-sm text-blue-700 mt-2">
+            <p className="mt-2 text-sm text-slate-600">
               These results are estimates, not financial advice. Independently confirm housing and living costs before making a decision. The estimated compatibility score combines budget fit, lifestyle preferences, and requested proximities.
             </p>
           </CardHeader>
           <CardContent>
             {/* Budget Status */}
-            <div className="mb-6 p-4 bg-white rounded-lg border">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-                <div className="p-3 bg-green-50 rounded-lg">
+            <div className="mb-6 rounded-md border border-slate-200 bg-white p-4">
+              <div className="grid grid-cols-1 gap-0 divide-y divide-slate-200 md:grid-cols-3 md:divide-x md:divide-y-0">
+                <div className="p-4">
                   <h2 className="font-semibold text-green-700">Communities You Can Afford</h2>
                   <p className="text-2xl font-bold text-green-600">{getCommunitiesInBudget().length}</p>
                   <p className="text-sm text-green-600">out of {results.recommendations.length} total</p>
                 </div>
-                <div className="p-3 bg-blue-50 rounded-lg">
-                  <h2 className="font-semibold text-blue-700">Most Affordable Option</h2>
-                  <p className="text-lg font-bold text-blue-600">
+                <div className="p-4 md:pl-6">
+                  <h2 className="font-semibold text-slate-700">Most Affordable Option</h2>
+                  <p className="text-lg font-semibold tabular-nums text-slate-950">
                     {getAffordableCommunities().length > 0 ? formatCurrency(
                       results.assessment.housingIntent === 'buy' 
                         ? calculateMonthlyBuyingCost(getAffordableCommunities()[0])
                         : calculateMonthlyRentingCost(getAffordableCommunities()[0])
                     ) : 'N/A'}
                   </p>
-                  <p className="text-sm text-blue-600">
+                  <p className="text-sm text-slate-600">
                     {getAffordableCommunities().length > 0 ? getAffordableCommunities()[0].name : 'No options'}
                   </p>
                 </div>
-                <div className="p-3 bg-purple-50 rounded-lg">
-                  <h2 className="font-semibold text-purple-700">Higher-Cost Communities</h2>
-                  <p className="text-lg font-bold text-purple-600">
+                <div className="p-4 md:pl-6">
+                  <h2 className="font-semibold text-slate-700">Higher-Cost Communities</h2>
+                  <p className="text-lg font-semibold tabular-nums text-slate-950">
                     {getPremiumCommunities().length > 0 ? formatCurrency(getPremiumRange().min) : 'N/A'}
                   </p>
-                  <p className="text-sm text-purple-600">
+                  <p className="text-sm text-slate-600">
                     {getPremiumCommunities().length > 0 ? 
                       (results.assessment.monthlyBudget >= getPremiumRange().min ? 
                         'These higher-cost locations fit your budget.' :
@@ -481,13 +480,13 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
             {/* Most Affordable Options */}
             {getCommunitiesInBudget().length > 0 && (
               <div className="mb-8">
-                <h2 className="font-semibold text-neutral-800 mb-4">✓ Your Most Affordable Options</h2>
+                <h2 className="mb-4 font-semibold text-slate-900">Your most affordable options</h2>
                 <p className="text-sm text-neutral-600 mb-4">Communities that fit comfortably within your ${results.assessment.monthlyBudget.toLocaleString()} budget:</p>
                 
                 {/* Budget Reality Check - moved here */}
                 {results.marketInsights?.warnings && results.marketInsights.warnings.length > 0 && (
                   <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
-                    <h2 className="font-semibold text-yellow-800 mb-2">⚠️ Budget Reality Check</h2>
+                    <h2 className="mb-2 font-semibold text-yellow-900">Budget reality check</h2>
                     <ul className="text-sm text-yellow-700 space-y-1">
                       {results.marketInsights.warnings.map((warning: string, index: number) => (
                         <li key={index}>• {warning}</li>
@@ -498,9 +497,9 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                 
                 {/* Smart Recommendations - moved here */}
                 {results.marketInsights?.recommendations && results.marketInsights.recommendations.length > 0 && (
-                  <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                    <h2 className="font-semibold text-blue-800 mb-2">💡 Smart Recommendations</h2>
-                    <ul className="text-sm text-blue-700 space-y-1">
+                  <div className="mb-4 rounded-md border border-slate-200 bg-slate-50 p-3">
+                    <h2 className="mb-2 font-semibold text-slate-900">Recommendations</h2>
+                    <ul className="space-y-1 text-sm text-slate-700">
                       {results.marketInsights.recommendations.map((rec: string, index: number) => (
                         <li key={index}>• {rec}</li>
                       ))}
@@ -510,26 +509,26 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
 
                 {/* Cost breakdown blocks - moved here */}
                 {results.marketInsights?.breakdown && (
-                  <div className="grid grid-cols-2 md:grid-cols-5 gap-3 text-center mb-6">
-                    <div className="p-3 bg-white rounded-lg border">
+                  <div className="mb-6 grid grid-cols-2 overflow-hidden rounded-md border border-slate-200 bg-white md:grid-cols-5">
+                    <div className="border-b border-r border-slate-200 p-3 md:border-b-0">
                       <p className="text-xs text-neutral-600">Housing</p>
                       <p className="font-bold text-lg">{formatCurrency(results.marketInsights.breakdown.housing)}</p>
                       <p className="text-xs text-blue-600">From rental sites</p>
                     </div>
-                    <div className="p-3 bg-white rounded-lg border">
+                    <div className="border-b border-slate-200 p-3 md:border-b-0 md:border-r">
                       <p className="text-xs text-neutral-600">Groceries</p>
                       <p className="font-bold text-lg">{formatCurrency(results.marketInsights.breakdown.groceries)}</p>
                       <p className="text-xs text-green-600">From store flyers</p>
                     </div>
-                    <div className="p-3 bg-white rounded-lg border">
+                    <div className="border-b border-r border-slate-200 p-3 md:border-b-0">
                       <p className="text-xs text-neutral-600">Transport</p>
                       <p className="font-bold text-lg">{formatCurrency(results.marketInsights.breakdown.transport)}</p>
                     </div>
-                    <div className="p-3 bg-white rounded-lg border">
+                    <div className="border-b border-slate-200 p-3 md:border-b-0 md:border-r">
                       <p className="text-xs text-neutral-600">Utilities</p>
                       <p className="font-bold text-lg">{formatCurrency(results.marketInsights.breakdown.utilities)}</p>
                     </div>
-                    <div className="p-3 bg-white rounded-lg border">
+                    <div className="p-3">
                       <p className="text-xs text-neutral-600">Buffer</p>
                       <p className="font-bold text-lg">{formatCurrency(results.marketInsights.breakdown.miscellaneous)}</p>
                     </div>
@@ -547,58 +546,58 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                     const miscBuffer = (housingCost + community.transportCost + community.groceryCost + community.utilityCost) * 0.15;
                     
                     return (
-                      <div key={index} className="bg-green-50 p-4 rounded-lg border border-green-200">
+                      <div key={index} className="rounded-md border border-slate-200 border-l-4 border-l-green-600 bg-white p-4">
                         <div className="flex items-center justify-between mb-3">
                           <h3 className="font-semibold text-neutral-700">{community.name}</h3>
-                          <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
+                          <span className="rounded bg-green-50 px-2 py-1 text-xs font-medium text-green-800">
                             {((results.assessment.monthlyBudget / totalCost - 1) * 100).toFixed(0)}% under budget
                           </span>
                         </div>
                         
                         <div className="space-y-2 text-sm mb-4">
                           <div className="flex justify-between">
-                            <span>🏠 {results.assessment.housingIntent === 'buy' ? 'Mortgage + Taxes + Insurance' : 'Rent'}:</span>
+                            <span>{results.assessment.housingIntent === 'buy' ? 'Mortgage, taxes and insurance' : 'Rent'}</span>
                             <span className="font-medium">{formatCurrency(housingCost)}</span>
                           </div>
                           
                           {/* Transportation Costs by Selected Methods */}
-                          <div className="border rounded-lg p-2 bg-purple-50">
-                            <p className="text-xs font-medium text-purple-800 mb-1">🚗 Transportation by Method:</p>
+                          <div className="rounded border border-slate-200 bg-slate-50 p-2">
+                            <p className="mb-1 text-xs font-medium text-slate-700">Transportation by method</p>
                             {getTransportMethods().length > 0 ? (
                               <div className="space-y-1">
                                 {getTransportMethods().map((method: string) => {
                                   const transportInfo = getTransportCostByMethod(method, community.transportCost);
                                   return (
                                     <div key={method} className="flex justify-between text-xs" data-testid={`transport-${method}-${community.id}`}>
-                                      <span className="text-purple-700">{transportInfo.icon} {transportInfo.label}:</span>
-                                      <span className="font-medium text-purple-900">{formatCurrency(transportInfo.cost)}/mo</span>
+                                      <span className="text-slate-600">{transportInfo.label}</span>
+                                      <span className="font-medium tabular-nums text-slate-900">{formatCurrency(transportInfo.cost)}/mo</span>
                                     </div>
                                   );
                                 })}
                               </div>
                             ) : (
                               <div className="flex justify-between text-xs">
-                                <span>🚗 Est. Transportation:</span>
+                                <span>Estimated transportation</span>
                                 <span className="font-medium">{formatCurrency(community.transportCost)}</span>
                               </div>
                             )}
                           </div>
 
                           <div className="flex justify-between">
-                            <span>🛒 Groceries:</span>
+                            <span>Groceries</span>
                             <span className="font-medium">{formatCurrency(community.groceryCost)}</span>
                           </div>
                           <div className="flex justify-between">
-                            <span>⚡ Utilities:</span>
+                            <span>Utilities</span>
                             <span className="font-medium">{formatCurrency(community.utilityCost)}</span>
                           </div>
                           <div className="flex justify-between border-t pt-2">
-                            <span>💡 Miscellaneous (15%):</span>
+                            <span>Miscellaneous (15%)</span>
                             <span className="font-medium">{formatCurrency(miscBuffer)}</span>
                           </div>
                           <div className="flex justify-between border-t pt-2 font-semibold">
-                            <span>💰 Total Monthly Cost:</span>
-                            <span className="text-green-600">{formatCurrency(totalCost)}</span>
+                            <span>Total monthly cost</span>
+                            <span className="tabular-nums text-green-700">{formatCurrency(totalCost)}</span>
                           </div>
                           <div className="flex justify-between text-xs">
                             <span>Remaining from your budget:</span>
@@ -642,7 +641,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           
                           {/* Transit Options */}
                           <div className="mb-3">
-                            <p className="text-xs font-medium text-neutral-700 mb-1">🚌 Transit Options:</p>
+                            <p className="mb-1 text-xs font-medium text-neutral-700">Transit options</p>
                             <div className="flex flex-wrap gap-1">
                               <span className={`text-xs px-2 py-1 rounded ${community.localBus === 'Yes' ? 'bg-green-100 text-green-800' : community.localBus === 'Partial' ? 'bg-yellow-100 text-yellow-800' : 'bg-neutral-100 text-neutral-500'}`} data-testid={`transit-localbus-${community.id}`}>
                                 Local Bus: {community.localBus || 'No'}
@@ -659,12 +658,12 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
 
                         {/* Available Services Section */}
                         <div className="bg-white rounded-lg p-3">
-                          <h4 className="font-medium text-sm mb-2">📍 Available Services</h4>
+                          <h4 className="mb-2 text-sm font-medium">Available services</h4>
                           
                           {/* Hospitals */}
                           {community.hospitals && community.hospitals.length > 0 && community.hospitals[0] !== 'None' && (
                             <div className="mb-2" data-testid={`services-hospitals-${community.id}`}>
-                              <p className="text-xs font-medium text-red-700">🏥 Hospitals:</p>
+                              <p className="text-xs font-medium text-slate-700">Hospitals</p>
                               <p className="text-xs text-neutral-600">{community.hospitals.join('; ')}</p>
                             </div>
                           )}
@@ -672,7 +671,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           {/* Walk-in Clinics */}
                           {community.walkInClinics && community.walkInClinics.length > 0 && community.walkInClinics[0] !== 'None' && (
                             <div className="mb-2" data-testid={`services-clinics-${community.id}`}>
-                              <p className="text-xs font-medium text-pink-700">🩺 Walk-in Clinics:</p>
+                              <p className="text-xs font-medium text-slate-700">Walk-in clinics</p>
                               <p className="text-xs text-neutral-600">{community.walkInClinics.join('; ')}</p>
                             </div>
                           )}
@@ -680,7 +679,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           {/* Grocery Stores */}
                           {community.groceryStores && community.groceryStores.length > 0 && (
                             <div className="mb-2" data-testid={`services-grocery-${community.id}`}>
-                              <p className="text-xs font-medium text-green-700">🛒 Grocery Stores:</p>
+                              <p className="text-xs font-medium text-slate-700">Grocery stores</p>
                               <p className="text-xs text-neutral-600">{community.groceryStores.join('; ')}</p>
                             </div>
                           )}
@@ -688,7 +687,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           {/* Restaurants */}
                           {community.restaurants && community.restaurants.length > 0 && (
                             <div className="mb-2" data-testid={`services-restaurants-${community.id}`}>
-                              <p className="text-xs font-medium text-orange-700">🍽️ Restaurants:</p>
+                              <p className="text-xs font-medium text-slate-700">Restaurants</p>
                               <p className="text-xs text-neutral-600">{community.restaurants.join('; ')}</p>
                             </div>
                           )}
@@ -696,7 +695,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           {/* Universities */}
                           {community.universities && community.universities.length > 0 && community.universities[0] !== 'None' && (
                             <div className="mb-2" data-testid={`services-universities-${community.id}`}>
-                              <p className="text-xs font-medium text-purple-700">🎓 Universities:</p>
+                              <p className="text-xs font-medium text-slate-700">Universities</p>
                               <p className="text-xs text-neutral-600">{community.universities.join('; ')}</p>
                             </div>
                           )}
@@ -704,7 +703,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           {/* English Schools */}
                           {community.englishSchools && community.englishSchools.length > 0 && community.englishSchools[0] !== 'None' && (
                             <div className="mb-2" data-testid={`services-english-schools-${community.id}`}>
-                              <p className="text-xs font-medium text-blue-700">📚 English Schools:</p>
+                              <p className="text-xs font-medium text-slate-700">English schools</p>
                               <p className="text-xs text-neutral-600">{community.englishSchools.join('; ')}</p>
                             </div>
                           )}
@@ -712,7 +711,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           {/* French Acadian Schools */}
                           {community.frenchAcadianSchools && community.frenchAcadianSchools.length > 0 && community.frenchAcadianSchools[0] !== 'None' && (
                             <div className="mb-2" data-testid={`services-french-acadian-${community.id}`}>
-                              <p className="text-xs font-medium text-indigo-700">🇫🇷 French-Acadian Schools:</p>
+                              <p className="text-xs font-medium text-slate-700">French-Acadian schools</p>
                               <p className="text-xs text-neutral-600">{community.frenchAcadianSchools.join('; ')}</p>
                             </div>
                           )}
@@ -720,7 +719,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           {/* French Immersion Schools */}
                           {community.frenchImmersionSchools && community.frenchImmersionSchools.length > 0 && community.frenchImmersionSchools[0] !== 'None' && (
                             <div className="mb-2" data-testid={`services-french-immersion-${community.id}`}>
-                              <p className="text-xs font-medium text-cyan-700">🌐 French-Immersion Schools:</p>
+                              <p className="text-xs font-medium text-slate-700">French-immersion schools</p>
                               <p className="text-xs text-neutral-600">{community.frenchImmersionSchools.join('; ')}</p>
                             </div>
                           )}
@@ -757,58 +756,58 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                     const overBudget = totalCost - results.assessment.monthlyBudget;
                     
                     return (
-                      <div key={index} className="bg-orange-50 p-4 rounded-lg border border-orange-200">
+                      <div key={index} className="rounded-md border border-slate-200 border-l-4 border-l-red-600 bg-white p-4">
                         <div className="flex items-center justify-between mb-3">
                           <h3 className="font-semibold text-neutral-700">{community.name}</h3>
-                          <span className="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded">
+                          <span className="rounded bg-red-50 px-2 py-1 text-xs font-medium text-red-800">
                             {formatCurrency(overBudget)} over budget
                           </span>
                         </div>
                         
                         <div className="space-y-2 text-sm mb-4">
                           <div className="flex justify-between">
-                            <span>🏠 {results.assessment.housingIntent === 'buy' ? 'Mortgage + Taxes + Insurance' : 'Rent'}:</span>
+                            <span>{results.assessment.housingIntent === 'buy' ? 'Mortgage, taxes and insurance' : 'Rent'}</span>
                             <span className="font-medium">{formatCurrency(housingCost)}</span>
                           </div>
                           
                           {/* Transportation Costs by Selected Methods */}
-                          <div className="border rounded-lg p-2 bg-purple-50">
-                            <p className="text-xs font-medium text-purple-800 mb-1">🚗 Transportation by Method:</p>
+                          <div className="rounded border border-slate-200 bg-slate-50 p-2">
+                            <p className="mb-1 text-xs font-medium text-slate-700">Transportation by method</p>
                             {getTransportMethods().length > 0 ? (
                               <div className="space-y-1">
                                 {getTransportMethods().map((method: string) => {
                                   const transportInfo = getTransportCostByMethod(method, community.transportCost);
                                   return (
                                     <div key={method} className="flex justify-between text-xs" data-testid={`transport-premium-${method}-${community.id}`}>
-                                      <span className="text-purple-700">{transportInfo.icon} {transportInfo.label}:</span>
-                                      <span className="font-medium text-purple-900">{formatCurrency(transportInfo.cost)}/mo</span>
+                                      <span className="text-slate-600">{transportInfo.label}</span>
+                                      <span className="font-medium tabular-nums text-slate-900">{formatCurrency(transportInfo.cost)}/mo</span>
                                     </div>
                                   );
                                 })}
                               </div>
                             ) : (
                               <div className="flex justify-between text-xs">
-                                <span>🚗 Est. Transportation:</span>
+                                <span>Estimated transportation</span>
                                 <span className="font-medium">{formatCurrency(community.transportCost)}</span>
                               </div>
                             )}
                           </div>
 
                           <div className="flex justify-between">
-                            <span>🛒 Groceries:</span>
+                            <span>Groceries</span>
                             <span className="font-medium">{formatCurrency(community.groceryCost)}</span>
                           </div>
                           <div className="flex justify-between">
-                            <span>⚡ Utilities:</span>
+                            <span>Utilities</span>
                             <span className="font-medium">{formatCurrency(community.utilityCost)}</span>
                           </div>
                           <div className="flex justify-between border-t pt-2">
-                            <span>💡 Miscellaneous (15%):</span>
+                            <span>Miscellaneous (15%)</span>
                             <span className="font-medium">{formatCurrency(miscBuffer)}</span>
                           </div>
                           <div className="flex justify-between border-t pt-2 font-semibold">
-                            <span>💰 Total Monthly Cost:</span>
-                            <span className="text-orange-600">{formatCurrency(totalCost)}</span>
+                            <span>Total monthly cost</span>
+                            <span className="tabular-nums text-red-700">{formatCurrency(totalCost)}</span>
                           </div>
                           <div className="flex justify-between text-xs">
                             <span>Additional income needed:</span>
@@ -852,7 +851,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           
                           {/* Transit Options */}
                           <div className="mb-3">
-                            <p className="text-xs font-medium text-neutral-700 mb-1">🚌 Transit Options:</p>
+                            <p className="mb-1 text-xs font-medium text-neutral-700">Transit options</p>
                             <div className="flex flex-wrap gap-1">
                               <span className={`text-xs px-2 py-1 rounded ${community.localBus === 'Yes' ? 'bg-green-100 text-green-800' : community.localBus === 'Partial' ? 'bg-yellow-100 text-yellow-800' : 'bg-neutral-100 text-neutral-500'}`} data-testid={`transit-localbus-${community.id}`}>
                                 Local Bus: {community.localBus || 'No'}
@@ -869,12 +868,12 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
 
                         {/* Available Services Section */}
                         <div className="bg-white rounded-lg p-3">
-                          <h4 className="font-medium text-sm mb-2">📍 Available Services</h4>
+                          <h4 className="mb-2 text-sm font-medium">Available services</h4>
                           
                           {/* Hospitals */}
                           {community.hospitals && community.hospitals.length > 0 && community.hospitals[0] !== 'None' && (
                             <div className="mb-2" data-testid={`services-hospitals-${community.id}`}>
-                              <p className="text-xs font-medium text-red-700">🏥 Hospitals:</p>
+                              <p className="text-xs font-medium text-slate-700">Hospitals</p>
                               <p className="text-xs text-neutral-600">{community.hospitals.join('; ')}</p>
                             </div>
                           )}
@@ -882,7 +881,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           {/* Walk-in Clinics */}
                           {community.walkInClinics && community.walkInClinics.length > 0 && community.walkInClinics[0] !== 'None' && (
                             <div className="mb-2" data-testid={`services-clinics-${community.id}`}>
-                              <p className="text-xs font-medium text-pink-700">🩺 Walk-in Clinics:</p>
+                              <p className="text-xs font-medium text-slate-700">Walk-in clinics</p>
                               <p className="text-xs text-neutral-600">{community.walkInClinics.join('; ')}</p>
                             </div>
                           )}
@@ -890,7 +889,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           {/* Grocery Stores */}
                           {community.groceryStores && community.groceryStores.length > 0 && (
                             <div className="mb-2" data-testid={`services-grocery-${community.id}`}>
-                              <p className="text-xs font-medium text-green-700">🛒 Grocery Stores:</p>
+                              <p className="text-xs font-medium text-slate-700">Grocery stores</p>
                               <p className="text-xs text-neutral-600">{community.groceryStores.join('; ')}</p>
                             </div>
                           )}
@@ -898,7 +897,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           {/* Restaurants */}
                           {community.restaurants && community.restaurants.length > 0 && (
                             <div className="mb-2" data-testid={`services-restaurants-${community.id}`}>
-                              <p className="text-xs font-medium text-orange-700">🍽️ Restaurants:</p>
+                              <p className="text-xs font-medium text-slate-700">Restaurants</p>
                               <p className="text-xs text-neutral-600">{community.restaurants.join('; ')}</p>
                             </div>
                           )}
@@ -906,7 +905,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           {/* Universities */}
                           {community.universities && community.universities.length > 0 && community.universities[0] !== 'None' && (
                             <div className="mb-2" data-testid={`services-universities-${community.id}`}>
-                              <p className="text-xs font-medium text-purple-700">🎓 Universities:</p>
+                              <p className="text-xs font-medium text-slate-700">Universities</p>
                               <p className="text-xs text-neutral-600">{community.universities.join('; ')}</p>
                             </div>
                           )}
@@ -914,7 +913,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           {/* English Schools */}
                           {community.englishSchools && community.englishSchools.length > 0 && community.englishSchools[0] !== 'None' && (
                             <div className="mb-2" data-testid={`services-english-schools-${community.id}`}>
-                              <p className="text-xs font-medium text-blue-700">📚 English Schools:</p>
+                              <p className="text-xs font-medium text-slate-700">English schools</p>
                               <p className="text-xs text-neutral-600">{community.englishSchools.join('; ')}</p>
                             </div>
                           )}
@@ -922,7 +921,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           {/* French Acadian Schools */}
                           {community.frenchAcadianSchools && community.frenchAcadianSchools.length > 0 && community.frenchAcadianSchools[0] !== 'None' && (
                             <div className="mb-2" data-testid={`services-french-acadian-${community.id}`}>
-                              <p className="text-xs font-medium text-indigo-700">🇫🇷 French-Acadian Schools:</p>
+                              <p className="text-xs font-medium text-slate-700">French-Acadian schools</p>
                               <p className="text-xs text-neutral-600">{community.frenchAcadianSchools.join('; ')}</p>
                             </div>
                           )}
@@ -930,7 +929,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                           {/* French Immersion Schools */}
                           {community.frenchImmersionSchools && community.frenchImmersionSchools.length > 0 && community.frenchImmersionSchools[0] !== 'None' && (
                             <div className="mb-2" data-testid={`services-french-immersion-${community.id}`}>
-                              <p className="text-xs font-medium text-cyan-700">🌐 French-Immersion Schools:</p>
+                              <p className="text-xs font-medium text-slate-700">French-immersion schools</p>
                               <p className="text-xs text-neutral-600">{community.frenchImmersionSchools.join('; ')}</p>
                             </div>
                           )}
@@ -944,7 +943,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
 
             {/* Hidden Costs Warning */}
             <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-              <h2 className="font-semibold text-yellow-800 mb-2">💡 Additional Costs to Consider</h2>
+              <h2 className="mb-2 font-semibold text-yellow-900">Additional costs to consider</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-yellow-700">
                 <div>
                   <strong>Moving & Setup:</strong>
@@ -966,7 +965,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
             </div>
 
             {/* Export Buttons - Matching styles */}
-            <div className="flex justify-center gap-4 mt-8 pt-6 border-t border-blue-200">
+            <div className="mt-8 flex flex-col gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:justify-end">
               <Button 
                 onClick={handleExportResults} 
                 variant="outline"
@@ -980,7 +979,7 @@ export default function ResultsSection({ results, onBackToAssessment, onStartOve
                 variant="outline" 
                 className="text-blue-600 border-blue-600 hover:bg-blue-50"
               >
-                📧 Email Detailed Report
+                Email Detailed Report
               </Button>
             </div>
           </CardContent>

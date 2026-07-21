@@ -167,14 +167,14 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
   ];
 
   return (
-    <div className="min-h-screen min-w-0 bg-gradient-to-br from-blue-50 to-indigo-100 p-0 sm:p-4">
+    <div className="min-h-screen min-w-0 bg-slate-50 p-0 sm:p-4">
       <div className="max-w-6xl min-w-0 mx-auto">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Assessment</h1>
-          <p className="text-lg text-gray-600">Tell us about your needs and budget to get personalized Nova Scotia recommendations</p>
-          <div className="mt-4 flex justify-center">
-            <div className="bg-white px-4 py-2 rounded-full shadow-sm border">
-              <span className="text-sm text-gray-600">🕒 Takes 3-5 minutes • Get instant results</span>
+        <div className="mb-8">
+          <h1 className="mb-2 text-3xl font-semibold tracking-tight text-slate-950">Assessment</h1>
+          <p className="text-base text-slate-600">Tell us about your needs and budget to get personalized Nova Scotia recommendations</p>
+          <div className="mt-4 flex">
+            <div className="rounded-md border border-slate-200 bg-white px-3 py-2">
+              <span className="text-sm text-slate-600">Takes 3–5 minutes · Results available immediately</span>
             </div>
           </div>
         </div>
@@ -198,29 +198,29 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-3">
-                  <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border-l-4 border-green-500">
-                    <DollarSign className="h-5 w-5 text-green-600" />
+                  <div className="flex items-center gap-3 rounded-md border border-slate-200 bg-slate-50 p-3">
+                    <DollarSign className="h-5 w-5 text-slate-600" aria-hidden="true" />
                     <div>
                       <div className="font-medium text-sm">Budget & Housing</div>
                       <div className="text-xs text-gray-500">Financial foundation</div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border-l-4 border-blue-500">
-                    <MapPin className="h-5 w-5 text-blue-600" />
+                  <div className="flex items-center gap-3 rounded-md border border-slate-200 bg-slate-50 p-3">
+                    <MapPin className="h-5 w-5 text-slate-600" aria-hidden="true" />
                     <div>
                       <div className="font-medium text-sm">Location & Household</div>
                       <div className="text-xs text-gray-500">Where & with whom</div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border-l-4 border-purple-500">
-                    <Car className="h-5 w-5 text-purple-600" />
+                  <div className="flex items-center gap-3 rounded-md border border-slate-200 bg-slate-50 p-3">
+                    <Car className="h-5 w-5 text-slate-600" aria-hidden="true" />
                     <div>
                       <div className="font-medium text-sm">Transportation</div>
                       <div className="text-xs text-gray-500">How you'll get around</div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 p-3 bg-pink-50 rounded-lg border-l-4 border-pink-500">
-                    <Heart className="h-5 w-5 text-pink-600" />
+                  <div className="flex items-center gap-3 rounded-md border border-slate-200 bg-slate-50 p-3">
+                    <Heart className="h-5 w-5 text-slate-600" aria-hidden="true" />
                     <div>
                       <div className="font-medium text-sm">Lifestyle</div>
                       <div className="text-xs text-gray-500">Your preferences</div>
@@ -228,7 +228,7 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
                   </div>
                 </div>
                 
-                <div className="mt-6 p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border">
+                <div className="mt-6 rounded-md border border-slate-200 bg-white p-4">
                   <h2 className="font-semibold text-gray-800 mb-2">What You'll Get:</h2>
                   <ul className="text-sm text-gray-600 space-y-1">
                     <li>• Personalized community recommendations</li>
@@ -243,8 +243,8 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
 
           {/* Main Form */}
           <div className="min-w-0 lg:col-span-3">
-            <Card className="shadow-lg">
-              <CardHeader className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+            <Card className="border-slate-200 shadow-sm">
+              <CardHeader className="border-b border-slate-200 bg-slate-900 text-white">
                 <CardTitle className="text-xl">Complete Assessment</CardTitle>
                 <p className="text-blue-100">All fields help us provide accurate recommendations</p>
               </CardHeader>
@@ -254,9 +254,9 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
                   
                   {/* Section 1: Budget & Housing */}
                   <section className="space-y-6">
-                    <div className="border-l-4 border-green-500 pl-4">
+                    <div className="border-b border-slate-200 pb-4">
                       <div className="flex items-center gap-3 mb-4">
-                        <DollarSign className="h-6 w-6 text-green-600" />
+                        <DollarSign className="h-6 w-6 text-slate-700" aria-hidden="true" />
                         <h2 className="text-xl font-bold text-gray-800">Budget & Housing Intent</h2>
                       </div>
                       <p className="text-gray-600 mb-6">Start with your financial foundation and housing goals</p>
@@ -282,9 +282,9 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
                             data-testid="input-monthly-budget"
                           />
                           {fieldErrors.monthlyBudget && <p id="monthlyBudget-error" className="mt-1 text-sm font-medium text-red-700">{fieldErrors.monthlyBudget}</p>}
-                          <div className="mt-2 p-3 bg-blue-50 rounded-lg border border-blue-200">
-                            <p className="text-xs text-blue-700 font-medium mb-1">✓ Your budget covers everything:</p>
-                            <div className="text-xs text-blue-600 space-y-1">
+                          <div className="mt-2 rounded-md border border-slate-200 bg-slate-50 p-3">
+                            <p className="mb-1 text-xs font-semibold text-slate-700">Budget allocation guidance</p>
+                            <div className="space-y-1 text-xs text-slate-600">
                               <div className="flex justify-between">
                                 <span>• Housing (rent/mortgage + utilities)</span>
                                 <span>~60-70%</span>
@@ -361,9 +361,9 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
 
                   {/* Section 2: Household Information */}
                   <section className="space-y-6">
-                    <div className="border-l-4 border-blue-500 pl-4">
+                    <div className="border-b border-slate-200 pb-4">
                       <div className="flex items-center gap-3 mb-4">
-                        <Users className="h-6 w-6 text-blue-600" />
+                        <Users className="h-6 w-6 text-slate-700" aria-hidden="true" />
                         <h2 className="text-xl font-bold text-gray-800">Household & Accommodation</h2>
                       </div>
                       <p className="text-gray-600 mb-6">Tell us about your living situation and housing preferences</p>
@@ -430,9 +430,9 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
 
                   {/* Section 3: Transportation */}
                   <section className="space-y-6">
-                    <div className="border-l-4 border-purple-500 pl-4">
+                    <div className="border-b border-slate-200 pb-4">
                       <div className="flex items-center gap-3 mb-4">
-                        <Car className="h-6 w-6 text-purple-600" />
+                        <Car className="h-6 w-6 text-slate-700" aria-hidden="true" />
                         <h2 className="text-xl font-bold text-gray-800">Transportation</h2>
                       </div>
                       <p className="text-gray-600 mb-6">How will you get around your new community?</p>
@@ -445,13 +445,6 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
                       </div>
                       <div id="transportMethods" role="group" aria-labelledby="transportMethods-label" aria-invalid={!!fieldErrors.transportMethods} aria-describedby={fieldErrors.transportMethods ? "transportMethods-error" : undefined} tabIndex={-1} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                         {transportMethods.map((method) => {
-                          const icons: Record<string, string> = {
-                            "public-transit": "🚌",
-                            "car": "🚗",
-                            "walking": "🚶",
-                            "cycling": "🚴",
-                            "combination": "🔄"
-                          };
                           const labels: Record<string, string> = {
                             "public-transit": "Public Transit",
                             "car": "Personal Vehicle",
@@ -465,8 +458,8 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
                               htmlFor={`transport-${method}`}
                               className={`flex min-h-11 items-center space-x-3 p-3 border rounded-lg cursor-pointer transition-colors ${
                                 formData.transportMethods.includes(method)
-                                  ? "border-purple-500 bg-purple-50"
-                                  : "border-gray-200 hover:border-purple-300"
+                                  ? "border-blue-600 bg-blue-50"
+                                  : "border-slate-200 bg-white hover:border-blue-400"
                               }`}
                             >
                               <Checkbox
@@ -476,8 +469,7 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
                                 onCheckedChange={() => toggleArrayField("transportMethods", method)}
                                 data-testid={`checkbox-transport-${method}`}
                               />
-                              <span className="text-sm flex items-center gap-2">
-                                <span>{icons[method] || "🚗"}</span>
+                              <span className="flex items-center gap-2 text-sm">
                                 {labels[method] || method.charAt(0).toUpperCase() + method.slice(1).replace('-', ' ')}
                               </span>
                             </label>
@@ -493,9 +485,9 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
 
                   {/* Section 4: Lifestyle & Proximities */}
                   <section className="space-y-6">
-                    <div className="border-l-4 border-pink-500 pl-4">
+                    <div className="border-b border-slate-200 pb-4">
                       <div className="flex items-center gap-3 mb-4">
-                        <Heart className="h-6 w-6 text-pink-600" />
+                        <Heart className="h-6 w-6 text-slate-700" aria-hidden="true" />
                         <h2 className="text-xl font-bold text-gray-800">Lifestyle & Preferences</h2>
                       </div>
                       <p className="text-gray-600 mb-6">What's important to you in your ideal community?</p>
@@ -569,7 +561,7 @@ export default function AssessmentFormOptimized({ onComplete, initialData }: Ass
                         type="submit" 
                         disabled={mutation.isPending}
                         data-testid="button-submit-assessment"
-                        className="min-h-11 w-full sm:w-auto bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white px-5 sm:px-8 py-3 text-base sm:text-lg font-semibold whitespace-normal"
+                        className="min-h-11 w-full bg-slate-900 px-5 py-3 text-base font-semibold text-white hover:bg-slate-800 sm:w-auto sm:px-8 sm:text-lg whitespace-normal"
                       >
                         {mutation.isPending ? (
                           <div className="flex items-center gap-2">
