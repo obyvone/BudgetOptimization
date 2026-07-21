@@ -172,7 +172,9 @@ export default function PreviewSection({
           <CardContent className="space-y-3">
             <div>
               <span className="font-medium">{t.householdSize}:</span>
-              <span className="ml-2">{assessment.householdSize} people</span>
+              <span className="ml-2">
+                {assessment.householdSize === "1" ? "1 person" : `${assessment.householdSize} people`}
+              </span>
             </div>
             <div>
               <span className="font-medium">{t.householdType}:</span>
