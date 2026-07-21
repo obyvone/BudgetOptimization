@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { formatRegionName } from "@/lib/regions";
 import { useLanguage } from "@/hooks/use-language";
 import type { RecommendationResult } from "@/lib/types";
 
@@ -24,17 +25,6 @@ export default function PreviewSectionLinear({
     }).format(amount);
   };
 
-  const formatRegion = (region: string) => {
-    const regionMap: { [key: string]: string } = {
-      'halifax': 'Halifax Regional Municipality',
-      'cape-breton': 'Cape Breton Regional Municipality', 
-      'south-shore': 'South Shore (Lunenburg, Queens)',
-      'annapolis-valley': 'Annapolis Valley (Kings, Annapolis)',
-      'eastern-shore': 'Eastern Shore (Guysborough, Antigonish)'
-    };
-    return regionMap[region] || region;
-  };
-
   const formatList = (items: string[]) => {
     if (!items || items.length === 0) return 'None specified';
     return items.map(item => item.charAt(0).toUpperCase() + item.slice(1).replace(/-/g, ' ')).join(', ');
@@ -53,22 +43,22 @@ export default function PreviewSectionLinear({
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+    <div className="min-h-screen min-w-0 bg-gradient-to-br from-blue-50 to-indigo-100 p-0 sm:p-4">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Assessment Complete</h1>
           <p className="text-lg text-gray-600">Review your responses before generating recommendations</p>
         </div>
 
-        <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-10 mb-8">
+        <div className="preview-summary bg-white rounded-xl shadow-lg border border-gray-200 p-4 sm:p-10 mb-8">
           <div className="space-y-10">
             
             {/* Budget and Housing Intent */}
             <div className="border-l-4 border-green-500 pl-6">
-              <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
+              <h2 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
                 <span className="text-green-600 mr-3 text-2xl">‣</span>
                 <span>Budget and Housing Intent</span>
-              </h3>
+              </h2>
               <div className="ml-8 space-y-3">
                 <div className="flex items-center justify-between py-2 border-b border-gray-100">
                   <span className="text-gray-600 font-medium">• Monthly budget:</span>
@@ -89,24 +79,24 @@ export default function PreviewSectionLinear({
 
             {/* Region */}
             <div className="border-l-4 border-blue-500 pl-6">
-              <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
+              <h2 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
                 <span className="text-blue-600 mr-3 text-2xl">‣</span>
                 <span>Region</span>
-              </h3>
+              </h2>
               <div className="ml-8">
                 <div className="flex items-center justify-between py-2 border-b border-gray-100">
                   <span className="text-gray-600 font-medium">• Preferred region:</span>
-                  <span className="font-semibold text-blue-600 bg-blue-50 px-4 py-2 rounded-lg">{formatRegion(results.assessment.destination)}</span>
+                  <span className="font-semibold text-blue-600 bg-blue-50 px-4 py-2 rounded-lg">{formatRegionName(results.assessment.destination)}</span>
                 </div>
               </div>
             </div>
 
             {/* Household Information */}
             <div className="border-l-4 border-purple-500 pl-6">
-              <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
+              <h2 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
                 <span className="text-purple-600 mr-3 text-2xl">‣</span>
                 <span>Household Information</span>
-              </h3>
+              </h2>
               <div className="ml-8 space-y-3">
                 <div className="flex items-center justify-between py-2 border-b border-gray-100">
                   <span className="text-gray-600 font-medium">• Household size:</span>
@@ -121,10 +111,10 @@ export default function PreviewSectionLinear({
 
             {/* Housing Preferences */}
             <div className="border-l-4 border-orange-500 pl-6">
-              <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
+              <h2 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
                 <span className="text-orange-600 mr-3 text-2xl">‣</span>
                 <span>Housing Preferences</span>
-              </h3>
+              </h2>
               <div className="ml-8 space-y-3">
 
                 <div className="flex items-start justify-between py-2 border-b border-gray-100">
@@ -148,10 +138,10 @@ export default function PreviewSectionLinear({
 
             {/* Transportation */}
             <div className="border-l-4 border-indigo-500 pl-6">
-              <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
+              <h2 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
                 <span className="text-indigo-600 mr-3 text-2xl">‣</span>
                 <span>Transportation</span>
-              </h3>
+              </h2>
               <div className="ml-8">
                 <div className="flex items-start justify-between py-2 border-b border-gray-100">
                   <span className="text-gray-600 font-medium">• Transportation methods:</span>
@@ -180,28 +170,25 @@ export default function PreviewSectionLinear({
 
             {/* Lifestyle and Proximity */}
             <div className="border-l-4 border-pink-500 pl-6">
-              <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
+              <h2 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
                 <span className="text-pink-600 mr-3 text-2xl">‣</span>
                 <span>Lifestyle and Proximity</span>
-              </h3>
+              </h2>
               <div className="ml-8 space-y-3">
                 <div className="flex items-start justify-between py-2 border-b border-gray-100">
                   <span className="text-gray-600 font-medium">• Important proximities:</span>
                   <div className="text-right max-w-md">
+                    {results.assessment.proximities && results.assessment.proximities.length > 0 ? (
                     <div className="flex flex-wrap gap-2 justify-end">
-                      {[
-                        "Schools & childcare",
-                        "Grocery & everyday shopping", 
-                        "Restaurants / cafés",
-                        "Parks & green space",
-                        "Healthcare (clinics, hospitals)",
-                        "Transit hubs / major bus stops"
-                      ].map((proximity, index) => (
+                      {results.assessment.proximities.map((proximity, index) => (
                         <span key={index} className="bg-pink-100 text-pink-800 px-2 py-1 rounded text-xs font-medium">
                           {proximity}
                         </span>
                       ))}
                     </div>
+                    ) : (
+                      <span className="text-gray-400 italic">None specified</span>
+                    )}
                   </div>
                 </div>
                 <div className="flex items-start justify-between py-2 border-b border-gray-100">
@@ -226,10 +213,10 @@ export default function PreviewSectionLinear({
             {/* Additional Notes */}
             {results.assessment.additionalNotes && (
               <div className="border-l-4 border-gray-500 pl-6">
-                <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                <h2 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
                   <span className="text-gray-600 mr-3 text-2xl">‣</span>
                   <span>Additional Notes</span>
-                </h3>
+                </h2>
                 <div className="ml-8">
                   <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
                     <p className="text-gray-700 leading-relaxed italic">"{results.assessment.additionalNotes}"</p>
@@ -240,18 +227,18 @@ export default function PreviewSectionLinear({
           </div>
         </div>
 
-        <div className="flex justify-between items-center bg-gradient-to-r from-gray-50 to-blue-50 p-6 rounded-xl border border-gray-200">
+        <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center bg-gradient-to-r from-gray-50 to-blue-50 p-4 sm:p-6 rounded-xl border border-gray-200">
           <Button 
             variant="outline" 
             onClick={onBackToAssessment}
-            className="flex items-center gap-2 border-2 border-gray-300 hover:border-gray-400 px-6 py-3 font-semibold"
+            className="min-h-11 w-full sm:w-auto flex items-center gap-2 border-2 border-gray-300 hover:border-gray-400 px-6 py-3 font-semibold"
           >
             <ArrowLeft className="h-4 w-4" />
             Edit
           </Button>
           <Button 
             onClick={onProceedToResults}
-            className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white flex items-center gap-3 px-8 py-4 text-lg font-bold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105"
+            className="min-h-11 w-full sm:w-auto bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white flex items-center gap-3 px-5 sm:px-8 py-4 text-base sm:text-lg font-bold rounded-lg shadow-lg whitespace-normal"
           >
             Generate My Analysis
             <ArrowRight className="h-5 w-5" />

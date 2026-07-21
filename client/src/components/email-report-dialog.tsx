@@ -7,15 +7,15 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Mail, Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { formatRegionName } from "@/lib/regions";
 
 interface EmailReportDialogProps {
   isOpen: boolean;
   onClose: () => void;
   results: any;
-  isFirstDownload: boolean;
 }
 
-export default function EmailReportDialog({ isOpen, onClose, results, isFirstDownload }: EmailReportDialogProps) {
+export default function EmailReportDialog({ isOpen, onClose, results }: EmailReportDialogProps) {
   const [email, setEmail] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
   const { toast } = useToast();
@@ -32,15 +32,6 @@ export default function EmailReportDialog({ isOpen, onClose, results, isFirstDow
       toast({
         title: "Email Required",
         description: "Please enter your email address",
-        variant: "destructive"
-      });
-      return;
-    }
-
-    if (!isFirstDownload) {
-      toast({
-        title: "Additional emailed reports unavailable",
-        description: "Payment and additional emailed reports are not available at this time.",
         variant: "destructive"
       });
       return;
@@ -105,33 +96,28 @@ export default function EmailReportDialog({ isOpen, onClose, results, isFirstDow
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Mail className="h-5 w-5" />
-            {isFirstDownload ? "Get Your FREE Report" : "Get Detailed Report"}
+            Email Detailed Report
           </DialogTitle>
           <DialogDescription>
-            {isFirstDownload 
-              ? "Enter your email to receive your complimentary Nova Scotia affordability analysis"
-              : "Additional emailed reports are not available at this time"
-            }
+            Enter your email to receive your Nova Scotia affordability analysis.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4">
-          {isFirstDownload && (
-            <Card className="border-blue-200 bg-blue-50">
+          <Card className="border-blue-200 bg-blue-50">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 mb-2">
                   <Check className="h-4 w-4 text-blue-600" />
-                  <span className="font-semibold text-blue-800">Your FREE report includes:</span>
+                  <span className="font-semibold text-blue-800">Your report includes:</span>
                 </div>
                 <ul className="text-sm text-blue-700 space-y-1">
-                  <li>• Budget breakdown for {results?.assessment?.destination || 'your region'}</li>
-                  <li>• Top neighborhood recommendations</li>
+                  <li>• Budget breakdown for {formatRegionName(results?.assessment?.destination)}</li>
+                  <li>• Top neighbourhood recommendations</li>
                   <li>• Affordability warnings & tips</li>
                   <li>• Available market information and planning estimates</li>
                 </ul>
               </CardContent>
             </Card>
-          )}
 
           <div className="space-y-3">
             <Label htmlFor="email" className="text-sm font-medium">Email Address</Label>
@@ -141,23 +127,19 @@ export default function EmailReportDialog({ isOpen, onClose, results, isFirstDow
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="your.email@example.com"
+              className="min-h-11"
             />
           </div>
 
           <div className="flex gap-3">
-            <Button variant="outline" onClick={onClose} className="flex-1">
+            <Button variant="outline" onClick={onClose} className="min-h-11 flex-1">
               Cancel
             </Button>
-            <Button onClick={handleEmailSubmit} disabled={!email || isProcessing} className="flex-1">
-              {isProcessing ? "Sending..." : (isFirstDownload ? "Send FREE Report" : "Continue")}
+            <Button onClick={handleEmailSubmit} disabled={!email || isProcessing} className="min-h-11 flex-1">
+              {isProcessing ? "Sending..." : "Send Report"}
             </Button>
           </div>
 
-          {!isFirstDownload && (
-            <div className="text-xs text-gray-500 text-center">
-              Additional emailed reports are currently unavailable.
-            </div>
-          )}
         </div>
       </DialogContent>
     </Dialog>

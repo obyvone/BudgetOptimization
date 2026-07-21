@@ -61,6 +61,38 @@
     @apply font-sans antialiased bg-background text-foreground;
     background-color: hsl(248, 25%, 97%);
   }
+
+  :focus-visible {
+    outline: 3px solid hsl(214, 84%, 40%);
+    outline-offset: 3px;
+  }
+}
+
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@media (max-width: 639px) {
+  .preview-summary .ml-8 {
+    margin-left: 0;
+  }
+
+  .preview-summary .flex.justify-between {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .preview-summary .text-right {
+    text-align: left;
+  }
+
+  .preview-summary .justify-end {
+    justify-content: flex-start;
+  }
 }
 
 /* Custom styles for the budget tool */
